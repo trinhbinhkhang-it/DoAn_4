@@ -1,0 +1,137 @@
+Oct 31 08:59:44 Ubuntu-Web passwd[672]: password for 'root' changed by 'root'
+Oct 31 08:59:44 Ubuntu-Web groupadd[679]: group added to /etc/group: name=vboxuser, GID=1000
+Oct 31 08:59:44 Ubuntu-Web groupadd[679]: group added to /etc/gshadow: name=vboxuser
+Oct 31 08:59:44 Ubuntu-Web groupadd[679]: new group: name=vboxuser, GID=1000
+Oct 31 08:59:44 Ubuntu-Web useradd[685]: new user: name=vboxuser, UID=1000, GID=1000, home=/home/vboxuser, shell=/bin/bash, from=none
+Oct 31 08:59:44 Ubuntu-Web useradd[685]: add 'vboxuser' to group 'sudo'
+Oct 31 08:59:44 Ubuntu-Web useradd[685]: add 'vboxuser' to shadow group 'sudo'
+Oct 31 08:59:44 Ubuntu-Web passwd[693]: password for 'vboxuser' changed by 'root'
+Oct 31 08:59:44 Ubuntu-Web systemd-logind[724]: New seat seat0.
+Oct 31 08:59:44 Ubuntu-Web systemd-logind[724]: Watching system buttons on /dev/input/event0 (Power Button)
+Oct 31 08:59:44 Ubuntu-Web systemd-logind[724]: Watching system buttons on /dev/input/event1 (Sleep Button)
+Oct 31 08:59:44 Ubuntu-Web systemd-logind[724]: Watching system buttons on /dev/input/event2 (AT Translated Set 2 keyboard)
+Oct 31 08:59:46 Ubuntu-Web systemd-logind[724]: Watching system buttons on /dev/input/event0 (Power Button)
+Oct 31 08:59:46 Ubuntu-Web systemd-logind[724]: Watching system buttons on /dev/input/event1 (Sleep Button)
+Oct 31 08:59:46 Ubuntu-Web systemd-logind[724]: Watching system buttons on /dev/input/event2 (AT Translated Set 2 keyboard)
+Oct 31 08:59:50 Ubuntu-Web useradd[1248]: new user: name=lxd, UID=999, GID=100, home=/var/snap/lxd/common/lxd, shell=/bin/false, from=none
+Oct 31 09:01:06 Ubuntu-Web login[778]: pam_unix(login:session): session opened for user vboxuser(uid=1000) by LOGIN(uid=0)
+Oct 31 09:01:06 Ubuntu-Web systemd-logind[724]: New session 1 of user vboxuser.
+Oct 31 09:01:06 Ubuntu-Web systemd: pam_unix(systemd-user:session): session opened for user vboxuser(uid=1000) by (uid=0)
+Oct 31 09:01:31 Ubuntu-Web sudo: vboxuser : TTY=tty1 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/bin/apt update
+Oct 31 09:01:31 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+Oct 31 09:01:36 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+Oct 31 09:01:36 Ubuntu-Web sudo: vboxuser : TTY=tty1 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/bin/apt upgrade -y
+Oct 31 09:01:36 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+Oct 31 09:04:38 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+Oct 31 09:06:20 Ubuntu-Web sudo: vboxuser : TTY=tty1 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/bin/apt install -y apache2 mariadb-server php php-mysqli php-gd libapache2-mod-php git rsyslog openssh-server
+Oct 31 09:06:20 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+Oct 31 09:06:32 Ubuntu-Web groupadd[16977]: group added to /etc/group: name=mysql, GID=119
+Oct 31 09:06:32 Ubuntu-Web groupadd[16977]: group added to /etc/gshadow: name=mysql
+Oct 31 09:06:32 Ubuntu-Web groupadd[16977]: new group: name=mysql, GID=119
+Oct 31 09:06:32 Ubuntu-Web useradd[16985]: new user: name=mysql, UID=113, GID=119, home=/nonexistent, shell=/bin/false, from=none
+Oct 31 09:06:32 Ubuntu-Web chage[16992]: changed password expiry for mysql
+Oct 31 09:06:32 Ubuntu-Web chfn[16996]: changed user 'mysql' information
+Oct 31 09:06:47 Ubuntu-Web groupadd[22359]: group added to /etc/group: name=ssl-cert, GID=120
+Oct 31 09:06:47 Ubuntu-Web groupadd[22359]: group added to /etc/gshadow: name=ssl-cert
+Oct 31 09:06:47 Ubuntu-Web groupadd[22359]: new group: name=ssl-cert, GID=120
+Oct 31 09:06:49 Ubuntu-Web useradd[22973]: new user: name=sshd, UID=114, GID=65534, home=/run/sshd, shell=/usr/sbin/nologin, from=none
+Oct 31 09:06:49 Ubuntu-Web usermod[22980]: change user 'sshd' password
+Oct 31 09:06:49 Ubuntu-Web chage[22987]: changed password expiry for sshd
+Oct 31 09:06:50 Ubuntu-Web sshd[23124]: Server listening on 0.0.0.0 port 22.
+Oct 31 09:06:50 Ubuntu-Web sshd[23124]: Server listening on :: port 22.
+Oct 31 09:07:22 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+Oct 31 09:08:54 Ubuntu-Web sudo: vboxuser : TTY=tty1 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/bin/apt install -y apache2 mariadb-server php php-mysqli php-gd libapache2-mod-php git rsyslog openssh-server
+Oct 31 09:08:54 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+Oct 31 09:08:55 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+Oct 31 09:09:01 Ubuntu-Web CRON[26215]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Oct 31 09:09:01 Ubuntu-Web CRON[26215]: pam_unix(cron:session): session closed for user root
+Oct 31 09:09:01 Ubuntu-Web sudo: vboxuser : TTY=tty1 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/sbin/reboot
+Oct 31 09:09:01 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+Oct 31 09:09:01 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+Oct 31 09:09:18 Ubuntu-Web systemd-logind[626]: New seat seat0.
+Oct 31 09:09:18 Ubuntu-Web systemd-logind[626]: Watching system buttons on /dev/input/event0 (Power Button)
+Oct 31 09:09:18 Ubuntu-Web systemd-logind[626]: Watching system buttons on /dev/input/event1 (Sleep Button)
+Oct 31 09:09:18 Ubuntu-Web systemd-logind[626]: Watching system buttons on /dev/input/event2 (AT Translated Set 2 keyboard)
+Oct 31 09:09:19 Ubuntu-Web sshd[917]: Server listening on 0.0.0.0 port 22.
+Oct 31 09:09:19 Ubuntu-Web sshd[917]: Server listening on :: port 22.
+Oct 31 09:09:45 Ubuntu-Web login[635]: pam_unix(login:session): session opened for user vboxuser(uid=1000) by LOGIN(uid=0)
+Oct 31 09:09:45 Ubuntu-Web systemd-logind[626]: New session 1 of user vboxuser.
+Oct 31 09:09:45 Ubuntu-Web systemd: pam_unix(systemd-user:session): session opened for user vboxuser(uid=1000) by (uid=0)
+Oct 31 09:12:38 Ubuntu-Web sudo: vboxuser : TTY=tty1 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/sbin/poweroff
+Oct 31 09:12:38 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+Oct 31 09:12:38 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+Oct 31 09:14:48 Ubuntu-Web systemd-logind[625]: New seat seat0.
+Oct 31 09:14:48 Ubuntu-Web systemd-logind[625]: Watching system buttons on /dev/input/event0 (Power Button)
+Oct 31 09:14:48 Ubuntu-Web systemd-logind[625]: Watching system buttons on /dev/input/event1 (Sleep Button)
+Oct 31 09:14:48 Ubuntu-Web systemd-logind[625]: Watching system buttons on /dev/input/event2 (AT Translated Set 2 keyboard)
+Oct 31 09:14:48 Ubuntu-Web sshd[686]: Server listening on 0.0.0.0 port 22.
+Oct 31 09:14:48 Ubuntu-Web sshd[686]: Server listening on :: port 22.
+Oct 31 09:16:06 Ubuntu-Web login[632]: pam_unix(login:session): session opened for user vboxuser(uid=1000) by LOGIN(uid=0)
+Oct 31 09:16:06 Ubuntu-Web systemd-logind[625]: New session 1 of user vboxuser.
+Oct 31 09:16:06 Ubuntu-Web systemd: pam_unix(systemd-user:session): session opened for user vboxuser(uid=1000) by (uid=0)
+Oct 31 09:16:40 Ubuntu-Web sshd[1013]: Accepted password for vboxuser from 10.0.2.2 port 56452 ssh2
+Oct 31 09:16:40 Ubuntu-Web sshd[1013]: pam_unix(sshd:session): session opened for user vboxuser(uid=1000) by (uid=0)
+Oct 31 09:16:40 Ubuntu-Web systemd-logind[625]: New session 3 of user vboxuser.
+Oct 31 09:17:00 Ubuntu-Web sudo: vboxuser : TTY=pts/0 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/bin/git clone https://github.com/digininja/DVWA.git /var/www/html/dvwa
+Oct 31 09:17:00 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+Oct 31 09:17:01 Ubuntu-Web CRON[1077]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Oct 31 09:17:01 Ubuntu-Web CRON[1077]: pam_unix(cron:session): session closed for user root
+Oct 31 09:17:04 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+Oct 31 09:17:24 Ubuntu-Web sudo: vboxuser : TTY=pts/0 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/bin/cp /var/www/html/dvwa/config/config.inc.php.dist /var/www/html/dvwa/config/config.inc.php
+Oct 31 09:17:25 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+Oct 31 09:17:25 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+Oct 31 09:17:31 Ubuntu-Web sudo: vboxuser : TTY=pts/0 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/bin/mariadb -e 'CREATE DATABASE dvwa; CREATE USER \'dvwa\'@\'localhost\' IDENTIFIED BY \'p@ssw0rd\'; GRANT ALL PRIVILEGES ON dvwa.* TO \'dvwa\'@\'localhost\'; FLUSH PRIVILEGES;'
+Oct 31 09:17:31 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+Oct 31 09:17:31 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+Oct 31 09:17:52 Ubuntu-Web sudo: vboxuser : TTY=pts/0 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/bin/sed -i 's/\'db_user\'\\] *= *\'.*\';/\'db_user\'] = \'dvwa\';/; s/\'db_password\'\\] *= *\'.*\';/\'db_password\'] = \'p@ssw0rd\';/; s/\'db_database\'\\] *= *\'.*\';/\'db_database\'] = \'dvwa\';/' /var/www/html/dvwa/config/config.inc.php
+Oct 31 09:17:52 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+Oct 31 09:17:52 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+Oct 31 09:18:08 Ubuntu-Web sudo: vboxuser : TTY=pts/0 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/bin/sed -i 's/^allow_url_include.*/allow_url_include = On/' /etc/php/8.1/apache2/php.ini
+Oct 31 09:18:08 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+Oct 31 09:18:08 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+Oct 31 09:18:18 Ubuntu-Web sudo: vboxuser : TTY=pts/0 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/bin/chown -R www-data:www-data /var/www/html/dvwa
+Oct 31 09:18:18 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+Oct 31 09:18:18 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+Oct 31 09:18:24 Ubuntu-Web sudo: vboxuser : TTY=pts/0 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/bin/chmod -R 775 /var/www/html/dvwa/hackable/uploads /var/www/html/dvwa/config
+Oct 31 09:18:24 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+Oct 31 09:18:24 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+Oct 31 09:18:28 Ubuntu-Web sudo: vboxuser : TTY=pts/0 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/bin/systemctl restart apache2
+Oct 31 09:18:28 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+Oct 31 09:18:29 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+Oct 31 09:19:28 Ubuntu-Web sudo: vboxuser : TTY=pts/0 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/bin/tail -n 5 /var/log/apache2/access.log
+Oct 31 09:19:28 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+Oct 31 09:19:28 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+Oct 31 09:19:33 Ubuntu-Web sudo: vboxuser : TTY=pts/0 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/bin/tail -n 5 /var/log/auth.log
+Oct 31 09:19:33 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+Oct 31 09:19:33 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+Oct 31 09:21:48 Ubuntu-Web sshd[1153]: Invalid user saiuser from 10.0.2.2 port 56536
+Oct 31 09:22:00 Ubuntu-Web sshd[1153]: pam_unix(sshd:auth): check pass; user unknown
+Oct 31 09:22:00 Ubuntu-Web sshd[1153]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.0.2.2 
+Oct 31 09:22:01 Ubuntu-Web sshd[1153]: Failed password for invalid user saiuser from 10.0.2.2 port 56536 ssh2
+Oct 31 09:22:08 Ubuntu-Web sshd[1153]: pam_unix(sshd:auth): check pass; user unknown
+Oct 31 09:22:10 Ubuntu-Web sshd[1153]: Failed password for invalid user saiuser from 10.0.2.2 port 56536 ssh2
+Oct 31 09:22:30 Ubuntu-Web sshd[1153]: pam_unix(sshd:auth): check pass; user unknown
+Oct 31 09:22:32 Ubuntu-Web sshd[1153]: Failed password for invalid user saiuser from 10.0.2.2 port 56536 ssh2
+Oct 31 09:22:34 Ubuntu-Web sshd[1153]: Connection reset by invalid user saiuser 10.0.2.2 port 56536 [preauth]
+Oct 31 09:22:34 Ubuntu-Web sshd[1153]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.0.2.2 
+Oct 31 09:22:50 Ubuntu-Web sshd[1155]: Accepted password for vboxuser from 10.0.2.2 port 56543 ssh2
+Oct 31 09:22:50 Ubuntu-Web sshd[1155]: pam_unix(sshd:session): session opened for user vboxuser(uid=1000) by (uid=0)
+Oct 31 09:22:50 Ubuntu-Web systemd-logind[625]: New session 5 of user vboxuser.
+Oct 31 09:22:54 Ubuntu-Web sshd[1212]: Received disconnect from 10.0.2.2 port 56543:11: disconnected by user
+Oct 31 09:22:54 Ubuntu-Web sshd[1212]: Disconnected from user vboxuser 10.0.2.2 port 56543
+Oct 31 09:22:54 Ubuntu-Web sshd[1155]: pam_unix(sshd:session): session closed for user vboxuser
+Oct 31 09:22:54 Ubuntu-Web systemd-logind[625]: Session 5 logged out. Waiting for processes to exit.
+Oct 31 09:22:54 Ubuntu-Web systemd-logind[625]: Removed session 5.
+Oct 31 09:23:42 Ubuntu-Web sudo: vboxuser : TTY=pts/0 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/bin/grep -E 'Failed password|Invalid user|Accepted' /var/log/auth.log
+Oct 31 09:23:42 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+Oct 31 09:23:42 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+Oct 31 09:23:47 Ubuntu-Web sudo: vboxuser : TTY=pts/0 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/bin/grep -i OR /var/log/apache2/access.log
+Oct 31 09:23:47 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+Oct 31 09:23:47 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+Oct 31 09:23:52 Ubuntu-Web sudo: vboxuser : TTY=pts/0 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/bin/tail -n 3 /var/log/apache2/error.log
+Oct 31 09:23:52 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+Oct 31 09:23:52 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+Oct 31 09:39:01 Ubuntu-Web CRON[1246]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Oct 31 09:39:01 Ubuntu-Web CRON[1246]: pam_unix(cron:session): session closed for user root
+Oct 31 09:45:39 Ubuntu-Web sudo: vboxuser : TTY=pts/0 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/bin/cp /var/log/apache2/access.log /var/log/apache2/error.log /var/log/auth.log /tmp/
+Oct 31 09:45:39 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)

@@ -1,0 +1,939 @@
+2026-11-28T14:40:32.775434+00:00 <78>Nov  8 22:55:31 Ubuntu-Web systemd-timesyncd[440]: message repeated 2 times: [ Network configuration changed, trying to establish connection.]
+2026-11-28T14:40:32.777386+00:00 <28>Nov  8 22:56:08 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of UDP+EDNS0 for DNS server 8.8.8.8.
+2026-11-28T14:40:32.793002+00:00 <46>Nov  8 22:56:08 Ubuntu-Web rsyslogd: action 'action-8-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2112.0 try https://www.rsyslog.com/e/2359 ]
+2026-11-28T14:40:38.634655+00:00 <28>Nov  8 22:56:14 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:40:47.848515+00:00 <28>Nov  8 22:56:23 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:40:53.996223+00:00 <28>Nov  8 22:56:29 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:41:03.208465+00:00 <28>Nov  8 22:56:38 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:41:09.352744+00:00 <28>Nov  8 22:56:44 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:41:18.569856+00:00 <28>Nov  8 22:56:54 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:41:24.712937+00:00 <28>Nov  8 22:57:00 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:41:33.928116+00:00 <28>Nov  8 22:57:09 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:41:40.073442+00:00 <28>Nov  8 22:57:15 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:41:49.288354+00:00 <28>Nov  8 22:57:24 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:41:55.432820+00:00 <28>Nov  8 22:57:30 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:42:04.649196+00:00 <28>Nov  8 22:57:40 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:42:10.792128+00:00 <28>Nov  8 22:57:46 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:42:20.009120+00:00 <28>Nov  8 22:57:55 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:42:26.152762+00:00 <28>Nov  8 22:58:01 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:42:35.368572+00:00 <28>Nov  8 22:58:10 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:42:41.513341+00:00 <28>Nov  8 22:58:17 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:42:50.728853+00:00 <28>Nov  8 22:58:26 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:42:56.872577+00:00 <28>Nov  8 22:58:32 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:43:06.089268+00:00 <28>Nov  8 22:58:41 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:43:12.232769+00:00 <28>Nov  8 22:58:47 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:43:21.448438+00:00 <28>Nov  8 22:58:56 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:43:27.593069+00:00 <28>Nov  8 22:59:03 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:43:36.809168+00:00 <28>Nov  8 22:59:12 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:43:42.953780+00:00 <28>Nov  8 22:59:18 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:43:52.168629+00:00 <28>Nov  8 22:59:27 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:43:58.313230+00:00 <28>Nov  8 22:59:33 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:44:07.529909+00:00 <28>Nov  8 22:59:43 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:44:13.672980+00:00 <28>Nov  8 22:59:49 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:44:22.888070+00:00 <28>Nov  8 22:59:58 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:44:29.032501+00:00 <28>Nov  8 23:00:04 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:44:38.248746+00:00 <28>Nov  8 23:00:13 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:44:44.393737+00:00 <28>Nov  8 23:00:19 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:44:53.609468+00:00 <28>Nov  8 23:00:29 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:44:59.752324+00:00 <28>Nov  8 23:00:35 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:45:08.968524+00:00 <28>Nov  8 23:00:44 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:45:15.112539+00:00 <28>Nov  8 23:00:50 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:45:24.328886+00:00 <28>Nov  8 23:00:59 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:45:30.473023+00:00 <28>Nov  8 23:01:05 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:45:39.688623+00:00 <28>Nov  8 23:01:15 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:45:45.833110+00:00 <28>Nov  8 23:01:21 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:45:55.048607+00:00 <28>Nov  8 23:01:30 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:46:01.193675+00:00 <28>Nov  8 23:01:36 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:46:10.409040+00:00 <28>Nov  8 23:01:45 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:46:16.553555+00:00 <28>Nov  8 23:01:52 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:46:25.769268+00:00 <28>Nov  8 23:02:01 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:46:31.912672+00:00 <28>Nov  8 23:02:07 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:46:41.128489+00:00 <28>Nov  8 23:02:16 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:46:47.272433+00:00 <28>Nov  8 23:02:22 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:46:56.488411+00:00 <28>Nov  8 23:02:32 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:47:02.633044+00:00 <28>Nov  8 23:02:38 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:47:11.849590+00:00 <28>Nov  8 23:02:47 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:47:17.993237+00:00 <28>Nov  8 23:02:53 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:47:27.208343+00:00 <28>Nov  8 23:03:02 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:47:33.352940+00:00 <28>Nov  8 23:03:08 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:47:42.568432+00:00 <28>Nov  8 23:03:18 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:47:48.713106+00:00 <28>Nov  8 23:03:24 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:47:57.930316+00:00 <28>Nov  8 23:03:33 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:48:04.072882+00:00 <28>Nov  8 23:03:39 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:48:13.288525+00:00 <28>Nov  8 23:03:48 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:48:19.431982+00:00 <28>Nov  8 23:03:54 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:48:28.648833+00:00 <28>Nov  8 23:04:04 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:48:34.792567+00:00 <28>Nov  8 23:04:10 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:48:44.008684+00:00 <28>Nov  8 23:04:19 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:48:50.154540+00:00 <28>Nov  8 23:04:25 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:48:59.368877+00:00 <28>Nov  8 23:04:34 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:49:05.513838+00:00 <28>Nov  8 23:04:41 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:49:14.729030+00:00 <28>Nov  8 23:04:50 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:49:20.872246+00:00 <28>Nov  8 23:04:56 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:49:30.088453+00:00 <28>Nov  8 23:05:05 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:49:36.233041+00:00 <28>Nov  8 23:05:11 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:49:45.448477+00:00 <28>Nov  8 23:05:20 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:49:51.592822+00:00 <28>Nov  8 23:05:27 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:50:00.809129+00:00 <28>Nov  8 23:05:36 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:50:06.952607+00:00 <28>Nov  8 23:05:42 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:50:16.169071+00:00 <28>Nov  8 23:05:51 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:50:22.312908+00:00 <28>Nov  8 23:05:57 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:50:31.528494+00:00 <28>Nov  8 23:06:07 Ubuntu-Web systemd-resolved[599]: Using degraded feature set UDP instead of TCP for DNS server 8.8.8.8.
+2026-11-28T14:50:37.673586+00:00 <28>Nov  8 23:06:13 Ubuntu-Web systemd-resolved[599]: Using degraded feature set TCP instead of UDP for DNS server 8.8.8.8.
+2026-11-28T14:50:39.020973+00:00 <30>Nov 28 14:50:37 Ubuntu-Web systemd-resolved[599]: Clock change detected. Flushing caches.
+2026-11-28T14:50:39.022997+00:00 <78>Nov 28 14:50:37 Ubuntu-Web systemd-timesyncd[440]: Initial synchronization to time server 45.252.250.189:123 (3.ubuntu.pool.ntp.org).
+2026-11-28T14:50:39.105334+00:00 <30>Nov 28 14:50:38 Ubuntu-Web systemd[1]: Starting Daily apt download activities...
+2026-11-28T14:50:39.121932+00:00 <30>Nov 28 14:50:38 Ubuntu-Web systemd[1]: Starting Daily dpkg database backup service...
+2026-11-28T14:50:39.130722+00:00 <30>Nov 28 14:50:38 Ubuntu-Web systemd[1]: Starting Online ext4 Metadata Check for All Filesystems...
+2026-11-28T14:50:39.140485+00:00 <30>Nov 28 14:50:38 Ubuntu-Web systemd[1]: Starting Discard unused blocks on filesystems from /etc/fstab...
+2026-11-28T14:50:39.201281+00:00 <30>Nov 28 14:50:38 Ubuntu-Web systemd[1]: Starting Refresh fwupd metadata and update motd...
+2026-11-28T14:50:39.203169+00:00 <30>Nov 28 14:50:38 Ubuntu-Web systemd[1]: Starting Message of the Day...
+2026-11-28T14:50:39.221774+00:00 <30>Nov 28 14:50:38 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-28T14:50:39.221774+00:00 <30>Nov 28 14:50:38 Ubuntu-Web systemd[1]: Starting Rotate log files...
+2026-11-28T14:50:39.250151+00:00 <30>Nov 28 14:50:38 Ubuntu-Web systemd[1]: Starting Daily man-db regeneration...
+2026-11-28T14:50:39.317763+00:00 <30>Nov 28 14:50:38 Ubuntu-Web systemd[1]: e2scrub_all.service: Deactivated successfully.
+2026-11-28T14:50:39.317763+00:00 <30>Nov 28 14:50:38 Ubuntu-Web systemd[1]: Finished Online ext4 Metadata Check for All Filesystems.
+2026-11-28T14:50:39.678743+00:00 <30>Nov 28 14:50:38 Ubuntu-Web systemd[1]: fstrim.service: Deactivated successfully.
+2026-11-28T14:50:39.679718+00:00 <30>Nov 28 14:50:38 Ubuntu-Web systemd[1]: Finished Discard unused blocks on filesystems from /etc/fstab.
+2026-11-28T14:50:39.690030+00:00 <30>Nov 28 14:50:38 Ubuntu-Web systemd[1]: dpkg-db-backup.service: Deactivated successfully.
+2026-11-28T14:50:39.690030+00:00 <30>Nov 28 14:50:38 Ubuntu-Web systemd[1]: Finished Daily dpkg database backup service.
+2026-11-28T14:50:39.718038+00:00 <43>Nov 28 14:50:38 Ubuntu-Web rsyslogd: imfile: error accessing file '/var/log/apache2/error.log': Permission denied [v8.2112.0]
+2026-11-28T14:50:40.058572+00:00 <30>Nov 28 14:50:39 Ubuntu-Web systemd[1]: Reloading The Apache HTTP Server...
+2026-11-28T14:50:40.260924+00:00 <30>Nov 28 14:50:39 Ubuntu-Web dbus-daemon[636]: [system] Activating via systemd: service name='org.freedesktop.fwupd' unit='fwupd.service' requested by ':1.69' (uid=111 pid=3130 comm="/usr/bin/fwupdmgr refresh " label="unconfined")
+2026-11-28T14:50:40.262870+00:00 <30>Nov 28 14:50:39 Ubuntu-Web systemd[1]: Starting Load Kernel Module sd_mod...
+2026-11-28T14:50:40.273618+00:00 <30>Nov 28 14:50:39 Ubuntu-Web systemd[1]: modprobe@sd_mod.service: Deactivated successfully.
+2026-11-28T14:50:40.274149+00:00 <30>Nov 28 14:50:39 Ubuntu-Web systemd[1]: Finished Load Kernel Module sd_mod.
+2026-11-28T14:50:40.284455+00:00 <30>Nov 28 14:50:39 Ubuntu-Web systemd[1]: Starting Firmware update daemon...
+2026-11-28T14:50:40.609472+00:00 <30>Nov 28 14:50:39 Ubuntu-Web systemd[1]: rsyslog.service: Sent signal SIGHUP to main process 3091 (rsyslogd) on client request.
+2026-11-28T14:50:40.621741+00:00 <30>Nov 28 14:50:39 Ubuntu-Web systemd[1]: logrotate.service: Deactivated successfully.
+2026-11-28T14:50:40.622715+00:00 <30>Nov 28 14:50:39 Ubuntu-Web systemd[1]: Finished Rotate log files.
+2026-11-28T14:50:40.768038+00:00 <30>Nov 28 14:50:39 Ubuntu-Web apachectl[3230]: AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 10.0.20.10. Set the 'ServerName' directive globally to suppress this message
+2026-11-28T14:50:40.768038+00:00 <46>Nov 28 14:50:39 Ubuntu-Web rsyslogd: [origin software="rsyslogd" swVersion="8.2112.0" x-pid="3091" x-info="https://www.rsyslog.com"] rsyslogd was HUPed
+2026-11-28T14:50:40.769016+00:00 <44>Nov 28 14:50:39 Ubuntu-Web rsyslogd: imfile: internal error? inotify provided watch descriptor 5 which we could not find in our tables - ignored [v8.2112.0 try https://www.rsyslog.com/e/2175 ]
+2026-11-28T14:50:40.964122+00:00 <30>Nov 28 14:50:39 Ubuntu-Web systemd[1]: man-db.service: Deactivated successfully.
+2026-11-28T14:50:40.964676+00:00 <30>Nov 28 14:50:39 Ubuntu-Web systemd[1]: Finished Daily man-db regeneration.
+2026-11-28T14:50:41.133222+00:00 <30>Nov 28 14:50:40 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-28T14:50:41.133222+00:00 <30>Nov 28 14:50:40 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-28T14:50:41.152874+00:00 <30>Nov 28 14:50:40 Ubuntu-Web systemd[1]: Reloaded The Apache HTTP Server.
+2026-11-28T14:50:41.457132+00:00 <131>Nov 28 14:50:40 Ubuntu-Web apache-error: [Sat Nov 28 14:50:40.399816 2026] [mpm_prefork:notice] [pid 751] AH00163: Apache/2.4.52 (Ubuntu) configured -- resuming normal operations
+2026-11-28T14:50:41.463977+00:00 <131>Nov 28 14:50:40 Ubuntu-Web apache-error: [Sat Nov 28 14:50:40.406095 2026] [core:notice] [pid 751] AH00094: Command line: '/usr/sbin/apache2'
+2026-11-28T14:50:41.738403+00:00 <30>Nov 28 14:50:40 Ubuntu-Web fwupd[3208]: 14:50:40.680 FuMain               fwupd 2.0.20 ready for requests (locale en_US.UTF-8)
+2026-11-28T14:50:41.741330+00:00 <30>Nov 28 14:50:40 Ubuntu-Web dbus-daemon[636]: [system] Successfully activated service 'org.freedesktop.fwupd'
+2026-11-28T14:50:41.741330+00:00 <30>Nov 28 14:50:40 Ubuntu-Web systemd[1]: Started Firmware update daemon.
+2026-11-28T14:50:41.767791+00:00 <30>Nov 28 14:50:40 Ubuntu-Web fwupdmgr[3130]: Updating lvfs
+2026-11-28T14:50:42.716345+00:00 <30>Nov 28 14:50:41 Ubuntu-Web systemd[1]: Starting Update APT News...
+2026-11-28T14:50:42.724156+00:00 <30>Nov 28 14:50:41 Ubuntu-Web systemd[1]: Starting Update the local ESM caches...
+2026-11-28T14:50:43.702498+00:00 <30>Nov 28 14:50:42 Ubuntu-Web 50-motd-news[3374]:  * Canonical Workshop gives developers fast, composable, reproducible, and
+2026-11-28T14:50:43.702498+00:00 <30>Nov 28 14:50:42 Ubuntu-Web 50-motd-news[3374]:    secure developer environments that are perfect for agentic workflows.
+2026-11-28T14:50:43.703475+00:00 <30>Nov 28 14:50:42 Ubuntu-Web 50-motd-news[3374]:    https://ubuntu.com/workshop
+2026-11-28T14:50:43.722036+00:00 <30>Nov 28 14:50:42 Ubuntu-Web systemd[1]: motd-news.service: Deactivated successfully.
+2026-11-28T14:50:43.722036+00:00 <30>Nov 28 14:50:42 Ubuntu-Web systemd[1]: Finished Message of the Day.
+2026-11-28T14:50:44.711321+00:00 <30>Nov 28 14:50:43 Ubuntu-Web systemd[1]: apt-news.service: Deactivated successfully.
+2026-11-28T14:50:44.711321+00:00 <30>Nov 28 14:50:43 Ubuntu-Web systemd[1]: Finished Update APT News.
+2026-11-28T14:50:47.824742+00:00 <30>Nov 28 14:50:46 Ubuntu-Web fwupdmgr[3130]: Successfully downloaded new metadata:
+2026-11-28T14:50:47.824742+00:00 <30>Nov 28 14:50:46 Ubuntu-Web fwupdmgr[3130]:  • No devices are updatable
+2026-11-28T14:50:47.835488+00:00 <30>Nov 28 14:50:46 Ubuntu-Web systemd[1]: fwupd-refresh.service: Deactivated successfully.
+2026-11-28T14:50:47.835488+00:00 <30>Nov 28 14:50:46 Ubuntu-Web systemd[1]: Finished Refresh fwupd metadata and update motd.
+2026-11-28T14:50:50.903842+00:00 <30>Nov 28 14:50:49 Ubuntu-Web systemd[1]: esm-cache.service: Deactivated successfully.
+2026-11-28T14:50:50.903842+00:00 <30>Nov 28 14:50:49 Ubuntu-Web systemd[1]: Finished Update the local ESM caches.
+2026-11-28T14:51:16.220035+00:00 <30>Nov 28 14:51:15 Ubuntu-Web dbus-daemon[636]: [system] Activating via systemd: service name='org.freedesktop.PackageKit' unit='packagekit.service' requested by ':1.72' (uid=0 pid=3609 comm="/usr/bin/gdbus call --system --dest org.freedeskto" label="unconfined")
+2026-11-28T14:51:16.221016+00:00 <30>Nov 28 14:51:15 Ubuntu-Web systemd[1]: Starting PackageKit Daemon...
+2026-11-28T14:51:16.233707+00:00 <31>Nov 28 14:51:15 Ubuntu-Web PackageKit: daemon start
+2026-11-28T14:51:16.308902+00:00 <30>Nov 28 14:51:15 Ubuntu-Web dbus-daemon[636]: [system] Successfully activated service 'org.freedesktop.PackageKit'
+2026-11-28T14:51:16.308902+00:00 <30>Nov 28 14:51:15 Ubuntu-Web systemd[1]: Started PackageKit Daemon.
+2026-11-28T14:53:17.463729+00:00 <30>Nov 28 14:53:15 Ubuntu-Web systemd[1]: Started Getty on tty2.
+2026-11-28T14:53:33.992830+00:00 <86>Nov 28 14:53:32 Ubuntu-Web login[3691]: pam_unix(login:session): session opened for user vboxuser(uid=1000) by LOGIN(uid=0)
+2026-11-28T14:53:34.016897+00:00 <30>Nov 28 14:53:32 Ubuntu-Web systemd[1]: Started Session 31 of User vboxuser.
+2026-11-28T14:53:34.019829+00:00 <38>Nov 28 14:53:32 Ubuntu-Web systemd-logind[649]: New session 31 of user vboxuser.
+2026-11-28T14:53:38.568471+00:00 <30>Nov 28 14:53:37 Ubuntu-Web systemd[1]: Started Getty on tty3.
+2026-11-28T14:53:43.209642+00:00 <30>Nov 28 14:53:41 Ubuntu-Web snapd[647]: storehelpers.go:919: cannot refresh snap "lxd": snap has no updates available
+2026-11-28T14:53:43.960778+00:00 <30>Nov 28 14:53:42 Ubuntu-Web systemd-resolved[599]: Clock change detected. Flushing caches.
+2026-11-28T14:53:46.431233+00:00 <30>Nov 28 14:53:45 Ubuntu-Web systemd[1]: apt-daily.service: Deactivated successfully.
+2026-11-28T14:53:46.433187+00:00 <30>Nov 28 14:53:45 Ubuntu-Web systemd[1]: Finished Daily apt download activities.
+2026-11-28T14:53:46.434166+00:00 <30>Nov 28 14:53:45 Ubuntu-Web systemd[1]: apt-daily.service: Consumed 39.898s CPU time.
+2026-11-28T14:53:46.438071+00:00 <30>Nov 28 14:53:45 Ubuntu-Web systemd[1]: Starting Daily apt upgrade and clean activities...
+2026-11-28T14:53:50.769328+00:00 <86>Nov 28 14:53:49 Ubuntu-Web login[3787]: pam_unix(login:session): session opened for user vboxuser(uid=1000) by LOGIN(uid=0)
+2026-11-28T14:53:50.779608+00:00 <30>Nov 28 14:53:49 Ubuntu-Web systemd[1]: Started Session 32 of User vboxuser.
+2026-11-28T14:53:50.780584+00:00 <38>Nov 28 14:53:49 Ubuntu-Web systemd-logind[649]: New session 32 of user vboxuser.
+2026-11-28T14:54:12.815124+00:00 <30>Nov 28 14:54:11 Ubuntu-Web systemd[1]: Reloading.
+2026-11-28T14:54:13.066040+00:00 <28>Nov 28 14:54:11 Ubuntu-Web systemd[1]: Configuration file /run/systemd/system/netplan-ovs-cleanup.service is marked world-inaccessible. This has no effect as configuration data is accessible via APIs without restrictions. Proceeding anyway.
+2026-11-28T14:54:13.074394+00:00 <28>Nov 28 14:54:12 Ubuntu-Web systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+2026-11-28T14:54:13.205671+00:00 <30>Nov 28 14:54:12 Ubuntu-Web systemd[1]: Reloading.
+2026-11-28T14:54:13.400156+00:00 <28>Nov 28 14:54:12 Ubuntu-Web systemd[1]: Configuration file /run/systemd/system/netplan-ovs-cleanup.service is marked world-inaccessible. This has no effect as configuration data is accessible via APIs without restrictions. Proceeding anyway.
+2026-11-28T14:54:13.406530+00:00 <28>Nov 28 14:54:12 Ubuntu-Web systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+2026-11-28T14:54:13.593700+00:00 <30>Nov 28 14:54:12 Ubuntu-Web systemd[1]: Reloading.
+2026-11-28T14:54:13.785936+00:00 <28>Nov 28 14:54:12 Ubuntu-Web systemd[1]: Configuration file /run/systemd/system/netplan-ovs-cleanup.service is marked world-inaccessible. This has no effect as configuration data is accessible via APIs without restrictions. Proceeding anyway.
+2026-11-28T14:54:13.792772+00:00 <28>Nov 28 14:54:12 Ubuntu-Web systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+2026-11-28T14:54:13.895539+00:00 <30>Nov 28 14:54:12 Ubuntu-Web systemd[1]: Stopping The Apache HTTP Server...
+2026-11-28T14:54:14.008309+00:00 <30>Nov 28 14:54:12 Ubuntu-Web apachectl[4105]: AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 10.0.20.10. Set the 'ServerName' directive globally to suppress this message
+2026-11-28T14:54:14.014175+00:00 <131>Nov 28 14:54:12 Ubuntu-Web apache-error: [Sat Nov 28 14:54:12.939334 2026] [mpm_prefork:notice] [pid 751] AH00170: caught SIGWINCH, shutting down gracefully
+2026-11-28T14:54:14.050035+00:00 <30>Nov 28 14:54:12 Ubuntu-Web systemd[1]: apache2.service: Deactivated successfully.
+2026-11-28T14:54:14.050035+00:00 <30>Nov 28 14:54:12 Ubuntu-Web systemd[1]: Stopped The Apache HTTP Server.
+2026-11-28T14:54:14.051006+00:00 <30>Nov 28 14:54:12 Ubuntu-Web systemd[1]: apache2.service: Consumed 2.571s CPU time.
+2026-11-28T14:54:14.051006+00:00 <30>Nov 28 14:54:12 Ubuntu-Web systemd[1]: Starting The Apache HTTP Server...
+2026-11-28T14:54:14.116357+00:00 <30>Nov 28 14:54:13 Ubuntu-Web apachectl[4111]: AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 10.0.20.10. Set the 'ServerName' directive globally to suppress this message
+2026-11-28T14:54:14.123192+00:00 <30>Nov 28 14:54:13 Ubuntu-Web systemd[1]: Started The Apache HTTP Server.
+2026-11-28T14:54:14.195788+00:00 <131>Nov 28 14:54:13 Ubuntu-Web apache-error: [Sat Nov 28 14:54:13.125922 2026] [mpm_prefork:notice] [pid 4112] AH00163: Apache/2.4.52 (Ubuntu) configured -- resuming normal operations
+2026-11-28T14:54:14.210489+00:00 <131>Nov 28 14:54:13 Ubuntu-Web apache-error: [Sat Nov 28 14:54:13.140740 2026] [core:notice] [pid 4112] AH00094: Command line: '/usr/sbin/apache2'
+2026-11-28T14:54:14.242784+00:00 <30>Nov 28 14:54:13 Ubuntu-Web systemd[1]: Reloading.
+2026-11-28T14:54:14.420124+00:00 <28>Nov 28 14:54:13 Ubuntu-Web systemd[1]: Configuration file /run/systemd/system/netplan-ovs-cleanup.service is marked world-inaccessible. This has no effect as configuration data is accessible via APIs without restrictions. Proceeding anyway.
+2026-11-28T14:54:14.426526+00:00 <28>Nov 28 14:54:13 Ubuntu-Web systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+2026-11-28T14:54:50.026227+00:00 <31>Nov 28 14:54:48 Ubuntu-Web php8.1-common: php_invoke calendar: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:50.060399+00:00 <31>Nov 28 14:54:48 Ubuntu-Web php8.1-common: php_invoke calendar: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:50.339675+00:00 <31>Nov 28 14:54:49 Ubuntu-Web php8.1-common: php_invoke ctype: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:50.368971+00:00 <31>Nov 28 14:54:49 Ubuntu-Web php8.1-common: php_invoke ctype: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:50.640438+00:00 <31>Nov 28 14:54:49 Ubuntu-Web php8.1-common: php_invoke exif: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:50.671687+00:00 <31>Nov 28 14:54:49 Ubuntu-Web php8.1-common: php_invoke exif: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:50.947034+00:00 <31>Nov 28 14:54:49 Ubuntu-Web php8.1-common: php_invoke fileinfo: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:50.979256+00:00 <31>Nov 28 14:54:49 Ubuntu-Web php8.1-common: php_invoke fileinfo: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:51.242914+00:00 <31>Nov 28 14:54:50 Ubuntu-Web php8.1-common: php_invoke ffi: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:51.275140+00:00 <31>Nov 28 14:54:50 Ubuntu-Web php8.1-common: php_invoke ffi: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:51.542773+00:00 <31>Nov 28 14:54:50 Ubuntu-Web php8.1-common: php_invoke ftp: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:51.574998+00:00 <31>Nov 28 14:54:50 Ubuntu-Web php8.1-common: php_invoke ftp: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:51.847440+00:00 <31>Nov 28 14:54:50 Ubuntu-Web php8.1-common: php_invoke gettext: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:51.881619+00:00 <31>Nov 28 14:54:50 Ubuntu-Web php8.1-common: php_invoke gettext: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:52.156071+00:00 <31>Nov 28 14:54:51 Ubuntu-Web php8.1-common: php_invoke iconv: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:52.186342+00:00 <31>Nov 28 14:54:51 Ubuntu-Web php8.1-common: php_invoke iconv: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:52.456763+00:00 <31>Nov 28 14:54:51 Ubuntu-Web php8.1-common: php_invoke pdo: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:52.486057+00:00 <31>Nov 28 14:54:51 Ubuntu-Web php8.1-common: php_invoke pdo: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:52.782132+00:00 <31>Nov 28 14:54:51 Ubuntu-Web php8.1-common: php_invoke phar: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:52.820042+00:00 <31>Nov 28 14:54:51 Ubuntu-Web php8.1-common: php_invoke phar: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:53.156346+00:00 <31>Nov 28 14:54:52 Ubuntu-Web php8.1-common: php_invoke posix: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:53.185749+00:00 <31>Nov 28 14:54:52 Ubuntu-Web php8.1-common: php_invoke posix: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:53.455415+00:00 <31>Nov 28 14:54:52 Ubuntu-Web php8.1-common: php_invoke shmop: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:53.485687+00:00 <31>Nov 28 14:54:52 Ubuntu-Web php8.1-common: php_invoke shmop: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:53.741894+00:00 <31>Nov 28 14:54:52 Ubuntu-Web php8.1-common: php_invoke sockets: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:53.769236+00:00 <31>Nov 28 14:54:52 Ubuntu-Web php8.1-common: php_invoke sockets: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:54.021179+00:00 <31>Nov 28 14:54:52 Ubuntu-Web php8.1-common: php_invoke sysvmsg: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:54.051629+00:00 <31>Nov 28 14:54:52 Ubuntu-Web php8.1-common: php_invoke sysvmsg: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:54.313335+00:00 <31>Nov 28 14:54:53 Ubuntu-Web php8.1-common: php_invoke sysvsem: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:54.341642+00:00 <31>Nov 28 14:54:53 Ubuntu-Web php8.1-common: php_invoke sysvsem: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:54.599439+00:00 <31>Nov 28 14:54:53 Ubuntu-Web php8.1-common: php_invoke sysvshm: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:54.626781+00:00 <31>Nov 28 14:54:53 Ubuntu-Web php8.1-common: php_invoke sysvshm: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:54.878719+00:00 <31>Nov 28 14:54:53 Ubuntu-Web php8.1-common: php_invoke tokenizer: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:54.904106+00:00 <31>Nov 28 14:54:53 Ubuntu-Web php8.1-common: php_invoke tokenizer: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:55.192564+00:00 <31>Nov 28 14:54:54 Ubuntu-Web php8.1-gd: php_invoke gd: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:55.218928+00:00 <31>Nov 28 14:54:54 Ubuntu-Web php8.1-gd: php_invoke gd: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:55.520667+00:00 <31>Nov 28 14:54:54 Ubuntu-Web php8.1-mysql: php_invoke mysqlnd: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:55.548986+00:00 <31>Nov 28 14:54:54 Ubuntu-Web php8.1-mysql: php_invoke mysqlnd: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:55.798975+00:00 <31>Nov 28 14:54:54 Ubuntu-Web php8.1-mysql: php_invoke mysqli: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:55.826313+00:00 <31>Nov 28 14:54:54 Ubuntu-Web php8.1-mysql: php_invoke mysqli: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:56.075320+00:00 <31>Nov 28 14:54:54 Ubuntu-Web php8.1-mysql: php_invoke pdo_mysql: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:56.102660+00:00 <31>Nov 28 14:54:55 Ubuntu-Web php8.1-mysql: php_invoke pdo_mysql: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:56.376078+00:00 <31>Nov 28 14:54:55 Ubuntu-Web php8.1-readline: php_invoke readline: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:56.402447+00:00 <31>Nov 28 14:54:55 Ubuntu-Web php8.1-readline: php_invoke readline: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:56.675866+00:00 <31>Nov 28 14:54:55 Ubuntu-Web php8.1-opcache: php_invoke opcache: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:56.702231+00:00 <31>Nov 28 14:54:55 Ubuntu-Web php8.1-opcache: php_invoke opcache: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:56.985417+00:00 <31>Nov 28 14:54:55 Ubuntu-Web php8.1-cli: php_invoke ftp: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:57.012760+00:00 <31>Nov 28 14:54:55 Ubuntu-Web php8.1-cli: php_invoke tokenizer: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:57.040102+00:00 <31>Nov 28 14:54:55 Ubuntu-Web php8.1-cli: php_invoke sysvshm: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:57.066465+00:00 <31>Nov 28 14:54:55 Ubuntu-Web php8.1-cli: php_invoke gd: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:57.093810+00:00 <31>Nov 28 14:54:56 Ubuntu-Web php8.1-cli: php_invoke sockets: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:57.121148+00:00 <31>Nov 28 14:54:56 Ubuntu-Web php8.1-cli: php_invoke ctype: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:57.147516+00:00 <31>Nov 28 14:54:56 Ubuntu-Web php8.1-cli: php_invoke shmop: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:57.173923+00:00 <31>Nov 28 14:54:56 Ubuntu-Web php8.1-cli: php_invoke mysqli: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:57.201266+00:00 <31>Nov 28 14:54:56 Ubuntu-Web php8.1-cli: php_invoke fileinfo: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:57.228607+00:00 <31>Nov 28 14:54:56 Ubuntu-Web php8.1-cli: php_invoke gettext: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:57.255949+00:00 <31>Nov 28 14:54:56 Ubuntu-Web php8.1-cli: php_invoke exif: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:57.283299+00:00 <31>Nov 28 14:54:56 Ubuntu-Web php8.1-cli: php_invoke iconv: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:57.310633+00:00 <31>Nov 28 14:54:56 Ubuntu-Web php8.1-cli: php_invoke posix: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:57.337975+00:00 <31>Nov 28 14:54:56 Ubuntu-Web php8.1-cli: php_invoke ffi: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:57.366291+00:00 <31>Nov 28 14:54:56 Ubuntu-Web php8.1-cli: php_invoke phar: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:57.394613+00:00 <31>Nov 28 14:54:56 Ubuntu-Web php8.1-cli: php_invoke mysqlnd: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:57.422928+00:00 <31>Nov 28 14:54:56 Ubuntu-Web php8.1-cli: php_invoke opcache: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:57.450273+00:00 <31>Nov 28 14:54:56 Ubuntu-Web php8.1-cli: php_invoke readline: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:57.477613+00:00 <31>Nov 28 14:54:56 Ubuntu-Web php8.1-cli: php_invoke pdo_mysql: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:57.505930+00:00 <31>Nov 28 14:54:56 Ubuntu-Web php8.1-cli: php_invoke sysvmsg: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:57.533276+00:00 <31>Nov 28 14:54:56 Ubuntu-Web php8.1-cli: php_invoke pdo: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:57.560616+00:00 <31>Nov 28 14:54:56 Ubuntu-Web php8.1-cli: php_invoke calendar: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:57.587959+00:00 <31>Nov 28 14:54:56 Ubuntu-Web php8.1-cli: php_invoke sysvsem: already enabled for PHP 8.1 cli sapi
+2026-11-28T14:54:57.860402+00:00 <31>Nov 28 14:54:56 Ubuntu-Web libapache2-mod-php8.1: php_invoke ftp: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:57.887745+00:00 <31>Nov 28 14:54:56 Ubuntu-Web libapache2-mod-php8.1: php_invoke tokenizer: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:57.915086+00:00 <31>Nov 28 14:54:56 Ubuntu-Web libapache2-mod-php8.1: php_invoke sysvshm: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:57.943405+00:00 <31>Nov 28 14:54:56 Ubuntu-Web libapache2-mod-php8.1: php_invoke gd: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:57.970747+00:00 <31>Nov 28 14:54:56 Ubuntu-Web libapache2-mod-php8.1: php_invoke sockets: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:57.999063+00:00 <31>Nov 28 14:54:56 Ubuntu-Web libapache2-mod-php8.1: php_invoke ctype: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:58.027384+00:00 <31>Nov 28 14:54:56 Ubuntu-Web libapache2-mod-php8.1: php_invoke shmop: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:58.055706+00:00 <31>Nov 28 14:54:56 Ubuntu-Web libapache2-mod-php8.1: php_invoke mysqli: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:58.084022+00:00 <31>Nov 28 14:54:57 Ubuntu-Web libapache2-mod-php8.1: php_invoke fileinfo: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:58.113317+00:00 <31>Nov 28 14:54:57 Ubuntu-Web libapache2-mod-php8.1: php_invoke gettext: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:58.142613+00:00 <31>Nov 28 14:54:57 Ubuntu-Web libapache2-mod-php8.1: php_invoke exif: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:58.170930+00:00 <31>Nov 28 14:54:57 Ubuntu-Web libapache2-mod-php8.1: php_invoke iconv: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:58.199249+00:00 <31>Nov 28 14:54:57 Ubuntu-Web libapache2-mod-php8.1: php_invoke posix: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:58.227568+00:00 <31>Nov 28 14:54:57 Ubuntu-Web libapache2-mod-php8.1: php_invoke ffi: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:58.254908+00:00 <31>Nov 28 14:54:57 Ubuntu-Web libapache2-mod-php8.1: php_invoke phar: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:58.284204+00:00 <31>Nov 28 14:54:57 Ubuntu-Web libapache2-mod-php8.1: php_invoke mysqlnd: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:58.312523+00:00 <31>Nov 28 14:54:57 Ubuntu-Web libapache2-mod-php8.1: php_invoke opcache: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:58.340842+00:00 <31>Nov 28 14:54:57 Ubuntu-Web libapache2-mod-php8.1: php_invoke readline: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:58.369160+00:00 <31>Nov 28 14:54:57 Ubuntu-Web libapache2-mod-php8.1: php_invoke pdo_mysql: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:58.396500+00:00 <31>Nov 28 14:54:57 Ubuntu-Web libapache2-mod-php8.1: php_invoke sysvmsg: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:58.423843+00:00 <31>Nov 28 14:54:57 Ubuntu-Web libapache2-mod-php8.1: php_invoke pdo: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:58.451185+00:00 <31>Nov 28 14:54:57 Ubuntu-Web libapache2-mod-php8.1: php_invoke calendar: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:58.479505+00:00 <31>Nov 28 14:54:57 Ubuntu-Web libapache2-mod-php8.1: php_invoke sysvsem: already enabled for PHP 8.1 apache2 sapi
+2026-11-28T14:54:58.579106+00:00 <30>Nov 28 14:54:57 Ubuntu-Web libapache2-mod-php8.1: libapache2-mod-php8.1: not switching MPM - already enabled
+2026-11-28T14:54:58.843738+00:00 <30>Nov 28 14:54:57 Ubuntu-Web systemd[1]: Stopping The Apache HTTP Server...
+2026-11-28T14:54:58.889635+00:00 <30>Nov 28 14:54:57 Ubuntu-Web apachectl[17558]: AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 10.0.20.10. Set the 'ServerName' directive globally to suppress this message
+2026-11-28T14:54:58.889635+00:00 <131>Nov 28 14:54:57 Ubuntu-Web apache-error: [Sat Nov 28 14:54:57.810136 2026] [mpm_prefork:notice] [pid 4112] AH00170: caught SIGWINCH, shutting down gracefully
+2026-11-28T14:54:58.949200+00:00 <29>Nov 28 14:54:57 Ubuntu-Web systemd[1]: apache2.service: Killing process 4116 (apache2) with signal SIGKILL.
+2026-11-28T14:54:58.952131+00:00 <29>Nov 28 14:54:57 Ubuntu-Web systemd[1]: apache2.service: Killing process 4117 (apache2) with signal SIGKILL.
+2026-11-28T14:54:58.953108+00:00 <30>Nov 28 14:54:57 Ubuntu-Web systemd[1]: apache2.service: Deactivated successfully.
+2026-11-28T14:54:58.953108+00:00 <30>Nov 28 14:54:57 Ubuntu-Web systemd[1]: apache2.service: Unit process 4116 (apache2) remains running after unit stopped.
+2026-11-28T14:54:58.953108+00:00 <30>Nov 28 14:54:57 Ubuntu-Web systemd[1]: apache2.service: Unit process 4117 (apache2) remains running after unit stopped.
+2026-11-28T14:54:58.953108+00:00 <30>Nov 28 14:54:57 Ubuntu-Web systemd[1]: Stopped The Apache HTTP Server.
+2026-11-28T14:54:58.953108+00:00 <28>Nov 28 14:54:57 Ubuntu-Web systemd[1]: apache2.service: Found left-over process 4116 (apache2) in control group while starting unit. Ignoring.
+2026-11-28T14:54:58.954082+00:00 <28>Nov 28 14:54:57 Ubuntu-Web systemd[1]: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
+2026-11-28T14:54:58.954082+00:00 <28>Nov 28 14:54:57 Ubuntu-Web systemd[1]: apache2.service: Found left-over process 4117 (apache2) in control group while starting unit. Ignoring.
+2026-11-28T14:54:58.954082+00:00 <28>Nov 28 14:54:57 Ubuntu-Web systemd[1]: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
+2026-11-28T14:54:58.954082+00:00 <30>Nov 28 14:54:57 Ubuntu-Web systemd[1]: Starting The Apache HTTP Server...
+2026-11-28T14:54:59.000955+00:00 <30>Nov 28 14:54:57 Ubuntu-Web apachectl[17564]: AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 10.0.20.10. Set the 'ServerName' directive globally to suppress this message
+2026-11-28T14:54:59.009743+00:00 <30>Nov 28 14:54:57 Ubuntu-Web systemd[1]: Started The Apache HTTP Server.
+2026-11-28T14:54:59.110323+00:00 <131>Nov 28 14:54:58 Ubuntu-Web apache-error: [Sat Nov 28 14:54:58.030917 2026] [mpm_prefork:notice] [pid 17565] AH00163: Apache/2.4.52 (Ubuntu) configured -- resuming normal operations
+2026-11-28T14:54:59.113252+00:00 <131>Nov 28 14:54:58 Ubuntu-Web apache-error: [Sat Nov 28 14:54:58.033747 2026] [core:notice] [pid 17565] AH00094: Command line: '/usr/sbin/apache2'
+2026-11-28T14:55:10.344787+00:00 <30>Nov 28 14:55:09 Ubuntu-Web systemd[1]: Reloading.
+2026-11-28T14:55:10.608572+00:00 <28>Nov 28 14:55:09 Ubuntu-Web systemd[1]: Configuration file /run/systemd/system/netplan-ovs-cleanup.service is marked world-inaccessible. This has no effect as configuration data is accessible via APIs without restrictions. Proceeding anyway.
+2026-11-28T14:55:10.630056+00:00 <28>Nov 28 14:55:09 Ubuntu-Web systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+2026-11-28T14:55:10.796063+00:00 <30>Nov 28 14:55:09 Ubuntu-Web systemd[1]: Starting Check to see whether there is a new version of Ubuntu available...
+2026-11-28T14:55:10.818518+00:00 <30>Nov 28 14:55:09 Ubuntu-Web release-upgrade-motd[18093]: New release '24.04.5 LTS' available.
+2026-11-28T14:55:10.819496+00:00 <30>Nov 28 14:55:09 Ubuntu-Web release-upgrade-motd[18093]: Run 'do-release-upgrade' to upgrade to it.
+2026-11-28T14:55:10.821452+00:00 <30>Nov 28 14:55:09 Ubuntu-Web systemd[1]: update-notifier-motd.service: Deactivated successfully.
+2026-11-28T14:55:10.822426+00:00 <30>Nov 28 14:55:09 Ubuntu-Web systemd[1]: Finished Check to see whether there is a new version of Ubuntu available.
+2026-11-28T14:55:10.838050+00:00 <30>Nov 28 14:55:09 Ubuntu-Web systemd[1]: apt-daily-upgrade.timer: Deactivated successfully.
+2026-11-28T14:55:10.838050+00:00 <30>Nov 28 14:55:09 Ubuntu-Web systemd[1]: Stopped Daily apt upgrade and clean activities.
+2026-11-28T14:55:10.839026+00:00 <30>Nov 28 14:55:09 Ubuntu-Web systemd[1]: Stopping Daily apt upgrade and clean activities...
+2026-11-28T14:55:10.839026+00:00 <30>Nov 28 14:55:09 Ubuntu-Web systemd[1]: Started Daily apt upgrade and clean activities.
+2026-11-28T14:55:10.840977+00:00 <30>Nov 28 14:55:09 Ubuntu-Web systemd[1]: apt-daily.timer: Deactivated successfully.
+2026-11-28T14:55:10.841958+00:00 <30>Nov 28 14:55:09 Ubuntu-Web systemd[1]: Stopped Daily apt download activities.
+2026-11-28T14:55:10.841958+00:00 <30>Nov 28 14:55:09 Ubuntu-Web systemd[1]: Stopping Daily apt download activities...
+2026-11-28T14:55:10.841958+00:00 <30>Nov 28 14:55:09 Ubuntu-Web systemd[1]: Started Daily apt download activities.
+2026-11-28T15:00:26.916428+00:00 <29>Nov 28 15:00:25 Ubuntu-Web systemd[1]: Reexecuting.
+2026-11-28T15:00:26.972853+00:00 <30>Nov 28 15:00:25 Ubuntu-Web kernel: [33836.516250] systemd[1]: systemd 249.11-0ubuntu3.23 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY -P11KIT -QRENCODE +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+2026-11-28T15:00:26.972853+00:00 <30>Nov 28 15:00:25 Ubuntu-Web kernel: [33836.516274] systemd[1]: Detected virtualization oracle.
+2026-11-28T15:00:26.972853+00:00 <30>Nov 28 15:00:25 Ubuntu-Web kernel: [33836.516277] systemd[1]: Detected architecture x86-64.
+2026-11-28T15:00:27.282338+00:00 <28>Nov 28 15:00:26 Ubuntu-Web kernel: [33836.828383] systemd[1]: Configuration file /run/systemd/system/netplan-ovs-cleanup.service is marked world-inaccessible. This has no effect as configuration data is accessible via APIs without restrictions. Proceeding anyway.
+2026-11-28T15:00:27.309772+00:00 <28>Nov 28 15:00:26 Ubuntu-Web kernel: [33836.855204] systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+2026-11-28T15:01:33.336814+00:00 <30>Nov 28 15:01:32 Ubuntu-Web systemd[1]: apt-daily-upgrade.service: Deactivated successfully.
+2026-11-28T15:01:33.359417+00:00 <30>Nov 28 15:01:32 Ubuntu-Web systemd[1]: Finished Daily apt upgrade and clean activities.
+2026-11-28T15:01:33.367136+00:00 <30>Nov 28 15:01:32 Ubuntu-Web systemd[1]: apt-daily-upgrade.service: Consumed 5min 17.010s CPU time.
+2026-11-28T15:02:09.625229+00:00 <38>Nov 28 15:02:08 Ubuntu-Web sshd[35207]: Accepted password for vboxuser from 10.0.10.2 port 57585 ssh2
+2026-11-28T15:02:09.648407+00:00 <86>Nov 28 15:02:08 Ubuntu-Web sshd[35207]: pam_unix(sshd:session): session opened for user vboxuser(uid=1000) by (uid=0)
+2026-11-28T15:02:09.648407+00:00 <38>Nov 28 15:02:08 Ubuntu-Web systemd-logind[649]: New session 33 of user vboxuser.
+2026-11-28T15:02:09.656223+00:00 <30>Nov 28 15:02:08 Ubuntu-Web systemd[1]: Started Session 33 of User vboxuser.
+2026-11-28T15:05:48.895898+00:00 <85>Nov 28 15:05:47 Ubuntu-Web sudo: vboxuser : TTY=pts/1 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/bin/tee /etc/rsyslog.d/90-forward.conf
+2026-11-28T15:05:48.916406+00:00 <86>Nov 28 15:05:47 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+2026-11-28T15:05:48.919334+00:00 <86>Nov 28 15:05:47 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+2026-11-28T15:06:03.110417+00:00 <85>Nov 28 15:06:02 Ubuntu-Web sudo: vboxuser : TTY=pts/1 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/sbin/rsyslogd -N1
+2026-11-28T15:06:03.115296+00:00 <86>Nov 28 15:06:02 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+2026-11-28T15:06:03.136781+00:00 <86>Nov 28 15:06:02 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+2026-11-28T15:06:03.144596+00:00 <85>Nov 28 15:06:02 Ubuntu-Web sudo: vboxuser : TTY=pts/1 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/bin/systemctl restart rsyslog
+2026-11-28T15:06:03.147518+00:00 <86>Nov 28 15:06:02 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+2026-11-28T15:06:03.215972+00:00 <30>Nov 28 15:06:02 Ubuntu-Web systemd[1]: Stopping System Logging Service...
+2026-11-28T15:06:03.216949+00:00 <44>Nov 28 15:06:02 Ubuntu-Web rsyslogd: imfile: internal error? inotify provided watch descriptor 5 which we could not find in our tables - ignored [v8.2112.0 try https://www.rsyslog.com/e/2175 ]
+2026-11-28T15:06:03.216949+00:00 <46>Nov 28 15:06:02 Ubuntu-Web rsyslogd: [origin software="rsyslogd" swVersion="8.2112.0" x-pid="3091" x-info="https://www.rsyslog.com"] exiting on signal 15.
+2026-11-28T15:06:03.216949+00:00 <30>Nov 28 15:06:02 Ubuntu-Web systemd[1]: rsyslog.service: Deactivated successfully.
+2026-11-28T15:06:03.216949+00:00 <30>Nov 28 15:06:02 Ubuntu-Web systemd[1]: Stopped System Logging Service.
+2026-11-28T15:06:03.216949+00:00 <30>Nov 28 15:06:02 Ubuntu-Web systemd[1]: Starting System Logging Service...
+2026-11-28T15:06:03.217928+00:00 <30>Nov 28 15:06:02 Ubuntu-Web systemd[1]: Started System Logging Service.
+2026-11-28T15:06:03.217928+00:00 <86>Nov 28 15:06:02 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+2026-11-28T15:06:03.217928+00:00 <46>Nov 28 15:06:02 Ubuntu-Web rsyslogd: imuxsock: Acquired UNIX socket '/run/systemd/journal/syslog' (fd 3) from systemd.  [v8.2112.0]
+2026-11-28T15:06:03.218903+00:00 <46>Nov 28 15:06:02 Ubuntu-Web rsyslogd: rsyslogd's groupid changed to 113
+2026-11-28T15:06:03.218903+00:00 <46>Nov 28 15:06:02 Ubuntu-Web rsyslogd: rsyslogd's userid changed to 106
+2026-11-28T15:06:03.218903+00:00 <46>Nov 28 15:06:02 Ubuntu-Web rsyslogd: [origin software="rsyslogd" swVersion="8.2112.0" x-pid="35291" x-info="https://www.rsyslog.com"] start
+2026-11-28T15:06:14.389742+00:00 <13>Nov 28 15:06:13 Ubuntu-Web vboxuser: TEST_SYSLOG_UBUNTU_WEB
+2026-11-28T15:06:14.472173+00:00 <134>Nov 28 15:06:13 Ubuntu-Web apache-access: 10.0.20.10 - - [28/Nov/2026:15:06:13 +0000] "HEAD / HTTP/1.1" 200 255 "-" "curl/7.81.0"
+2026-11-28T15:07:25.134266+00:00 <85>Nov 28 15:07:24 Ubuntu-Web sudo: vboxuser : TTY=pts/1 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/sbin/usermod -aG adm syslog
+2026-11-28T15:07:25.137211+00:00 <86>Nov 28 15:07:24 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+2026-11-28T15:07:25.154581+00:00 <86>Nov 28 15:07:24 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+2026-11-28T15:07:25.160438+00:00 <85>Nov 28 15:07:24 Ubuntu-Web sudo: vboxuser : TTY=pts/1 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/bin/systemctl restart rsyslog
+2026-11-28T15:07:25.161515+00:00 <86>Nov 28 15:07:24 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+2026-11-28T15:07:25.208350+00:00 <30>Nov 28 15:07:24 Ubuntu-Web systemd[1]: Stopping System Logging Service...
+2026-11-28T15:07:25.211270+00:00 <46>Nov 28 15:07:24 Ubuntu-Web rsyslogd: [origin software="rsyslogd" swVersion="8.2112.0" x-pid="35291" x-info="https://www.rsyslog.com"] exiting on signal 15.
+2026-11-28T15:07:25.211270+00:00 <30>Nov 28 15:07:24 Ubuntu-Web systemd[1]: rsyslog.service: Deactivated successfully.
+2026-11-28T15:07:25.211270+00:00 <30>Nov 28 15:07:24 Ubuntu-Web systemd[1]: Stopped System Logging Service.
+2026-11-28T15:07:25.211270+00:00 <30>Nov 28 15:07:24 Ubuntu-Web systemd[1]: Starting System Logging Service...
+2026-11-28T15:07:25.212250+00:00 <30>Nov 28 15:07:24 Ubuntu-Web systemd[1]: Started System Logging Service.
+2026-11-28T15:07:25.216732+00:00 <86>Nov 28 15:07:24 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+2026-11-28T15:07:25.217729+00:00 <46>Nov 28 15:07:24 Ubuntu-Web rsyslogd: imuxsock: Acquired UNIX socket '/run/systemd/journal/syslog' (fd 3) from systemd.  [v8.2112.0]
+2026-11-28T15:07:25.217729+00:00 <46>Nov 28 15:07:24 Ubuntu-Web rsyslogd: rsyslogd's groupid changed to 113
+2026-11-28T15:07:25.217729+00:00 <46>Nov 28 15:07:24 Ubuntu-Web rsyslogd: rsyslogd's userid changed to 106
+2026-11-28T15:07:25.218697+00:00 <46>Nov 28 15:07:24 Ubuntu-Web rsyslogd: [origin software="rsyslogd" swVersion="8.2112.0" x-pid="35310" x-info="https://www.rsyslog.com"] start
+2026-11-28T15:09:01.982105+00:00 <30>Nov 28 15:09:00 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-28T15:09:02.288274+00:00 <30>Nov 28 15:09:01 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-28T15:09:02.288274+00:00 <30>Nov 28 15:09:01 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-28T15:09:02.467115+00:00 <86>Nov 28 15:09:01 Ubuntu-Web CRON[35365]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-28T15:09:02.468085+00:00 <78>Nov 28 15:09:01 Ubuntu-Web CRON[35366]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-28T15:09:02.471016+00:00 <86>Nov 28 15:09:01 Ubuntu-Web CRON[35365]: pam_unix(cron:session): session closed for user root
+2026-11-28T15:10:39.121854+00:00 <6>Nov 28 15:10:30 Ubuntu-Web kernel: [34441.152045] usb 2-1: USB disconnect, device number 5
+2026-11-28T15:10:39.588460+00:00 <6>Nov 28 15:10:31 Ubuntu-Web kernel: [34441.643676] usb 2-1: new full-speed USB device number 6 using ohci-pci
+2026-11-28T15:10:40.276753+00:00 <6>Nov 28 15:10:31 Ubuntu-Web kernel: [34442.333224] usb 2-1: New USB device found, idVendor=80ee, idProduct=0021, bcdDevice= 1.00
+2026-11-28T15:10:40.277730+00:00 <6>Nov 28 15:10:31 Ubuntu-Web kernel: [34442.333230] usb 2-1: New USB device strings: Mfr=1, Product=3, SerialNumber=0
+2026-11-28T15:10:40.277730+00:00 <6>Nov 28 15:10:31 Ubuntu-Web kernel: [34442.333232] usb 2-1: Product: USB Tablet
+2026-11-28T15:10:40.277730+00:00 <6>Nov 28 15:10:31 Ubuntu-Web kernel: [34442.333233] usb 2-1: Manufacturer: VirtualBox
+2026-11-28T15:10:40.502586+00:00 <6>Nov 28 15:10:31 Ubuntu-Web kernel: [34442.558729] input: VirtualBox USB Tablet as /devices/pci0000:00/0000:00:06.0/usb2/2-1/2-1:1.0/0003:80EE:0021.0005/input/input11
+2026-11-28T15:10:40.502586+00:00 <6>Nov 28 15:10:31 Ubuntu-Web kernel: [34442.559357] hid-generic 0003:80EE:0021.0005: input,hidraw0: USB HID v1.10 Mouse [VirtualBox USB Tablet] on usb-0000:00:06.0-1/input0
+2026-11-28T15:14:14.530156+00:00 <30>Nov 28 15:14:13 Ubuntu-Web systemd-resolved[599]: Clock change detected. Flushing caches.
+2026-11-28T15:14:14.655399+00:00 <30>Nov 28 15:14:13 Ubuntu-Web systemd[1]: Starting Refresh fwupd metadata and update motd...
+2026-11-28T15:14:15.177680+00:00 <30>Nov 28 15:14:14 Ubuntu-Web systemd[1]: fwupd-refresh.service: Deactivated successfully.
+2026-11-28T15:14:15.178656+00:00 <30>Nov 28 15:14:14 Ubuntu-Web systemd[1]: Finished Refresh fwupd metadata and update motd.
+2026-11-28T15:17:03.057710+00:00 <86>Nov 28 15:17:02 Ubuntu-Web CRON[35380]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-28T15:17:03.117772+00:00 <78>Nov 28 15:17:02 Ubuntu-Web CRON[35381]: (root) CMD (   cd / && run-parts --report /etc/cron.hourly)
+2026-11-28T15:17:03.122656+00:00 <86>Nov 28 15:17:02 Ubuntu-Web CRON[35380]: pam_unix(cron:session): session closed for user root
+2026-11-28T15:39:02.622338+00:00 <86>Nov 28 15:39:01 Ubuntu-Web CRON[35391]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-28T15:39:02.731620+00:00 <78>Nov 28 15:39:01 Ubuntu-Web CRON[35392]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-28T15:39:02.737488+00:00 <86>Nov 28 15:39:01 Ubuntu-Web CRON[35391]: pam_unix(cron:session): session closed for user root
+2026-11-28T15:39:04.506881+00:00 <30>Nov 28 15:39:03 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-28T15:39:05.699587+00:00 <30>Nov 28 15:39:04 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-28T15:39:05.702516+00:00 <30>Nov 28 15:39:04 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-28T15:39:05.715215+00:00 <30>Nov 28 15:39:04 Ubuntu-Web systemd[1]: phpsessionclean.service: Consumed 1.163s CPU time.
+2026-11-28T16:09:02.803074+00:00 <86>Nov 28 16:09:01 Ubuntu-Web CRON[35446]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-28T16:09:02.854276+00:00 <78>Nov 28 16:09:01 Ubuntu-Web CRON[35447]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-28T16:09:02.874788+00:00 <86>Nov 28 16:09:01 Ubuntu-Web CRON[35446]: pam_unix(cron:session): session closed for user root
+2026-11-28T16:09:04.450215+00:00 <30>Nov 28 16:09:03 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-28T16:09:04.763716+00:00 <30>Nov 28 16:09:03 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-28T16:09:04.765681+00:00 <30>Nov 28 16:09:03 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-28T16:17:02.886646+00:00 <86>Nov 28 16:17:01 Ubuntu-Web CRON[35498]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-28T16:17:02.902720+00:00 <78>Nov 28 16:17:01 Ubuntu-Web CRON[35499]: (root) CMD (   cd / && run-parts --report /etc/cron.hourly)
+2026-11-28T16:17:02.909511+00:00 <86>Nov 28 16:17:01 Ubuntu-Web CRON[35498]: pam_unix(cron:session): session closed for user root
+2026-11-28T16:39:02.892676+00:00 <86>Nov 28 16:39:01 Ubuntu-Web CRON[35508]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-28T16:39:02.910245+00:00 <78>Nov 28 16:39:01 Ubuntu-Web CRON[35509]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-28T16:39:02.913182+00:00 <86>Nov 28 16:39:01 Ubuntu-Web CRON[35508]: pam_unix(cron:session): session closed for user root
+2026-11-28T16:39:09.410137+00:00 <30>Nov 28 16:39:08 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-28T16:39:09.600408+00:00 <30>Nov 28 16:39:08 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-28T16:39:09.601382+00:00 <30>Nov 28 16:39:08 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-29T03:40:48.305603+00:00 <30>Nov 28 16:40:09 Ubuntu-Web systemd[1]: Starting Refresh fwupd metadata and update motd...
+2026-11-29T03:40:51.482433+00:00 <30>Nov 28 16:40:12 Ubuntu-Web systemd[1]: fwupd-refresh.service: Deactivated successfully.
+2026-11-29T03:40:51.504890+00:00 <30>Nov 28 16:40:12 Ubuntu-Web systemd[1]: Finished Refresh fwupd metadata and update motd.
+2026-11-29T03:40:51.516609+00:00 <30>Nov 28 16:40:12 Ubuntu-Web systemd[1]: fwupd-refresh.service: Consumed 2.540s CPU time.
+2026-11-29T03:41:37.834813+00:00 <86>Nov 28 16:40:58 Ubuntu-Web sshd[2957]: pam_unix(sshd:session): session closed for user vboxuser
+2026-11-29T03:41:38.310641+00:00 <30>Nov 28 16:40:59 Ubuntu-Web systemd[1]: session-30.scope: Deactivated successfully.
+2026-11-29T03:41:38.336029+00:00 <38>Nov 28 16:40:59 Ubuntu-Web systemd-logind[649]: Session 30 logged out. Waiting for processes to exit.
+2026-11-29T03:41:38.379971+00:00 <30>Nov 28 16:40:59 Ubuntu-Web systemd[1]: session-30.scope: Consumed 1.648s CPU time.
+2026-11-29T03:41:38.382902+00:00 <38>Nov 28 16:40:59 Ubuntu-Web systemd-logind[649]: Removed session 30.
+2026-11-29T03:57:22.238701+00:00 <30>Nov 29 03:57:20 Ubuntu-Web systemd-resolved[599]: Clock change detected. Flushing caches.
+2026-11-29T03:57:22.525801+00:00 <30>Nov 29 03:57:20 Ubuntu-Web systemd[1]: Starting Daily apt download activities...
+2026-11-29T03:57:22.659711+00:00 <30>Nov 29 03:57:20 Ubuntu-Web systemd[1]: Starting Daily dpkg database backup service...
+2026-11-29T03:57:22.710489+00:00 <30>Nov 29 03:57:20 Ubuntu-Web systemd[1]: Starting Online ext4 Metadata Check for All Filesystems...
+2026-11-29T03:57:22.795667+00:00 <30>Nov 29 03:57:20 Ubuntu-Web systemd[1]: Starting Refresh fwupd metadata and update motd...
+2026-11-29T03:57:22.870270+00:00 <30>Nov 29 03:57:20 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-29T03:57:22.893707+00:00 <30>Nov 29 03:57:20 Ubuntu-Web systemd[1]: Starting Rotate log files...
+2026-11-29T03:57:23.305757+00:00 <30>Nov 29 03:57:21 Ubuntu-Web systemd[1]: e2scrub_all.service: Deactivated successfully.
+2026-11-29T03:57:23.320411+00:00 <30>Nov 29 03:57:21 Ubuntu-Web systemd[1]: Finished Online ext4 Metadata Check for All Filesystems.
+2026-11-29T03:57:24.541301+00:00 <30>Nov 29 03:57:22 Ubuntu-Web systemd[1]: fwupd-refresh.service: Deactivated successfully.
+2026-11-29T03:57:24.542273+00:00 <30>Nov 29 03:57:22 Ubuntu-Web systemd[1]: Finished Refresh fwupd metadata and update motd.
+2026-11-29T03:57:24.619423+00:00 <30>Nov 29 03:57:22 Ubuntu-Web systemd[1]: Reloading The Apache HTTP Server...
+2026-11-29T03:57:24.825219+00:00 <30>Nov 29 03:57:22 Ubuntu-Web systemd[1]: rsyslog.service: Sent signal SIGHUP to main process 35310 (rsyslogd) on client request.
+2026-11-29T03:57:24.826196+00:00 <30>Nov 29 03:57:22 Ubuntu-Web systemd[1]: logrotate.service: Deactivated successfully.
+2026-11-29T03:57:24.826196+00:00 <30>Nov 29 03:57:22 Ubuntu-Web systemd[1]: Finished Rotate log files.
+2026-11-29T03:57:25.480806+00:00 <30>Nov 29 03:57:23 Ubuntu-Web systemd[1]: dpkg-db-backup.service: Deactivated successfully.
+2026-11-29T03:57:25.483735+00:00 <30>Nov 29 03:57:23 Ubuntu-Web systemd[1]: Finished Daily dpkg database backup service.
+2026-11-29T03:57:25.527677+00:00 <30>Nov 29 03:57:23 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-29T03:57:25.528655+00:00 <30>Nov 29 03:57:23 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-29T03:57:25.580742+00:00 <30>Nov 29 03:57:23 Ubuntu-Web systemd-resolved[599]: Grace period over, resuming full feature set (UDP+EDNS0) for DNS server 8.8.8.8.
+2026-11-29T03:57:25.746065+00:00 <30>Nov 29 03:57:23 Ubuntu-Web apachectl[35744]: AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 10.0.20.10. Set the 'ServerName' directive globally to suppress this message
+2026-11-29T03:57:25.775763+00:00 <46>Nov 29 03:57:23 Ubuntu-Web rsyslogd: [origin software="rsyslogd" swVersion="8.2112.0" x-pid="35310" x-info="https://www.rsyslog.com"] rsyslogd was HUPed
+2026-11-29T03:57:25.802136+00:00 <44>Nov 29 03:57:23 Ubuntu-Web rsyslogd: imfile: internal error? inotify provided watch descriptor 5 which we could not find in our tables - ignored [v8.2112.0 try https://www.rsyslog.com/e/2175 ]
+2026-11-29T03:57:25.831426+00:00 <30>Nov 29 03:57:23 Ubuntu-Web systemd[1]: Reloaded The Apache HTTP Server.
+2026-11-29T03:57:28.027504+00:00 <131>Nov 29 03:57:26 Ubuntu-Web apache-error: [Sun Nov 29 03:57:26.050543 2026] [mpm_prefork:notice] [pid 17565] AH00163: Apache/2.4.52 (Ubuntu) configured -- resuming normal operations
+2026-11-29T03:57:28.027504+00:00 <131>Nov 29 03:57:26 Ubuntu-Web apache-error: [Sun Nov 29 03:57:26.050575 2026] [core:notice] [pid 17565] AH00094: Command line: '/usr/sbin/apache2'
+2026-11-29T03:57:47.530346+00:00 <30>Nov 29 03:57:45 Ubuntu-Web systemd[1]: Starting Update APT News...
+2026-11-29T03:57:47.561594+00:00 <30>Nov 29 03:57:45 Ubuntu-Web systemd[1]: Starting Update the local ESM caches...
+2026-11-29T03:57:48.254362+00:00 <30>Nov 29 03:57:46 Ubuntu-Web systemd[1]: apt-news.service: Deactivated successfully.
+2026-11-29T03:57:48.258023+00:00 <30>Nov 29 03:57:46 Ubuntu-Web systemd[1]: Finished Update APT News.
+2026-11-29T03:57:49.763063+00:00 <30>Nov 29 03:57:47 Ubuntu-Web systemd[1]: esm-cache.service: Deactivated successfully.
+2026-11-29T03:57:49.764032+00:00 <30>Nov 29 03:57:47 Ubuntu-Web systemd[1]: Finished Update the local ESM caches.
+2026-11-29T03:57:53.623776+00:00 <30>Nov 29 03:57:51 Ubuntu-Web systemd[1]: apt-daily.service: Deactivated successfully.
+2026-11-29T03:57:53.624745+00:00 <30>Nov 29 03:57:51 Ubuntu-Web systemd[1]: Finished Daily apt download activities.
+2026-11-29T03:57:53.624745+00:00 <30>Nov 29 03:57:51 Ubuntu-Web systemd[1]: apt-daily.service: Consumed 26.011s CPU time.
+2026-11-29T04:09:03.322081+00:00 <86>Nov 29 04:09:01 Ubuntu-Web CRON[36129]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T04:09:03.350399+00:00 <78>Nov 29 04:09:01 Ubuntu-Web CRON[36130]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-29T04:09:03.358218+00:00 <30>Nov 29 04:09:01 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-29T04:09:03.384957+00:00 <86>Nov 29 04:09:01 Ubuntu-Web CRON[36129]: pam_unix(cron:session): session closed for user root
+2026-11-29T04:09:03.846346+00:00 <30>Nov 29 04:09:01 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-29T04:09:03.855457+00:00 <30>Nov 29 04:09:01 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-29T04:14:40.910578+00:00 <78>Nov 29 04:14:38 Ubuntu-Web systemd-timesyncd[440]: Timed out waiting for reply from 45.252.250.189:123 (3.ubuntu.pool.ntp.org).
+2026-11-29T04:14:40.930117+00:00 <78>Nov 29 04:14:38 Ubuntu-Web systemd-timesyncd[440]: Initial synchronization to time server 115.165.161.155:123 (3.ubuntu.pool.ntp.org).
+2026-11-29T04:17:03.400599+00:00 <86>Nov 29 04:17:01 Ubuntu-Web CRON[36182]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T04:17:03.415243+00:00 <78>Nov 29 04:17:01 Ubuntu-Web CRON[36183]: (root) CMD (   cd / && run-parts --report /etc/cron.hourly)
+2026-11-29T04:17:03.439111+00:00 <86>Nov 29 04:17:01 Ubuntu-Web CRON[36182]: pam_unix(cron:session): session closed for user root
+2026-11-29T04:35:43.264124+00:00 <30>Nov 29 04:35:41 Ubuntu-Web systemd[1]: Starting Refresh fwupd metadata and update motd...
+2026-11-29T04:35:43.845502+00:00 <30>Nov 29 04:35:41 Ubuntu-Web systemd[1]: fwupd-refresh.service: Deactivated successfully.
+2026-11-29T04:35:43.847463+00:00 <30>Nov 29 04:35:41 Ubuntu-Web systemd[1]: Finished Refresh fwupd metadata and update motd.
+2026-11-29T04:39:03.435896+00:00 <86>Nov 29 04:39:01 Ubuntu-Web CRON[36194]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T04:39:03.435896+00:00 <30>Nov 29 04:39:01 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-29T04:39:03.445662+00:00 <78>Nov 29 04:39:01 Ubuntu-Web CRON[36196]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-29T04:39:03.451515+00:00 <86>Nov 29 04:39:01 Ubuntu-Web CRON[36194]: pam_unix(cron:session): session closed for user root
+2026-11-29T04:39:03.715816+00:00 <30>Nov 29 04:39:01 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-29T04:39:03.718742+00:00 <30>Nov 29 04:39:01 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-29T05:00:27.349214+00:00 <30>Nov 29 05:00:25 Ubuntu-Web systemd[1]: Starting Refresh fwupd metadata and update motd...
+2026-11-29T05:00:27.413618+00:00 <30>Nov 29 05:00:25 Ubuntu-Web systemd[1]: fwupd-refresh.service: Deactivated successfully.
+2026-11-29T05:00:27.415552+00:00 <30>Nov 29 05:00:25 Ubuntu-Web systemd[1]: Finished Refresh fwupd metadata and update motd.
+2026-11-29T05:09:03.434371+00:00 <86>Nov 29 05:09:01 Ubuntu-Web CRON[36258]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T05:09:03.440237+00:00 <30>Nov 29 05:09:01 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-29T05:09:03.442187+00:00 <78>Nov 29 05:09:01 Ubuntu-Web CRON[36260]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-29T05:09:03.450026+00:00 <86>Nov 29 05:09:01 Ubuntu-Web CRON[36258]: pam_unix(cron:session): session closed for user root
+2026-11-29T05:09:03.560740+00:00 <30>Nov 29 05:09:01 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-29T05:09:03.561716+00:00 <30>Nov 29 05:09:01 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-29T05:17:03.453933+00:00 <86>Nov 29 05:17:01 Ubuntu-Web CRON[36313]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T05:17:03.459794+00:00 <78>Nov 29 05:17:01 Ubuntu-Web CRON[36314]: (root) CMD (   cd / && run-parts --report /etc/cron.hourly)
+2026-11-29T05:17:03.460762+00:00 <86>Nov 29 05:17:01 Ubuntu-Web CRON[36313]: pam_unix(cron:session): session closed for user root
+2026-11-29T05:24:27.836715+00:00 <30>Nov 29 05:24:25 Ubuntu-Web snapd[647]: storehelpers.go:919: cannot refresh: snap has no updates available: "core20", "core22", "lxd", "snapd"
+2026-11-29T05:39:02.177669+00:00 <86>Nov 29 05:39:02 Ubuntu-Web CRON[36323]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T05:39:02.320936+00:00 <78>Nov 29 05:39:02 Ubuntu-Web CRON[36324]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-29T05:39:02.342418+00:00 <30>Nov 29 05:39:02 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-29T05:39:02.394891+00:00 <86>Nov 29 05:39:02 Ubuntu-Web CRON[36323]: pam_unix(cron:session): session closed for user root
+2026-11-29T05:39:03.373613+00:00 <30>Nov 29 05:39:03 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-29T05:39:03.382408+00:00 <30>Nov 29 05:39:03 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-29T06:02:31.222448+00:00 <30>Nov 29 06:02:31 Ubuntu-Web systemd[1]: Starting Daily apt upgrade and clean activities...
+2026-11-29T06:02:42.992741+00:00 <30>Nov 29 06:02:43 Ubuntu-Web systemd[1]: apt-daily-upgrade.service: Deactivated successfully.
+2026-11-29T06:02:42.995669+00:00 <30>Nov 29 06:02:43 Ubuntu-Web systemd[1]: Finished Daily apt upgrade and clean activities.
+2026-11-29T06:02:43.020082+00:00 <30>Nov 29 06:02:43 Ubuntu-Web systemd[1]: apt-daily-upgrade.service: Consumed 11.242s CPU time.
+2026-11-29T06:09:01.413537+00:00 <86>Nov 29 06:09:01 Ubuntu-Web CRON[36459]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T06:09:01.456624+00:00 <78>Nov 29 06:09:01 Ubuntu-Web CRON[36460]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-29T06:09:01.468756+00:00 <30>Nov 29 06:09:01 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-29T06:09:01.470710+00:00 <86>Nov 29 06:09:01 Ubuntu-Web CRON[36459]: pam_unix(cron:session): session closed for user root
+2026-11-29T06:09:01.856326+00:00 <30>Nov 29 06:09:01 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-29T06:09:01.860234+00:00 <30>Nov 29 06:09:01 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-29T06:17:01.642471+00:00 <86>Nov 29 06:17:01 Ubuntu-Web CRON[36512]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T06:17:01.716293+00:00 <78>Nov 29 06:17:01 Ubuntu-Web CRON[36513]: (root) CMD (   cd / && run-parts --report /etc/cron.hourly)
+2026-11-29T06:17:01.738495+00:00 <86>Nov 29 06:17:01 Ubuntu-Web CRON[36512]: pam_unix(cron:session): session closed for user root
+2026-11-29T06:25:01.740835+00:00 <86>Nov 29 06:25:01 Ubuntu-Web CRON[36518]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T06:25:01.775344+00:00 <78>Nov 29 06:25:01 Ubuntu-Web CRON[36519]: (root) CMD (test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.daily ))
+2026-11-29T06:25:01.890760+00:00 <86>Nov 29 06:25:01 Ubuntu-Web CRON[36518]: pam_unix(cron:session): session closed for user root
+2026-11-29T06:28:11.747069+00:00 <30>Nov 29 06:28:11 Ubuntu-Web systemd[1]: Starting Refresh fwupd metadata and update motd...
+2026-11-29T06:28:12.409819+00:00 <30>Nov 29 06:28:12 Ubuntu-Web systemd[1]: fwupd-refresh.service: Deactivated successfully.
+2026-11-29T06:28:12.424623+00:00 <30>Nov 29 06:28:12 Ubuntu-Web systemd[1]: Finished Refresh fwupd metadata and update motd.
+2026-11-29T06:39:01.947139+00:00 <86>Nov 29 06:39:02 Ubuntu-Web CRON[36537]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T06:39:02.020021+00:00 <78>Nov 29 06:39:02 Ubuntu-Web CRON[36538]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-29T06:39:02.023745+00:00 <30>Nov 29 06:39:02 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-29T06:39:02.029605+00:00 <86>Nov 29 06:39:02 Ubuntu-Web CRON[36537]: pam_unix(cron:session): session closed for user root
+2026-11-29T06:39:02.521665+00:00 <30>Nov 29 06:39:02 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-29T06:39:02.523151+00:00 <30>Nov 29 06:39:02 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-29T06:47:01.019385+00:00 <86>Nov 29 06:47:01 Ubuntu-Web CRON[36590]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T06:47:01.044307+00:00 <78>Nov 29 06:47:01 Ubuntu-Web CRON[36591]: (root) CMD (test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.weekly ))
+2026-11-29T06:47:01.063846+00:00 <86>Nov 29 06:47:01 Ubuntu-Web CRON[36590]: pam_unix(cron:session): session closed for user root
+2026-11-29T07:09:01.260107+00:00 <86>Nov 29 07:09:01 Ubuntu-Web CRON[36600]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T07:09:01.359619+00:00 <78>Nov 29 07:09:01 Ubuntu-Web CRON[36601]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-29T07:09:01.365923+00:00 <86>Nov 29 07:09:01 Ubuntu-Web CRON[36600]: pam_unix(cron:session): session closed for user root
+2026-11-29T07:09:01.376667+00:00 <30>Nov 29 07:09:01 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-29T07:09:01.931582+00:00 <30>Nov 29 07:09:02 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-29T07:09:01.938418+00:00 <30>Nov 29 07:09:02 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-29T07:17:01.440810+00:00 <86>Nov 29 07:17:01 Ubuntu-Web CRON[36652]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T07:17:01.488218+00:00 <78>Nov 29 07:17:01 Ubuntu-Web CRON[36653]: (root) CMD (   cd / && run-parts --report /etc/cron.hourly)
+2026-11-29T07:17:01.496643+00:00 <86>Nov 29 07:17:01 Ubuntu-Web CRON[36652]: pam_unix(cron:session): session closed for user root
+2026-11-29T07:35:30.842247+00:00 <30>Nov 29 07:35:31 Ubuntu-Web systemd[1]: Starting Refresh fwupd metadata and update motd...
+2026-11-29T07:35:31.301480+00:00 <30>Nov 29 07:35:31 Ubuntu-Web systemd[1]: fwupd-refresh.service: Deactivated successfully.
+2026-11-29T07:35:31.302453+00:00 <30>Nov 29 07:35:31 Ubuntu-Web systemd[1]: Finished Refresh fwupd metadata and update motd.
+2026-11-29T07:39:01.490797+00:00 <86>Nov 29 07:39:01 Ubuntu-Web CRON[36665]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T07:39:01.516992+00:00 <30>Nov 29 07:39:01 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-29T07:39:01.521869+00:00 <78>Nov 29 07:39:01 Ubuntu-Web CRON[36667]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-29T07:39:01.525769+00:00 <86>Nov 29 07:39:01 Ubuntu-Web CRON[36665]: pam_unix(cron:session): session closed for user root
+2026-11-29T07:39:01.789098+00:00 <30>Nov 29 07:39:01 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-29T07:39:01.792027+00:00 <30>Nov 29 07:39:01 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-29T08:09:02.297706+00:00 <86>Nov 29 08:09:02 Ubuntu-Web CRON[36722]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T08:09:02.412096+00:00 <30>Nov 29 08:09:02 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-29T08:09:02.439967+00:00 <78>Nov 29 08:09:02 Ubuntu-Web CRON[36723]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-29T08:09:02.448786+00:00 <86>Nov 29 08:09:02 Ubuntu-Web CRON[36722]: pam_unix(cron:session): session closed for user root
+2026-11-29T08:09:03.151190+00:00 <30>Nov 29 08:09:03 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-29T08:09:03.154183+00:00 <30>Nov 29 08:09:03 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-29T08:17:01.600902+00:00 <86>Nov 29 08:17:01 Ubuntu-Web CRON[36775]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T08:17:01.648006+00:00 <78>Nov 29 08:17:01 Ubuntu-Web CRON[36776]: (root) CMD (   cd / && run-parts --report /etc/cron.hourly)
+2026-11-29T08:17:01.656785+00:00 <86>Nov 29 08:17:01 Ubuntu-Web CRON[36775]: pam_unix(cron:session): session closed for user root
+2026-11-29T08:31:31.089859+00:00 <30>Nov 29 08:31:31 Ubuntu-Web systemd[1]: Starting Refresh fwupd metadata and update motd...
+2026-11-29T08:31:31.949546+00:00 <30>Nov 29 08:31:32 Ubuntu-Web systemd[1]: fwupd-refresh.service: Deactivated successfully.
+2026-11-29T08:31:31.951491+00:00 <30>Nov 29 08:31:32 Ubuntu-Web systemd[1]: Finished Refresh fwupd metadata and update motd.
+2026-11-29T08:39:02.985795+00:00 <86>Nov 29 08:39:02 Ubuntu-Web CRON[36790]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T08:39:03.828885+00:00 <78>Nov 29 08:39:04 Ubuntu-Web CRON[36791]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-29T08:39:03.858729+00:00 <30>Nov 29 08:39:04 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-29T08:39:07.422863+00:00 <86>Nov 29 08:39:07 Ubuntu-Web CRON[36790]: pam_unix(cron:session): session closed for user root
+2026-11-29T08:39:08.679402+00:00 <30>Nov 29 08:39:08 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-29T08:39:08.688238+00:00 <30>Nov 29 08:39:08 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-29T08:39:08.696041+00:00 <30>Nov 29 08:39:08 Ubuntu-Web systemd[1]: phpsessionclean.service: Consumed 2.976s CPU time.
+2026-11-29T09:09:02.225958+00:00 <86>Nov 29 09:09:02 Ubuntu-Web CRON[36849]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T09:09:02.376218+00:00 <30>Nov 29 09:09:02 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-29T09:09:02.410125+00:00 <78>Nov 29 09:09:02 Ubuntu-Web CRON[36850]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-29T09:09:02.427202+00:00 <86>Nov 29 09:09:02 Ubuntu-Web CRON[36849]: pam_unix(cron:session): session closed for user root
+2026-11-29T09:09:03.186779+00:00 <30>Nov 29 09:09:03 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-29T09:09:03.191654+00:00 <30>Nov 29 09:09:03 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-29T12:13:04.320183+00:00 <86>Nov 29 09:17:01 Ubuntu-Web CRON[36904]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T12:13:04.363497+00:00 <78>Nov 29 09:17:02 Ubuntu-Web CRON[36905]: (root) CMD (   cd / && run-parts --report /etc/cron.hourly)
+2026-11-29T12:13:04.369364+00:00 <86>Nov 29 09:17:02 Ubuntu-Web CRON[36904]: pam_unix(cron:session): session closed for user root
+2026-11-29T12:27:44.929010+00:00 <30>Nov 29 09:31:42 Ubuntu-Web systemd[1]: Starting Refresh fwupd metadata and update motd...
+2026-11-29T12:27:45.714029+00:00 <30>Nov 29 09:31:43 Ubuntu-Web systemd[1]: fwupd-refresh.service: Deactivated successfully.
+2026-11-29T12:27:45.717947+00:00 <30>Nov 29 09:31:43 Ubuntu-Web systemd[1]: Finished Refresh fwupd metadata and update motd.
+2026-11-29T12:35:03.477192+00:00 <86>Nov 29 09:39:01 Ubuntu-Web CRON[36917]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T12:35:03.583069+00:00 <78>Nov 29 09:39:01 Ubuntu-Web CRON[36918]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-29T12:35:03.586968+00:00 <30>Nov 29 09:39:01 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-29T12:35:03.598174+00:00 <86>Nov 29 09:39:01 Ubuntu-Web CRON[36917]: pam_unix(cron:session): session closed for user root
+2026-11-29T12:35:04.147106+00:00 <30>Nov 29 09:39:01 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-29T12:35:04.148082+00:00 <30>Nov 29 09:39:01 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-29T12:35:30.269716+00:00 <30>Nov 29 12:35:29 Ubuntu-Web systemd-resolved[599]: Clock change detected. Flushing caches.
+2026-11-29T12:35:30.517172+00:00 <30>Nov 29 12:35:30 Ubuntu-Web systemd[1]: Starting Refresh fwupd metadata and update motd...
+2026-11-29T12:35:30.534793+00:00 <30>Nov 29 12:35:30 Ubuntu-Web systemd[1]: Starting Message of the Day...
+2026-11-29T12:35:30.639154+00:00 <30>Nov 29 12:35:30 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-29T12:35:30.645011+00:00 <30>Nov 29 12:35:30 Ubuntu-Web systemd[1]: Starting Daily man-db regeneration...
+2026-11-29T12:35:31.006807+00:00 <30>Nov 29 12:35:30 Ubuntu-Web systemd[1]: fwupd-refresh.service: Deactivated successfully.
+2026-11-29T12:35:31.029951+00:00 <30>Nov 29 12:35:30 Ubuntu-Web systemd[1]: Finished Refresh fwupd metadata and update motd.
+2026-11-29T12:35:31.170335+00:00 <30>Nov 29 12:35:30 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-29T12:35:31.175217+00:00 <30>Nov 29 12:35:30 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-29T12:35:32.038479+00:00 <30>Nov 29 12:35:31 Ubuntu-Web systemd[1]: man-db.service: Deactivated successfully.
+2026-11-29T12:35:32.038479+00:00 <30>Nov 29 12:35:31 Ubuntu-Web systemd[1]: Finished Daily man-db regeneration.
+2026-11-29T12:35:33.931863+00:00 <30>Nov 29 12:35:33 Ubuntu-Web 50-motd-news[37055]:  * Canonical Workshop gives developers fast, composable, reproducible, and
+2026-11-29T12:35:33.932833+00:00 <30>Nov 29 12:35:33 Ubuntu-Web 50-motd-news[37055]:    secure developer environments that are perfect for agentic workflows.
+2026-11-29T12:35:33.932833+00:00 <30>Nov 29 12:35:33 Ubuntu-Web 50-motd-news[37055]:    https://ubuntu.com/workshop
+2026-11-29T12:35:33.954658+00:00 <30>Nov 29 12:35:33 Ubuntu-Web systemd[1]: motd-news.service: Deactivated successfully.
+2026-11-29T12:35:33.954658+00:00 <30>Nov 29 12:35:33 Ubuntu-Web systemd[1]: Finished Message of the Day.
+2026-11-29T12:35:33.954658+00:00 <30>Nov 29 12:35:33 Ubuntu-Web systemd[1]: motd-news.service: Consumed 1.547s CPU time.
+2026-11-29T12:39:01.575115+00:00 <86>Nov 29 12:39:01 Ubuntu-Web CRON[37061]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T12:39:01.580984+00:00 <78>Nov 29 12:39:01 Ubuntu-Web CRON[37062]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-29T12:39:01.584889+00:00 <86>Nov 29 12:39:01 Ubuntu-Web CRON[37061]: pam_unix(cron:session): session closed for user root
+2026-11-29T12:39:31.265959+00:00 <30>Nov 29 12:39:31 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-29T12:39:31.450385+00:00 <30>Nov 29 12:39:31 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-29T12:39:31.452384+00:00 <30>Nov 29 12:39:31 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-29T13:09:01.626105+00:00 <86>Nov 29 13:09:01 Ubuntu-Web CRON[37118]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T13:09:01.670010+00:00 <78>Nov 29 13:09:01 Ubuntu-Web CRON[37119]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-29T13:09:01.672942+00:00 <86>Nov 29 13:09:01 Ubuntu-Web CRON[37118]: pam_unix(cron:session): session closed for user root
+2026-11-29T13:09:07.802371+00:00 <30>Nov 29 13:09:07 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-29T13:09:08.418415+00:00 <30>Nov 29 13:09:08 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-29T13:09:08.428130+00:00 <30>Nov 29 13:09:08 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-29T13:17:01.665018+00:00 <86>Nov 29 13:17:01 Ubuntu-Web CRON[37170]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T13:17:01.673537+00:00 <78>Nov 29 13:17:01 Ubuntu-Web CRON[37171]: (root) CMD (   cd / && run-parts --report /etc/cron.hourly)
+2026-11-29T13:17:01.685274+00:00 <86>Nov 29 13:17:01 Ubuntu-Web CRON[37170]: pam_unix(cron:session): session closed for user root
+2026-11-29T13:39:01.905180+00:00 <86>Nov 29 13:39:01 Ubuntu-Web CRON[37176]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T13:39:01.963884+00:00 <78>Nov 29 13:39:01 Ubuntu-Web CRON[37177]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-29T13:39:01.970727+00:00 <86>Nov 29 13:39:01 Ubuntu-Web CRON[37176]: pam_unix(cron:session): session closed for user root
+2026-11-29T13:39:31.357842+00:00 <30>Nov 29 13:39:31 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-29T13:39:32.908815+00:00 <30>Nov 29 13:39:32 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-29T13:39:32.910759+00:00 <30>Nov 29 13:39:32 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-29T13:39:32.920136+00:00 <30>Nov 29 13:39:32 Ubuntu-Web systemd[1]: phpsessionclean.service: Consumed 1.486s CPU time.
+2026-11-29T13:59:31.160770+00:00 <30>Nov 29 13:59:31 Ubuntu-Web systemd[1]: Starting Refresh fwupd metadata and update motd...
+2026-11-29T13:59:31.584788+00:00 <30>Nov 29 13:59:31 Ubuntu-Web systemd[1]: fwupd-refresh.service: Deactivated successfully.
+2026-11-29T13:59:31.586747+00:00 <30>Nov 29 13:59:31 Ubuntu-Web systemd[1]: Finished Refresh fwupd metadata and update motd.
+2026-11-29T14:09:01.946687+00:00 <86>Nov 29 14:09:01 Ubuntu-Web CRON[37237]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T14:09:01.956465+00:00 <78>Nov 29 14:09:01 Ubuntu-Web CRON[37238]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-29T14:09:01.957442+00:00 <86>Nov 29 14:09:01 Ubuntu-Web CRON[37237]: pam_unix(cron:session): session closed for user root
+2026-11-29T14:09:27.271805+00:00 <30>Nov 29 14:09:27 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-29T14:09:27.386082+00:00 <30>Nov 29 14:09:27 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-29T14:09:27.394870+00:00 <30>Nov 29 14:09:27 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-29T14:10:27.842558+00:00 <30>Nov 29 14:10:27 Ubuntu-Web snapd[647]: storehelpers.go:919: cannot refresh: snap has no updates available: "core20", "core22", "lxd", "snapd"
+2026-11-29T14:17:05.043402+00:00 <86>Nov 29 14:17:04 Ubuntu-Web CRON[37289]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T14:17:05.111767+00:00 <78>Nov 29 14:17:04 Ubuntu-Web CRON[37290]: (root) CMD (   cd / && run-parts --report /etc/cron.hourly)
+2026-11-29T14:17:05.129449+00:00 <86>Nov 29 14:17:05 Ubuntu-Web CRON[37289]: pam_unix(cron:session): session closed for user root
+2026-11-29T14:39:01.183735+00:00 <86>Nov 29 14:39:01 Ubuntu-Web CRON[37296]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T14:39:01.297088+00:00 <78>Nov 29 14:39:01 Ubuntu-Web CRON[37297]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-29T14:39:01.304896+00:00 <86>Nov 29 14:39:01 Ubuntu-Web CRON[37296]: pam_unix(cron:session): session closed for user root
+2026-11-29T14:39:06.547368+00:00 <30>Nov 29 14:39:06 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-29T14:39:07.100043+00:00 <30>Nov 29 14:39:07 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-29T14:39:07.101026+00:00 <30>Nov 29 14:39:07 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-29T14:39:47.556098+00:00 <30>Nov 29 14:39:47 Ubuntu-Web systemd[1]: Starting Refresh fwupd metadata and update motd...
+2026-11-29T14:39:47.831890+00:00 <30>Nov 29 14:39:47 Ubuntu-Web systemd[1]: fwupd-refresh.service: Deactivated successfully.
+2026-11-29T14:39:47.834820+00:00 <30>Nov 29 14:39:47 Ubuntu-Web systemd[1]: Finished Refresh fwupd metadata and update motd.
+2026-11-29T15:09:01.317996+00:00 <86>Nov 29 15:09:01 Ubuntu-Web CRON[37358]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T15:09:01.363510+00:00 <78>Nov 29 15:09:01 Ubuntu-Web CRON[37359]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-29T15:09:01.365455+00:00 <86>Nov 29 15:09:01 Ubuntu-Web CRON[37358]: pam_unix(cron:session): session closed for user root
+2026-11-29T15:09:31.033237+00:00 <30>Nov 29 15:09:30 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-29T15:09:31.155743+00:00 <30>Nov 29 15:09:31 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-29T15:09:31.156713+00:00 <30>Nov 29 15:09:31 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-29T15:17:01.352374+00:00 <86>Nov 29 15:17:01 Ubuntu-Web CRON[37411]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T15:17:01.359777+00:00 <78>Nov 29 15:17:01 Ubuntu-Web CRON[37412]: (root) CMD (   cd / && run-parts --report /etc/cron.hourly)
+2026-11-29T15:17:01.366731+00:00 <86>Nov 29 15:17:01 Ubuntu-Web CRON[37411]: pam_unix(cron:session): session closed for user root
+2026-11-29T15:18:31.016615+00:00 <30>Nov 29 15:18:30 Ubuntu-Web systemd[1]: Starting Refresh fwupd metadata and update motd...
+2026-11-29T15:18:31.086903+00:00 <30>Nov 29 15:18:31 Ubuntu-Web fwupdmgr[37415]: Updating lvfs
+2026-11-29T15:18:39.877525+00:00 <30>Nov 29 15:18:39 Ubuntu-Web fwupdmgr[37415]: Successfully downloaded new metadata:
+2026-11-29T15:18:39.879477+00:00 <30>Nov 29 15:18:39 Ubuntu-Web fwupdmgr[37415]:  • No devices are updatable
+2026-11-29T15:18:39.910138+00:00 <30>Nov 29 15:18:39 Ubuntu-Web systemd[1]: fwupd-refresh.service: Deactivated successfully.
+2026-11-29T15:18:39.911122+00:00 <30>Nov 29 15:18:39 Ubuntu-Web systemd[1]: Finished Refresh fwupd metadata and update motd.
+2026-11-29T15:39:01.466733+00:00 <86>Nov 29 15:39:01 Ubuntu-Web CRON[37425]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T15:39:01.516856+00:00 <78>Nov 29 15:39:01 Ubuntu-Web CRON[37426]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-29T15:39:01.535925+00:00 <86>Nov 29 15:39:01 Ubuntu-Web CRON[37425]: pam_unix(cron:session): session closed for user root
+2026-11-29T15:39:31.045661+00:00 <30>Nov 29 15:39:31 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-29T15:39:31.605911+00:00 <30>Nov 29 15:39:31 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-29T15:39:31.607866+00:00 <30>Nov 29 15:39:31 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-29T16:09:01.739461+00:00 <86>Nov 29 16:09:01 Ubuntu-Web CRON[37483]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T16:09:01.766409+00:00 <78>Nov 29 16:09:01 Ubuntu-Web CRON[37484]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-29T16:09:01.769339+00:00 <86>Nov 29 16:09:01 Ubuntu-Web CRON[37483]: pam_unix(cron:session): session closed for user root
+2026-11-29T16:09:31.052092+00:00 <30>Nov 29 16:09:31 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-29T16:09:31.606694+00:00 <30>Nov 29 16:09:31 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-29T16:09:31.614513+00:00 <30>Nov 29 16:09:31 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-29T16:17:01.744671+00:00 <86>Nov 29 16:17:01 Ubuntu-Web CRON[37535]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-29T16:17:01.755419+00:00 <78>Nov 29 16:17:01 Ubuntu-Web CRON[37536]: (root) CMD (   cd / && run-parts --report /etc/cron.hourly)
+2026-11-29T16:17:01.776494+00:00 <86>Nov 29 16:17:01 Ubuntu-Web CRON[37535]: pam_unix(cron:session): session closed for user root
+2026-11-29T16:20:26.032452+00:00 <30>Nov 29 16:20:26 Ubuntu-Web systemd[1]: Starting Refresh fwupd metadata and update motd...
+2026-11-29T16:20:28.317814+00:00 <30>Nov 29 16:20:28 Ubuntu-Web systemd[1]: fwupd-refresh.service: Deactivated successfully.
+2026-11-29T16:20:28.321721+00:00 <30>Nov 29 16:20:28 Ubuntu-Web systemd[1]: Finished Refresh fwupd metadata and update motd.
+2026-11-29T16:26:27.410035+00:00 <30>Nov 29 16:26:27 Ubuntu-Web systemd[1]: Starting Daily apt download activities...
+2026-11-29T16:26:30.769085+00:00 <30>Nov 29 16:26:30 Ubuntu-Web systemd[1]: apt-daily.service: Deactivated successfully.
+2026-11-29T16:26:30.773527+00:00 <30>Nov 29 16:26:30 Ubuntu-Web systemd[1]: Finished Daily apt download activities.
+2026-11-29T16:26:30.774510+00:00 <30>Nov 29 16:26:30 Ubuntu-Web systemd[1]: apt-daily.service: Consumed 3.302s CPU time.
+2026-11-30T02:27:41.303309+00:00 <86>Nov 29 16:39:02 Ubuntu-Web CRON[37594]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-30T02:27:41.363177+00:00 <78>Nov 29 16:39:02 Ubuntu-Web CRON[37595]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-30T02:27:41.367086+00:00 <86>Nov 29 16:39:02 Ubuntu-Web CRON[37594]: pam_unix(cron:session): session closed for user root
+2026-11-30T02:28:09.984668+00:00 <30>Nov 29 16:39:31 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-30T02:28:11.034184+00:00 <30>Nov 29 16:39:32 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-30T02:28:11.042965+00:00 <30>Nov 29 16:39:32 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-30T02:28:11.059572+00:00 <30>Nov 29 16:39:32 Ubuntu-Web systemd[1]: phpsessionclean.service: Consumed 1.012s CPU time.
+2026-11-30T02:51:24.082720+00:00 <30>Nov 29 17:02:45 Ubuntu-Web systemd[1]: Starting Refresh fwupd metadata and update motd...
+2026-11-30T02:51:24.714692+00:00 <30>Nov 29 17:02:45 Ubuntu-Web systemd[1]: fwupd-refresh.service: Deactivated successfully.
+2026-11-30T02:51:24.715671+00:00 <30>Nov 29 17:02:45 Ubuntu-Web systemd[1]: Finished Refresh fwupd metadata and update motd.
+2026-11-30T02:56:59.244535+00:00 <30>Nov 30 02:56:59 Ubuntu-Web systemd-resolved[599]: Clock change detected. Flushing caches.
+2026-11-30T02:56:59.488274+00:00 <30>Nov 30 02:56:59 Ubuntu-Web systemd[1]: Starting Daily dpkg database backup service...
+2026-11-30T02:56:59.505845+00:00 <30>Nov 30 02:56:59 Ubuntu-Web systemd[1]: Starting Discard unused blocks on filesystems from /etc/fstab...
+2026-11-30T02:56:59.543930+00:00 <30>Nov 30 02:56:59 Ubuntu-Web systemd[1]: Starting Refresh fwupd metadata and update motd...
+2026-11-30T02:56:59.550771+00:00 <30>Nov 30 02:56:59 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-30T02:56:59.552724+00:00 <30>Nov 30 02:56:59 Ubuntu-Web systemd[1]: Starting Rotate log files...
+2026-11-30T02:56:59.760922+00:00 <30>Nov 30 02:56:59 Ubuntu-Web systemd[1]: fwupd-refresh.service: Deactivated successfully.
+2026-11-30T02:56:59.760922+00:00 <30>Nov 30 02:56:59 Ubuntu-Web systemd[1]: Finished Refresh fwupd metadata and update motd.
+2026-11-30T02:57:00.047468+00:00 <30>Nov 30 02:56:59 Ubuntu-Web systemd[1]: fstrim.service: Deactivated successfully.
+2026-11-30T02:57:00.047468+00:00 <30>Nov 30 02:56:59 Ubuntu-Web systemd[1]: Finished Discard unused blocks on filesystems from /etc/fstab.
+2026-11-30T02:57:00.199492+00:00 <30>Nov 30 02:57:00 Ubuntu-Web systemd[1]: dpkg-db-backup.service: Deactivated successfully.
+2026-11-30T02:57:00.202430+00:00 <30>Nov 30 02:57:00 Ubuntu-Web systemd[1]: Finished Daily dpkg database backup service.
+2026-11-30T02:57:00.449919+00:00 <30>Nov 30 02:57:00 Ubuntu-Web systemd[1]: Reloading The Apache HTTP Server...
+2026-11-30T02:57:00.483936+00:00 <30>Nov 30 02:57:00 Ubuntu-Web systemd[1]: logrotate.service: Deactivated successfully.
+2026-11-30T02:57:00.489787+00:00 <30>Nov 30 02:57:00 Ubuntu-Web systemd[1]: Finished Rotate log files.
+2026-11-30T02:57:00.525928+00:00 <30>Nov 30 02:57:00 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-30T02:57:00.528858+00:00 <30>Nov 30 02:57:00 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-30T02:57:00.907713+00:00 <30>Nov 30 02:57:00 Ubuntu-Web apachectl[37737]: AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 10.0.20.10. Set the 'ServerName' directive globally to suppress this message
+2026-11-30T02:57:00.935060+00:00 <44>Nov 30 02:57:00 Ubuntu-Web rsyslogd: imfile: internal error? inotify provided watch descriptor 5 which we could not find in our tables - ignored [v8.2112.0 try https://www.rsyslog.com/e/2175 ]
+2026-11-30T02:57:00.952628+00:00 <44>Nov 30 02:57:00 Ubuntu-Web rsyslogd: imfile: internal error? inotify provided watch descriptor 8 which we could not find in our tables - ignored [v8.2112.0 try https://www.rsyslog.com/e/2175 ]
+2026-11-30T02:57:00.967239+00:00 <30>Nov 30 02:57:00 Ubuntu-Web systemd[1]: Reloaded The Apache HTTP Server.
+2026-11-30T02:57:01.658753+00:00 <131>Nov 30 02:57:01 Ubuntu-Web apache-error: [Mon Nov 30 02:57:01.609826 2026] [mpm_prefork:notice] [pid 17565] AH00163: Apache/2.4.52 (Ubuntu) configured -- resuming normal operations
+2026-11-30T02:57:01.659737+00:00 <131>Nov 30 02:57:01 Ubuntu-Web apache-error: [Mon Nov 30 02:57:01.611184 2026] [core:notice] [pid 17565] AH00094: Command line: '/usr/sbin/apache2'
+2026-11-30T03:09:01.373571+00:00 <86>Nov 30 03:09:01 Ubuntu-Web CRON[37746]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-30T03:09:01.383994+00:00 <78>Nov 30 03:09:01 Ubuntu-Web CRON[37748]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-30T03:09:01.390829+00:00 <30>Nov 30 03:09:01 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-30T03:09:01.393782+00:00 <86>Nov 30 03:09:01 Ubuntu-Web CRON[37746]: pam_unix(cron:session): session closed for user root
+2026-11-30T03:09:01.496831+00:00 <30>Nov 30 03:09:01 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-30T03:09:01.499351+00:00 <30>Nov 30 03:09:01 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-30T03:10:01.378628+00:00 <86>Nov 30 03:10:01 Ubuntu-Web CRON[37797]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-30T03:10:01.380192+00:00 <78>Nov 30 03:10:01 Ubuntu-Web CRON[37798]: (root) CMD (test -e /run/systemd/system || SERVICE_MODE=1 /sbin/e2scrub_all -A -r)
+2026-11-30T03:10:01.386299+00:00 <86>Nov 30 03:10:01 Ubuntu-Web CRON[37797]: pam_unix(cron:session): session closed for user root
+2026-11-30T03:17:01.394096+00:00 <86>Nov 30 03:17:01 Ubuntu-Web CRON[37802]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-30T03:17:01.402886+00:00 <78>Nov 30 03:17:01 Ubuntu-Web CRON[37803]: (root) CMD (   cd / && run-parts --report /etc/cron.hourly)
+2026-11-30T03:17:01.425786+00:00 <86>Nov 30 03:17:01 Ubuntu-Web CRON[37802]: pam_unix(cron:session): session closed for user root
+2026-11-30T03:39:01.664068+00:00 <86>Nov 30 03:39:01 Ubuntu-Web CRON[37810]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-30T03:39:01.765651+00:00 <78>Nov 30 03:39:01 Ubuntu-Web CRON[37811]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-30T03:39:01.779368+00:00 <86>Nov 30 03:39:01 Ubuntu-Web CRON[37810]: pam_unix(cron:session): session closed for user root
+2026-11-30T03:39:01.801618+00:00 <30>Nov 30 03:39:01 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-30T03:39:02.462380+00:00 <30>Nov 30 03:39:02 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-30T03:39:02.466286+00:00 <30>Nov 30 03:39:02 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-30T03:52:02.460289+00:00 <38>Nov 30 03:52:02 Ubuntu-Web sshd[35266]: Received disconnect from 10.0.10.2 port 57585:11: disconnected by user
+2026-11-30T03:52:02.667821+00:00 <38>Nov 30 03:52:02 Ubuntu-Web sshd[35266]: Disconnected from user vboxuser 10.0.10.2 port 57585
+2026-11-30T03:52:02.693882+00:00 <86>Nov 30 03:52:02 Ubuntu-Web sshd[35207]: pam_unix(sshd:session): session closed for user vboxuser
+2026-11-30T03:52:03.083539+00:00 <30>Nov 30 03:52:03 Ubuntu-Web systemd[1]: session-33.scope: Deactivated successfully.
+2026-11-30T03:52:03.212488+00:00 <30>Nov 30 03:52:03 Ubuntu-Web systemd[1]: session-33.scope: Consumed 1.389s CPU time.
+2026-11-30T03:52:03.223290+00:00 <38>Nov 30 03:52:03 Ubuntu-Web systemd-logind[649]: Session 33 logged out. Waiting for processes to exit.
+2026-11-30T03:52:03.237952+00:00 <38>Nov 30 03:52:03 Ubuntu-Web systemd-logind[649]: Removed session 33.
+2026-11-30T04:44:16.796713+00:00 <85>Nov 30 04:44:16 Ubuntu-Web sudo: vboxuser : TTY=tty1 ; PWD=/home/vboxuser ; USER=root ; COMMAND=/usr/bin/apt install nmap
+2026-11-30T04:44:16.810383+00:00 <86>Nov 30 04:44:16 Ubuntu-Web sudo: pam_unix(sudo:session): session opened for user root(uid=0) by vboxuser(uid=1000)
+2026-11-30T04:44:31.763456+00:00 <30>Nov 30 04:44:31 Ubuntu-Web dbus-daemon[615]: [system] Activating via systemd: service name='org.freedesktop.PackageKit' unit='packagekit.service' requested by ':1.17' (uid=0 pid=1251 comm="/usr/bin/gdbus call --system --dest org.freedeskto" label="unconfined")
+2026-11-30T04:44:31.790800+00:00 <30>Nov 30 04:44:31 Ubuntu-Web systemd[1]: Starting PackageKit Daemon...
+2026-11-30T04:44:31.802516+00:00 <31>Nov 30 04:44:31 Ubuntu-Web PackageKit: daemon start
+2026-11-30T04:44:31.874171+00:00 <30>Nov 30 04:44:31 Ubuntu-Web dbus-daemon[615]: [system] Successfully activated service 'org.freedesktop.PackageKit'
+2026-11-30T04:44:31.874171+00:00 <30>Nov 30 04:44:31 Ubuntu-Web systemd[1]: Started PackageKit Daemon.
+2026-11-30T04:44:34.394226+00:00 <86>Nov 30 04:44:33 Ubuntu-Web sudo: pam_unix(sudo:session): session closed for user root
+2026-11-30T04:48:22.044019+00:00 <35>Nov 30 04:48:21 Ubuntu-Web sshd[1328]: error: kex_exchange_identification: Connection closed by remote host
+2026-11-30T04:48:22.059720+00:00 <38>Nov 30 04:48:21 Ubuntu-Web sshd[1328]: Connection closed by 10.0.20.10 port 40936
+2026-11-30T04:48:28.070148+00:00 <134>Nov 30 04:48:27 Ubuntu-Web apache-access: 10.0.20.10 - - [30/Nov/2026:04:48:27 +0000] "GET / HTTP/1.0" 200 10945 "-" "-"
+2026-11-30T04:48:28.082852+00:00 <134>Nov 30 04:48:27 Ubuntu-Web apache-access: 10.0.20.10 - - [30/Nov/2026:04:48:27 +0000] "GET / HTTP/1.0" 200 10945 "-" "-"
+2026-11-30T04:48:28.083828+00:00 <134>Nov 30 04:48:27 Ubuntu-Web apache-access: 10.0.20.10 - - [30/Nov/2026:04:48:27 +0000] "GET /evox/about HTTP/1.1" 404 452 "-" "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"
+2026-11-30T04:48:28.084794+00:00 <134>Nov 30 04:48:27 Ubuntu-Web apache-access: 10.0.20.10 - - [30/Nov/2026:04:48:27 +0000] "GET /nmaplowercheck1796014107 HTTP/1.1" 404 452 "-" "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"
+2026-11-30T04:48:28.103348+00:00 <134>Nov 30 04:48:27 Ubuntu-Web apache-access: 10.0.20.10 - - [30/Nov/2026:04:48:27 +0000] "GET /HNAP1 HTTP/1.1" 404 452 "-" "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"
+2026-11-30T04:48:28.104325+00:00 <134>Nov 30 04:48:27 Ubuntu-Web apache-access: 10.0.20.10 - - [30/Nov/2026:04:48:27 +0000] "GET / HTTP/1.1" 200 10926 "-" "-"
+2026-11-30T04:48:28.104325+00:00 <134>Nov 30 04:48:27 Ubuntu-Web apache-access: 10.0.20.10 - - [30/Nov/2026:04:48:27 +0000] "GET / HTTP/1.0" 200 10945 "-" "-"
+2026-11-30T04:48:28.104325+00:00 <134>Nov 30 04:48:27 Ubuntu-Web apache-access: 10.0.20.10 - - [30/Nov/2026:04:48:27 +0000] "POST /sdk HTTP/1.1" 404 452 "-" "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"
+2026-11-30T04:50:07.226587+00:00 <30>Nov 30 04:50:06 Ubuntu-Web systemd[1]: Starting Cleanup of Temporary Directories...
+2026-11-30T04:50:07.292990+00:00 <30>Nov 30 04:50:06 Ubuntu-Web systemd[1]: systemd-tmpfiles-clean.service: Deactivated successfully.
+2026-11-30T04:50:07.292990+00:00 <30>Nov 30 04:50:06 Ubuntu-Web systemd[1]: Finished Cleanup of Temporary Directories.
+2026-11-30T05:01:05.449958+00:00 <30>Nov 30 05:01:04 Ubuntu-Web systemd[1]: Starting Refresh fwupd metadata and update motd...
+2026-11-30T05:01:05.547363+00:00 <30>Nov 30 05:01:05 Ubuntu-Web dbus-daemon[615]: [system] Activating via systemd: service name='org.freedesktop.fwupd' unit='fwupd.service' requested by ':1.20' (uid=111 pid=1335 comm="/usr/bin/fwupdmgr refresh " label="unconfined")
+2026-11-30T05:01:05.566462+00:00 <30>Nov 30 05:01:05 Ubuntu-Web systemd[1]: Starting Load Kernel Module sd_mod...
+2026-11-30T05:01:05.566462+00:00 <30>Nov 30 05:01:05 Ubuntu-Web systemd[1]: modprobe@sd_mod.service: Deactivated successfully.
+2026-11-30T05:01:05.567440+00:00 <30>Nov 30 05:01:05 Ubuntu-Web systemd[1]: Finished Load Kernel Module sd_mod.
+2026-11-30T05:01:05.587189+00:00 <30>Nov 30 05:01:05 Ubuntu-Web systemd[1]: Starting Firmware update daemon...
+2026-11-30T05:01:05.912336+00:00 <30>Nov 30 05:01:05 Ubuntu-Web dbus-daemon[615]: [system] Activating via systemd: service name='org.freedesktop.UPower' unit='upower.service' requested by ':1.22' (uid=0 pid=1341 comm="/usr/libexec/fwupd/fwupd " label="unconfined")
+2026-11-30T05:01:05.924083+00:00 <30>Nov 30 05:01:05 Ubuntu-Web systemd[1]: Starting Daemon for power management...
+2026-11-30T05:01:05.998128+00:00 <30>Nov 30 05:01:05 Ubuntu-Web dbus-daemon[615]: [system] Successfully activated service 'org.freedesktop.UPower'
+2026-11-30T05:01:05.998128+00:00 <30>Nov 30 05:01:05 Ubuntu-Web systemd[1]: Started Daemon for power management.
+2026-11-30T05:01:06.010851+00:00 <30>Nov 30 05:01:05 Ubuntu-Web fwupd[1341]: 05:01:05.553 FuMain               fwupd 2.0.20 ready for requests (locale en_US.UTF-8)
+2026-11-30T05:01:06.012812+00:00 <30>Nov 30 05:01:05 Ubuntu-Web dbus-daemon[615]: [system] Successfully activated service 'org.freedesktop.fwupd'
+2026-11-30T05:01:06.012812+00:00 <30>Nov 30 05:01:05 Ubuntu-Web systemd[1]: Started Firmware update daemon.
+2026-11-30T05:01:06.030036+00:00 <30>Nov 30 05:01:05 Ubuntu-Web systemd[1]: fwupd-refresh.service: Deactivated successfully.
+2026-11-30T05:01:06.030036+00:00 <30>Nov 30 05:01:05 Ubuntu-Web systemd[1]: Finished Refresh fwupd metadata and update motd.
+2026-11-30T05:06:06.552298+00:00 <30>Nov 30 05:06:06 Ubuntu-Web systemd[1]: fwupd.service: Deactivated successfully.
+2026-11-30T05:09:01.616433+00:00 <86>Nov 30 05:09:01 Ubuntu-Web CRON[1358]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-30T05:09:01.619363+00:00 <78>Nov 30 05:09:01 Ubuntu-Web CRON[1359]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-30T05:09:01.622293+00:00 <86>Nov 30 05:09:01 Ubuntu-Web CRON[1358]: pam_unix(cron:session): session closed for user root
+2026-11-30T05:09:14.458856+00:00 <30>Nov 30 05:09:14 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-30T05:09:14.631701+00:00 <30>Nov 30 05:09:14 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-30T05:09:14.631701+00:00 <30>Nov 30 05:09:14 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-30T05:17:01.617110+00:00 <86>Nov 30 05:17:01 Ubuntu-Web CRON[1411]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-30T05:17:01.621999+00:00 <78>Nov 30 05:17:01 Ubuntu-Web CRON[1412]: (root) CMD (   cd / && run-parts --report /etc/cron.hourly)
+2026-11-30T05:17:01.628396+00:00 <86>Nov 30 05:17:01 Ubuntu-Web CRON[1411]: pam_unix(cron:session): session closed for user root
+2026-11-30T05:34:15.086440+00:00 <35>Nov 30 05:34:14 Ubuntu-Web sshd[1418]: error: kex_exchange_identification: Connection closed by remote host
+2026-11-30T05:34:15.090374+00:00 <38>Nov 30 05:34:14 Ubuntu-Web sshd[1418]: Connection closed by 10.0.30.10 port 48604
+2026-11-30T05:34:21.089528+00:00 <134>Nov 30 05:34:20 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:05:34:20 +0000] "GET / HTTP/1.0" 200 10945 "-" "-"
+2026-11-30T05:34:21.200133+00:00 <134>Nov 30 05:34:20 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:05:34:20 +0000] "GET /nmaplowercheck1796016860 HTTP/1.1" 404 452 "-" "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"
+2026-11-30T05:34:21.204048+00:00 <134>Nov 30 05:34:20 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:05:34:20 +0000] "GET / HTTP/1.0" 200 10945 "-" "-"
+2026-11-30T05:34:21.204048+00:00 <134>Nov 30 05:34:20 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:05:34:20 +0000] "POST /sdk HTTP/1.1" 404 452 "-" "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"
+2026-11-30T05:34:21.211860+00:00 <134>Nov 30 05:34:20 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:05:34:20 +0000] "GET /evox/about HTTP/1.1" 404 452 "-" "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"
+2026-11-30T05:34:21.214791+00:00 <134>Nov 30 05:34:20 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:05:34:20 +0000] "GET /HNAP1 HTTP/1.1" 404 452 "-" "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"
+2026-11-30T05:34:21.220648+00:00 <134>Nov 30 05:34:20 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:05:34:20 +0000] "GET / HTTP/1.0" 200 10945 "-" "-"
+2026-11-30T05:34:21.227486+00:00 <134>Nov 30 05:34:20 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:05:34:20 +0000] "GET / HTTP/1.1" 200 10926 "-" "-"
+2026-11-30T05:39:01.681915+00:00 <86>Nov 30 05:39:01 Ubuntu-Web CRON[1421]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-30T05:39:01.686795+00:00 <78>Nov 30 05:39:01 Ubuntu-Web CRON[1422]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-30T05:39:01.691678+00:00 <86>Nov 30 05:39:01 Ubuntu-Web CRON[1421]: pam_unix(cron:session): session closed for user root
+2026-11-30T05:39:05.414727+00:00 <30>Nov 30 05:39:05 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-30T05:39:05.591054+00:00 <30>Nov 30 05:39:05 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-30T05:39:05.592038+00:00 <30>Nov 30 05:39:05 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-30T06:09:01.688745+00:00 <86>Nov 30 06:09:01 Ubuntu-Web CRON[1481]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-30T06:09:01.718047+00:00 <78>Nov 30 06:09:01 Ubuntu-Web CRON[1482]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-30T06:09:01.719017+00:00 <86>Nov 30 06:09:01 Ubuntu-Web CRON[1481]: pam_unix(cron:session): session closed for user root
+2026-11-30T06:09:05.374239+00:00 <30>Nov 30 06:09:05 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-30T06:09:05.470938+00:00 <30>Nov 30 06:09:05 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-30T06:09:05.471915+00:00 <30>Nov 30 06:09:05 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-30T06:12:14.368819+00:00 <30>Nov 30 06:12:14 Ubuntu-Web systemd[1]: Starting Daily apt upgrade and clean activities...
+2026-11-30T06:12:16.809263+00:00 <30>Nov 30 06:12:16 Ubuntu-Web systemd[1]: apt-daily-upgrade.service: Deactivated successfully.
+2026-11-30T06:12:16.810240+00:00 <30>Nov 30 06:12:16 Ubuntu-Web systemd[1]: Finished Daily apt upgrade and clean activities.
+2026-11-30T06:12:16.810240+00:00 <30>Nov 30 06:12:16 Ubuntu-Web systemd[1]: apt-daily-upgrade.service: Consumed 2.384s CPU time.
+2026-11-30T06:17:01.719036+00:00 <86>Nov 30 06:17:01 Ubuntu-Web CRON[1623]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-30T06:17:01.729205+00:00 <78>Nov 30 06:17:01 Ubuntu-Web CRON[1624]: (root) CMD (   cd / && run-parts --report /etc/cron.hourly)
+2026-11-30T06:17:01.729205+00:00 <86>Nov 30 06:17:01 Ubuntu-Web CRON[1623]: pam_unix(cron:session): session closed for user root
+2026-11-30T06:21:05.344165+00:00 <30>Nov 30 06:21:05 Ubuntu-Web systemd[1]: Starting Refresh fwupd metadata and update motd...
+2026-11-30T06:21:05.450666+00:00 <30>Nov 30 06:21:05 Ubuntu-Web dbus-daemon[615]: [system] Activating via systemd: service name='org.freedesktop.fwupd' unit='fwupd.service' requested by ':1.25' (uid=111 pid=1627 comm="/usr/bin/fwupdmgr refresh " label="unconfined")
+2026-11-30T06:21:05.478103+00:00 <30>Nov 30 06:21:05 Ubuntu-Web systemd[1]: Starting Load Kernel Module sd_mod...
+2026-11-30T06:21:05.485918+00:00 <30>Nov 30 06:21:05 Ubuntu-Web systemd[1]: modprobe@sd_mod.service: Deactivated successfully.
+2026-11-30T06:21:05.485918+00:00 <30>Nov 30 06:21:05 Ubuntu-Web systemd[1]: Finished Load Kernel Module sd_mod.
+2026-11-30T06:21:05.507910+00:00 <30>Nov 30 06:21:05 Ubuntu-Web systemd[1]: Starting Firmware update daemon...
+2026-11-30T06:21:05.842556+00:00 <30>Nov 30 06:21:05 Ubuntu-Web fwupd[1632]: 06:21:05.498 FuMain               fwupd 2.0.20 ready for requests (locale en_US.UTF-8)
+2026-11-30T06:21:05.845485+00:00 <30>Nov 30 06:21:05 Ubuntu-Web dbus-daemon[615]: [system] Successfully activated service 'org.freedesktop.fwupd'
+2026-11-30T06:21:05.847446+00:00 <30>Nov 30 06:21:05 Ubuntu-Web systemd[1]: Started Firmware update daemon.
+2026-11-30T06:21:05.866114+00:00 <30>Nov 30 06:21:05 Ubuntu-Web systemd[1]: fwupd-refresh.service: Deactivated successfully.
+2026-11-30T06:21:05.867090+00:00 <30>Nov 30 06:21:05 Ubuntu-Web systemd[1]: Finished Refresh fwupd metadata and update motd.
+2026-11-30T06:25:01.721029+00:00 <86>Nov 30 06:25:01 Ubuntu-Web CRON[1642]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-30T06:25:01.726190+00:00 <78>Nov 30 06:25:01 Ubuntu-Web CRON[1643]: (root) CMD (test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.daily ))
+2026-11-30T06:25:01.768002+00:00 <86>Nov 30 06:25:01 Ubuntu-Web CRON[1642]: pam_unix(cron:session): session closed for user root
+2026-11-30T06:26:06.434701+00:00 <30>Nov 30 06:26:06 Ubuntu-Web systemd[1]: fwupd.service: Deactivated successfully.
+2026-11-30T06:39:01.758615+00:00 <86>Nov 30 06:39:01 Ubuntu-Web CRON[1658]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-30T06:39:01.763511+00:00 <78>Nov 30 06:39:01 Ubuntu-Web CRON[1659]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-30T06:39:01.764475+00:00 <86>Nov 30 06:39:01 Ubuntu-Web CRON[1658]: pam_unix(cron:session): session closed for user root
+2026-11-30T06:39:05.307334+00:00 <30>Nov 30 06:39:04 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-30T06:39:05.419639+00:00 <30>Nov 30 06:39:05 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-30T06:39:05.420616+00:00 <30>Nov 30 06:39:05 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-30T07:07:45.933723+00:00 <30>Nov 30 07:07:45 Ubuntu-Web systemd[1]: Starting Daily man-db regeneration...
+2026-11-30T07:07:46.365706+00:00 <30>Nov 30 07:07:46 Ubuntu-Web systemd[1]: man-db.service: Deactivated successfully.
+2026-11-30T07:07:46.365706+00:00 <30>Nov 30 07:07:46 Ubuntu-Web systemd[1]: Finished Daily man-db regeneration.
+2026-11-30T07:09:01.743035+00:00 <86>Nov 30 07:09:01 Ubuntu-Web CRON[1724]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-30T07:09:01.744995+00:00 <78>Nov 30 07:09:01 Ubuntu-Web CRON[1725]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-30T07:09:01.746941+00:00 <86>Nov 30 07:09:01 Ubuntu-Web CRON[1724]: pam_unix(cron:session): session closed for user root
+2026-11-30T07:09:05.267091+00:00 <30>Nov 30 07:09:04 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-30T07:09:05.333518+00:00 <30>Nov 30 07:09:05 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-30T07:09:05.333518+00:00 <30>Nov 30 07:09:05 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-30T07:17:01.743969+00:00 <86>Nov 30 07:17:01 Ubuntu-Web CRON[1778]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-30T07:17:01.748946+00:00 <78>Nov 30 07:17:01 Ubuntu-Web CRON[1779]: (root) CMD (   cd / && run-parts --report /etc/cron.hourly)
+2026-11-30T07:17:01.750892+00:00 <86>Nov 30 07:17:01 Ubuntu-Web CRON[1778]: pam_unix(cron:session): session closed for user root
+2026-11-30T07:32:05.230279+00:00 <30>Nov 30 07:32:04 Ubuntu-Web systemd[1]: Starting Refresh fwupd metadata and update motd...
+2026-11-30T07:32:05.269339+00:00 <30>Nov 30 07:32:05 Ubuntu-Web dbus-daemon[615]: [system] Activating via systemd: service name='org.freedesktop.fwupd' unit='fwupd.service' requested by ':1.28' (uid=111 pid=1785 comm="/usr/bin/fwupdmgr refresh " label="unconfined")
+2026-11-30T07:32:05.269339+00:00 <30>Nov 30 07:32:05 Ubuntu-Web systemd[1]: Starting Load Kernel Module sd_mod...
+2026-11-30T07:32:05.282037+00:00 <30>Nov 30 07:32:05 Ubuntu-Web systemd[1]: modprobe@sd_mod.service: Deactivated successfully.
+2026-11-30T07:32:05.282037+00:00 <30>Nov 30 07:32:05 Ubuntu-Web systemd[1]: Finished Load Kernel Module sd_mod.
+2026-11-30T07:32:05.293754+00:00 <30>Nov 30 07:32:05 Ubuntu-Web systemd[1]: Starting Firmware update daemon...
+2026-11-30T07:32:05.453587+00:00 <30>Nov 30 07:32:05 Ubuntu-Web fwupd[1790]: 07:32:05.208 FuMain               fwupd 2.0.20 ready for requests (locale en_US.UTF-8)
+2026-11-30T07:32:05.456066+00:00 <30>Nov 30 07:32:05 Ubuntu-Web dbus-daemon[615]: [system] Successfully activated service 'org.freedesktop.fwupd'
+2026-11-30T07:32:05.457044+00:00 <30>Nov 30 07:32:05 Ubuntu-Web systemd[1]: Started Firmware update daemon.
+2026-11-30T07:32:05.482438+00:00 <30>Nov 30 07:32:05 Ubuntu-Web systemd[1]: fwupd-refresh.service: Deactivated successfully.
+2026-11-30T07:32:05.482438+00:00 <30>Nov 30 07:32:05 Ubuntu-Web systemd[1]: Finished Refresh fwupd metadata and update motd.
+2026-11-30T07:37:06.337935+00:00 <30>Nov 30 07:37:06 Ubuntu-Web systemd[1]: fwupd.service: Deactivated successfully.
+2026-11-30T07:39:01.735932+00:00 <86>Nov 30 07:39:01 Ubuntu-Web CRON[1803]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-30T07:39:01.737879+00:00 <78>Nov 30 07:39:01 Ubuntu-Web CRON[1804]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-30T07:39:01.740806+00:00 <86>Nov 30 07:39:01 Ubuntu-Web CRON[1803]: pam_unix(cron:session): session closed for user root
+2026-11-30T07:39:05.223851+00:00 <30>Nov 30 07:39:04 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-30T07:39:05.292576+00:00 <30>Nov 30 07:39:05 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-30T07:39:05.292576+00:00 <30>Nov 30 07:39:05 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-30T08:09:01.730234+00:00 <86>Nov 30 08:09:01 Ubuntu-Web CRON[1859]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-30T08:09:01.742017+00:00 <78>Nov 30 08:09:01 Ubuntu-Web CRON[1860]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-30T08:09:01.742984+00:00 <86>Nov 30 08:09:01 Ubuntu-Web CRON[1859]: pam_unix(cron:session): session closed for user root
+2026-11-30T08:09:05.184474+00:00 <30>Nov 30 08:09:04 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-30T08:09:05.281227+00:00 <30>Nov 30 08:09:05 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-30T08:09:05.282773+00:00 <30>Nov 30 08:09:05 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-30T08:17:01.737895+00:00 <86>Nov 30 08:17:01 Ubuntu-Web CRON[1913]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-30T08:17:01.748638+00:00 <78>Nov 30 08:17:01 Ubuntu-Web CRON[1914]: (root) CMD (   cd / && run-parts --report /etc/cron.hourly)
+2026-11-30T08:17:01.748638+00:00 <86>Nov 30 08:17:01 Ubuntu-Web CRON[1913]: pam_unix(cron:session): session closed for user root
+2026-11-30T08:17:09.782805+00:00 <134>Nov 30 08:17:09 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:17:09 +0000] "GET /dvwa HTTP/1.1" 301 567 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"
+2026-11-30T08:17:09.876554+00:00 <134>Nov 30 08:17:09 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:17:09 +0000] "GET /dvwa/ HTTP/1.1" 302 665 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"
+2026-11-30T08:17:09.967370+00:00 <134>Nov 30 08:17:09 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:17:09 +0000] "GET /dvwa/login.php HTTP/1.1" 200 954 "-" "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"
+2026-11-30T08:17:10.036473+00:00 <134>Nov 30 08:17:09 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:17:09 +0000] "GET /dvwa/dvwa/css/login.css HTTP/1.1" 200 741 "http://10.0.20.10/dvwa/login.php" "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"
+2026-11-30T08:17:10.046227+00:00 <134>Nov 30 08:17:09 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:17:09 +0000] "GET /dvwa/dvwa/images/login_logo.png HTTP/1.1" 200 9374 "http://10.0.20.10/dvwa/login.php" "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"
+2026-11-30T08:17:10.074544+00:00 <134>Nov 30 08:17:09 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:17:09 +0000] "GET /favicon.ico HTTP/1.1" 404 488 "http://10.0.20.10/dvwa/login.php" "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"
+2026-11-30T08:17:57.891091+00:00 <134>Nov 30 08:17:57 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:17:57 +0000] "POST /dvwa/login.php HTTP/1.1" 302 476 "http://10.0.20.10/dvwa/login.php" "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"
+2026-11-30T08:17:57.906719+00:00 <134>Nov 30 08:17:57 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:17:57 +0000] "GET /dvwa/index.php HTTP/1.1" 200 2822 "http://10.0.20.10/dvwa/login.php" "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"
+2026-11-30T08:17:57.980584+00:00 <134>Nov 30 08:17:57 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:17:57 +0000] "GET /dvwa/dvwa/css/main.css HTTP/1.1" 200 1681 "http://10.0.20.10/dvwa/index.php" "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"
+2026-11-30T08:17:57.992301+00:00 <134>Nov 30 08:17:57 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:17:57 +0000] "GET /dvwa/dvwa/js/dvwaPage.js HTTP/1.1" 200 900 "http://10.0.20.10/dvwa/index.php" "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"
+2026-11-30T08:17:57.999144+00:00 <134>Nov 30 08:17:57 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:17:57 +0000] "GET /dvwa/dvwa/images/theme-light-dark.png HTTP/1.1" 200 1314 "http://10.0.20.10/dvwa/index.php" "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"
+2026-11-30T08:17:58.008897+00:00 <134>Nov 30 08:17:57 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:17:57 +0000] "GET /dvwa/dvwa/images/logo.png HTTP/1.1" 200 5331 "http://10.0.20.10/dvwa/index.php" "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"
+2026-11-30T08:17:58.010853+00:00 <134>Nov 30 08:17:57 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:17:57 +0000] "GET /dvwa/dvwa/js/add_event_listeners.js HTTP/1.1" 200 619 "http://10.0.20.10/dvwa/index.php" "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"
+2026-11-30T08:17:58.048941+00:00 <134>Nov 30 08:17:57 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:17:57 +0000] "GET /dvwa/favicon.ico HTTP/1.1" 200 1706 "http://10.0.20.10/dvwa/index.php" "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"
+2026-11-30T08:18:02.464832+00:00 <134>Nov 30 08:18:02 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:18:02 +0000] "GET /dvwa/security.php HTTP/1.1" 200 2251 "http://10.0.20.10/dvwa/index.php" "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"
+2026-11-30T08:18:02.514635+00:00 <134>Nov 30 08:18:02 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:18:02 +0000] "GET /dvwa/dvwa/images/lock.png HTTP/1.1" 200 1045 "http://10.0.20.10/dvwa/security.php" "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"
+2026-11-30T08:18:07.031221+00:00 <134>Nov 30 08:18:06 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:18:06 +0000] "POST /dvwa/security.php HTTP/1.1" 302 491 "http://10.0.20.10/dvwa/security.php" "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"
+2026-11-30T08:18:07.044883+00:00 <134>Nov 30 08:18:06 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:18:06 +0000] "GET /dvwa/security.php HTTP/1.1" 200 2268 "http://10.0.20.10/dvwa/security.php" "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"
+2026-11-30T08:19:52.283008+00:00 <134>Nov 30 08:19:52 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:19:52 +0000] "GET /dvwa/vulnerabilities/sqli/ HTTP/1.1" 200 1786 "http://10.0.20.10/dvwa/security.php" "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"
+2026-11-30T08:20:04.314428+00:00 <134>Nov 30 08:20:04 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:20:04 +0000] "GET /dvwa/vulnerabilities/sqli/?id=1%27+OR+%271%27%3D%271&Submit=Submit HTTP/1.1" 200 1866 "http://10.0.20.10/dvwa/vulnerabilities/sqli/" "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"
+2026-11-30T08:21:05.182605+00:00 <30>Nov 30 08:21:05 Ubuntu-Web systemd[1]: Starting Refresh fwupd metadata and update motd...
+2026-11-30T08:21:05.289033+00:00 <30>Nov 30 08:21:05 Ubuntu-Web dbus-daemon[615]: [system] Activating via systemd: service name='org.freedesktop.fwupd' unit='fwupd.service' requested by ':1.31' (uid=111 pid=1923 comm="/usr/bin/fwupdmgr refresh " label="unconfined")
+2026-11-30T08:21:05.308575+00:00 <30>Nov 30 08:21:05 Ubuntu-Web systemd[1]: Starting Load Kernel Module sd_mod...
+2026-11-30T08:21:05.331999+00:00 <30>Nov 30 08:21:05 Ubuntu-Web systemd[1]: modprobe@sd_mod.service: Deactivated successfully.
+2026-11-30T08:21:05.331999+00:00 <30>Nov 30 08:21:05 Ubuntu-Web systemd[1]: Finished Load Kernel Module sd_mod.
+2026-11-30T08:21:05.344704+00:00 <30>Nov 30 08:21:05 Ubuntu-Web systemd[1]: Starting Firmware update daemon...
+2026-11-30T08:21:05.694281+00:00 <30>Nov 30 08:21:05 Ubuntu-Web fwupd[1928]: 08:21:05.517 FuMain               fwupd 2.0.20 ready for requests (locale en_US.UTF-8)
+2026-11-30T08:21:05.696241+00:00 <30>Nov 30 08:21:05 Ubuntu-Web dbus-daemon[615]: [system] Successfully activated service 'org.freedesktop.fwupd'
+2026-11-30T08:21:05.697211+00:00 <30>Nov 30 08:21:05 Ubuntu-Web systemd[1]: Started Firmware update daemon.
+2026-11-30T08:21:05.723583+00:00 <30>Nov 30 08:21:05 Ubuntu-Web systemd[1]: fwupd-refresh.service: Deactivated successfully.
+2026-11-30T08:21:05.723583+00:00 <30>Nov 30 08:21:05 Ubuntu-Web systemd[1]: Finished Refresh fwupd metadata and update motd.
+2026-11-30T08:26:06.267387+00:00 <30>Nov 30 08:26:06 Ubuntu-Web systemd[1]: fwupd.service: Deactivated successfully.
+2026-11-30T08:29:54.829682+00:00 <134>Nov 30 08:29:54 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:29:54 +0000] "GET /dvwa/vulnerabilities/sqli/?id=1%27+OR+%271%27%3D%271&Submit=Submit HTTP/1.1" 200 1866 "http://10.0.20.10/dvwa/vulnerabilities/sqli/" "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"
+2026-11-30T08:29:57.744426+00:00 <134>Nov 30 08:29:57 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:29:57 +0000] "GET /dvwa/vulnerabilities/sqli/?id=1%27+OR+%271%27%3D%271&Submit=Submit HTTP/1.1" 200 1865 "http://10.0.20.10/dvwa/vulnerabilities/sqli/" "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"
+2026-11-30T08:39:01.721916+00:00 <86>Nov 30 08:39:01 Ubuntu-Web CRON[1946]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+2026-11-30T08:39:01.728745+00:00 <78>Nov 30 08:39:01 Ubuntu-Web CRON[1947]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+2026-11-30T08:39:01.729728+00:00 <86>Nov 30 08:39:01 Ubuntu-Web CRON[1946]: pam_unix(cron:session): session closed for user root
+2026-11-30T08:39:05.141817+00:00 <30>Nov 30 08:39:04 Ubuntu-Web systemd[1]: Starting Clean php session files...
+2026-11-30T08:39:05.225162+00:00 <30>Nov 30 08:39:05 Ubuntu-Web systemd[1]: phpsessionclean.service: Deactivated successfully.
+2026-11-30T08:39:05.227120+00:00 <30>Nov 30 08:39:05 Ubuntu-Web systemd[1]: Finished Clean php session files.
+2026-11-30T08:53:00.179331+00:00 <35>Nov 30 08:53:00 Ubuntu-Web sshd[2005]: error: kex_exchange_identification: Connection closed by remote host
+2026-11-30T08:53:00.186166+00:00 <38>Nov 30 08:53:00 Ubuntu-Web sshd[2005]: Connection closed by 10.0.30.10 port 35560
+2026-11-30T08:53:06.119548+00:00 <134>Nov 30 08:53:05 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:53:05 +0000] "GET / HTTP/1.0" 200 10945 "-" "-"
+2026-11-30T08:53:06.146889+00:00 <134>Nov 30 08:53:06 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:53:06 +0000] "POST /sdk HTTP/1.1" 404 452 "-" "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"
+2026-11-30T08:53:06.148844+00:00 <134>Nov 30 08:53:06 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:53:06 +0000] "GET / HTTP/1.0" 200 10945 "-" "-"
+2026-11-30T08:53:06.149821+00:00 <134>Nov 30 08:53:06 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:53:06 +0000] "GET /nmaplowercheck1796028785 HTTP/1.1" 404 452 "-" "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"
+2026-11-30T08:53:06.157632+00:00 <134>Nov 30 08:53:06 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:53:06 +0000] "GET /evox/about HTTP/1.1" 404 452 "-" "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"
+2026-11-30T08:53:06.165451+00:00 <134>Nov 30 08:53:06 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:53:06 +0000] "GET /HNAP1 HTTP/1.1" 404 452 "-" "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"
+2026-11-30T08:53:06.172289+00:00 <134>Nov 30 08:53:06 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:53:06 +0000] "GET / HTTP/1.0" 200 10945 "-" "-"
+2026-11-30T08:53:06.178138+00:00 <134>Nov 30 08:53:06 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:08:53:06 +0000] "GET / HTTP/1.1" 200 10926 "-" "-"
+2026-11-30T08:53:22.874428+00:00 <38>Nov 30 08:53:22 Ubuntu-Web sshd[2006]: Received disconnect from 10.0.30.10 port 43780:11: Bye Bye [preauth]
+2026-11-30T08:53:22.875411+00:00 <38>Nov 30 08:53:22 Ubuntu-Web sshd[2006]: Disconnected from authenticating user vboxuser 10.0.30.10 port 43780 [preauth]
+2026-11-30T08:53:23.305496+00:00 <85>Nov 30 08:53:23 Ubuntu-Web sshd[2011]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.0.30.10  user=vboxuser
+2026-11-30T08:53:23.319167+00:00 <85>Nov 30 08:53:23 Ubuntu-Web sshd[2008]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.0.30.10  user=vboxuser
+2026-11-30T08:53:23.325030+00:00 <85>Nov 30 08:53:23 Ubuntu-Web sshd[2010]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.0.30.10  user=vboxuser
+2026-11-30T08:53:23.334784+00:00 <85>Nov 30 08:53:23 Ubuntu-Web sshd[2009]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.0.30.10  user=vboxuser
+2026-11-30T08:53:25.119593+00:00 <38>Nov 30 08:53:24 Ubuntu-Web sshd[2011]: Failed password for vboxuser from 10.0.30.10 port 59176 ssh2
+2026-11-30T08:53:25.134740+00:00 <38>Nov 30 08:53:25 Ubuntu-Web sshd[2010]: Failed password for vboxuser from 10.0.30.10 port 59166 ssh2
+2026-11-30T08:53:25.140138+00:00 <38>Nov 30 08:53:25 Ubuntu-Web sshd[2008]: Failed password for vboxuser from 10.0.30.10 port 59152 ssh2
+2026-11-30T08:53:25.143058+00:00 <38>Nov 30 08:53:25 Ubuntu-Web sshd[2009]: Failed password for vboxuser from 10.0.30.10 port 59154 ssh2
+2026-11-30T08:53:28.398347+00:00 <38>Nov 30 08:53:28 Ubuntu-Web sshd[2011]: Failed password for vboxuser from 10.0.30.10 port 59176 ssh2
+2026-11-30T08:53:28.418860+00:00 <38>Nov 30 08:53:28 Ubuntu-Web sshd[2010]: Failed password for vboxuser from 10.0.30.10 port 59166 ssh2
+2026-11-30T08:53:28.428618+00:00 <38>Nov 30 08:53:28 Ubuntu-Web sshd[2008]: Failed password for vboxuser from 10.0.30.10 port 59152 ssh2
+2026-11-30T08:53:28.431556+00:00 <38>Nov 30 08:53:28 Ubuntu-Web sshd[2009]: Failed password for vboxuser from 10.0.30.10 port 59154 ssh2
+2026-11-30T08:53:28.704341+00:00 <38>Nov 30 08:53:28 Ubuntu-Web sshd[2011]: Connection closed by authenticating user vboxuser 10.0.30.10 port 59176 [preauth]
+2026-11-30T08:53:28.705316+00:00 <85>Nov 30 08:53:28 Ubuntu-Web sshd[2011]: PAM 1 more authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.0.30.10  user=vboxuser
+2026-11-30T08:53:28.723868+00:00 <38>Nov 30 08:53:28 Ubuntu-Web sshd[2010]: Connection closed by authenticating user vboxuser 10.0.30.10 port 59166 [preauth]
+2026-11-30T08:53:28.724841+00:00 <85>Nov 30 08:53:28 Ubuntu-Web sshd[2010]: PAM 1 more authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.0.30.10  user=vboxuser
+2026-11-30T08:53:28.734614+00:00 <38>Nov 30 08:53:28 Ubuntu-Web sshd[2009]: Connection closed by authenticating user vboxuser 10.0.30.10 port 59154 [preauth]
+2026-11-30T08:53:28.734614+00:00 <85>Nov 30 08:53:28 Ubuntu-Web sshd[2009]: PAM 1 more authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.0.30.10  user=vboxuser
+2026-11-30T08:53:28.736555+00:00 <38>Nov 30 08:53:28 Ubuntu-Web sshd[2008]: Connection closed by authenticating user vboxuser 10.0.30.10 port 59152 [preauth]
+2026-11-30T08:53:28.737532+00:00 <85>Nov 30 08:53:28 Ubuntu-Web sshd[2008]: PAM 1 more authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.0.30.10  user=vboxuser
+2026-11-30T09:00:26.310867+00:00 <134>Nov 30 09:00:26 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:09:00:26 +0000] "GET /dvwa/login.php HTTP/1.1" 200 1943 "-" "curl/8.18.0"
+2026-11-30T09:00:26.328437+00:00 <134>Nov 30 09:00:26 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:09:00:26 +0000] "POST /dvwa/login.php HTTP/1.1" 302 420 "-" "curl/8.18.0"
+2026-11-30T09:00:26.332343+00:00 <134>Nov 30 09:00:26 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:09:00:26 +0000] "GET /dvwa/security.php HTTP/1.1" 200 5522 "-" "curl/8.18.0"
+2026-11-30T09:00:26.347584+00:00 <134>Nov 30 09:00:26 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:09:00:26 +0000] "POST /dvwa/security.php HTTP/1.1" 302 436 "-" "curl/8.18.0"
+2026-11-30T09:00:26.366807+00:00 <134>Nov 30 09:00:26 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:09:00:26 +0000] "GET /dvwa/vulnerabilities/sqli/?id=1%27+OR+%271%27%3d%271&Submit=Submit HTTP/1.1" 200 5269 "-" "curl/8.18.0"
+2026-11-30T09:00:29.403658+00:00 <131>Nov 30 09:00:29 Ubuntu-Web apache-error: [Mon Nov 30 09:00:29.279282 2026] [php:warn] [pid 775] [client 10.0.30.10:55320] PHP Warning:  include(../../../../etc/passwd): Failed to open stream: No such file or directory in /var/www/html/dvwa/vulnerabilities/fi/index.php on line 36
+2026-11-30T09:00:29.404642+00:00 <131>Nov 30 09:00:29 Ubuntu-Web apache-error: [Mon Nov 30 09:00:29.283294 2026] [php:warn] [pid 775] [client 10.0.30.10:55320] PHP Warning:  include(): Failed opening '../../../../etc/passwd' for inclusion (include_path='.:/usr/share/php') in /var/www/html/dvwa/vulnerabilities/fi/index.php on line 36
+2026-11-30T09:00:29.405612+00:00 <134>Nov 30 09:00:29 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:09:00:29 +0000] "GET /dvwa/vulnerabilities/fi/?page=..%2f..%2f..%2f..%2fetc%2fpasswd HTTP/1.1" 200 3927 "-" "curl/8.18.0"
+2026-11-30T09:00:32.432773+00:00 <134>Nov 30 09:00:32 Ubuntu-Web apache-access: 10.0.30.10 - - [30/Nov/2026:09:00:32 +0000] "GET /dvwa/vulnerabilities/xss_r/?name=%3cscript%3ealert%281%29%3c%2fscript%3e HTTP/1.1" 200 5058 "-" "curl/8.18.0"

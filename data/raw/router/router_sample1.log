@@ -1,0 +1,8 @@
+2026-11-03T08:58:57.363779+00:00 system,info log action changed by ssh:admin@10.0.10.2/action:0 ()
+2026-11-03T08:59:46.374481+00:00 system,info log rule added by ssh:admin@10.0.10.2 (*8 = /system logging add action=remote topics=info)
+2026-11-03T08:59:50.886013+00:00 script,info test syslog tu router
+2026-11-03T09:00:00.927244+00:00 system,error,critical login failure for user sai from 10.0.10.2 via ssh
+2026-11-03T09:00:02.508274+00:00 system,error,critical login failure for user sai from 10.0.10.2 via ssh
+2026-11-03T09:00:29.158205+00:00 ssh,info f7f1f880 auth timeout
+2026-11-03T09:02:44.144390+00:00 system,info,account user admin logged in from 10.0.10.2 via ssh
+2026-11-03T09:02:44.273647+00:00 system,info,account user admin logged out from 10.0.10.2 via ssh

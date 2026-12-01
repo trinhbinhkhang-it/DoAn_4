@@ -1,0 +1,49 @@
+{
+  "total_events_processed": 1486,
+  "elapsed_seconds": 0.0476,
+  "throughput_eps": 31196.47,
+  "macro_f1_percent": 66.6,
+  "confusion_matrix": {
+    "Normal": {
+      "Normal": 1376,
+      "Scan/Probe": 9,
+      "Real Attack": 36
+    },
+    "Scan/Probe": {
+      "Normal": 5,
+      "Scan/Probe": 41,
+      "Real Attack": 0
+    },
+    "Real Attack": {
+      "Normal": 14,
+      "Scan/Probe": 0,
+      "Real Attack": 5
+    }
+  },
+  "class_metrics": {
+    "Normal": {
+      "TP": 1376,
+      "FP": 19,
+      "FN": 45,
+      "Precision": 98.64,
+      "Recall": 96.83,
+      "F1_Score": 97.73
+    },
+    "Scan/Probe": {
+      "TP": 41,
+      "FP": 9,
+      "FN": 5,
+      "Precision": 82.0,
+      "Recall": 89.13,
+      "F1_Score": 85.42
+    },
+    "Real Attack": {
+      "TP": 5,
+      "FP": 36,
+      "FN": 14,
+      "Precision": 12.2,
+      "Recall": 26.32,
+      "F1_Score": 16.67
+    }
+  }
+}

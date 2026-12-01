@@ -1,0 +1,75 @@
+2026-11-03T08:58:57.363779+00:00 system,info log action changed by ssh:admin@10.0.10.2/action:0 ()
+2026-11-03T08:59:46.374481+00:00 system,info log rule added by ssh:admin@10.0.10.2 (*8 = /system logging add action=remote topics=info)
+2026-11-03T08:59:50.886013+00:00 script,info test syslog tu router
+2026-11-03T09:00:00.927244+00:00 system,error,critical login failure for user sai from 10.0.10.2 via ssh
+2026-11-03T09:00:02.508274+00:00 system,error,critical login failure for user sai from 10.0.10.2 via ssh
+2026-11-03T09:00:29.158205+00:00 ssh,info f7f1f880 auth timeout
+2026-11-03T09:02:44.144390+00:00 system,info,account user admin logged in from 10.0.10.2 via ssh
+2026-11-03T09:02:44.273647+00:00 system,info,account user admin logged out from 10.0.10.2 via ssh
+2026-11-03T09:04:21.711930+00:00 system,info,account user admin logged out from 10.0.10.2 via ssh
+2026-11-03T09:04:21.723242+00:00 system,info,account user admin logged out via local
+2026-11-28T14:50:39.515453+00:00 system,info router rebooted by ssh:admin@10.0.10.2/shutdown
+2026-11-28T14:50:39.516495+00:00 interface,info lo link up
+2026-11-28T14:50:39.516495+00:00 interface,info ether1 link up (speed 1G, full duplex)
+2026-11-28T14:50:39.516495+00:00 interface,info ether2 link up (speed 1G, full duplex)
+2026-11-28T14:50:39.516495+00:00 dhcp,info client1 on ether1 got IP address 10.0.2.15
+2026-11-28T14:50:39.516495+00:00 interface,info ether3 link up (speed 1G, full duplex)
+2026-11-28T14:50:39.516495+00:00 interface,info ether4 link up (speed 1G, full duplex)
+2026-11-29T03:41:52.653408+00:00 system,error,critical login failure for user vboxuser via local
+2026-11-29T03:42:00.034098+00:00 system,info,account user admin logged in via local
+2026-11-30T05:34:14.559061+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:58162->10.0.20.10:443, len 44
+2026-11-30T05:34:14.561991+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (ACK), 10.0.30.10:58162->10.0.20.10:80, len 40
+2026-11-30T05:34:15.092331+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:58418->10.0.20.10:22, len 44
+2026-11-30T05:34:15.092331+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:58418->10.0.20.10:443, len 44
+2026-11-30T05:34:15.092331+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:58418->10.0.20.10:80, len 44
+2026-11-30T05:34:15.092331+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:48604->10.0.20.10:22, len 60
+2026-11-30T05:34:15.093293+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:46868->10.0.20.10:80, len 60
+2026-11-30T05:34:21.302822+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:46882->10.0.20.10:80, len 60
+2026-11-30T05:34:21.303800+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:46888->10.0.20.10:80, len 60
+2026-11-30T05:34:21.303800+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:46890->10.0.20.10:80, len 60
+2026-11-30T05:34:21.303800+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:46892->10.0.20.10:80, len 60
+2026-11-30T05:34:21.303800+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:46902->10.0.20.10:80, len 60
+2026-11-30T05:34:21.303800+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:46918->10.0.20.10:80, len 60
+2026-11-30T05:34:21.304778+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:46930->10.0.20.10:80, len 60
+2026-11-30T08:17:09.848236+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:53176->10.0.20.10:80, len 60
+2026-11-30T08:17:57.877411+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:58814->10.0.20.10:80, len 60
+2026-11-30T08:17:58.085073+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:58820->10.0.20.10:80, len 60
+2026-11-30T08:17:58.085073+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:58826->10.0.20.10:80, len 60
+2026-11-30T08:17:58.085073+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:58840->10.0.20.10:80, len 60
+2026-11-30T08:19:52.364731+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:53894->10.0.20.10:80, len 60
+2026-11-30T08:20:04.405389+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:55584->10.0.20.10:80, len 60
+2026-11-30T08:29:54.924959+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:58482->10.0.20.10:80, len 60
+2026-11-30T08:52:59.581389+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:56701->10.0.20.10:443, len 44
+2026-11-30T08:52:59.592133+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (ACK), 10.0.30.10:56701->10.0.20.10:80, len 40
+2026-11-30T08:53:00.123673+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:56957->10.0.20.10:443, len 44
+2026-11-30T08:53:00.123673+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:56957->10.0.20.10:80, len 44
+2026-11-30T08:53:00.124642+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:56957->10.0.20.10:22, len 44
+2026-11-30T08:53:00.124642+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:35560->10.0.20.10:22, len 60
+2026-11-30T08:53:00.125616+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:48728->10.0.20.10:80, len 60
+2026-11-30T08:53:06.243894+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:59028->10.0.20.10:80, len 60
+2026-11-30T08:53:06.243894+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:59042->10.0.20.10:80, len 60
+2026-11-30T08:53:06.244864+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:59050->10.0.20.10:80, len 60
+2026-11-30T08:53:06.244864+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:59060->10.0.20.10:80, len 60
+2026-11-30T08:53:06.244864+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:59070->10.0.20.10:80, len 60
+2026-11-30T08:53:06.244864+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:59086->10.0.20.10:80, len 60
+2026-11-30T08:53:06.244864+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:59092->10.0.20.10:80, len 60
+2026-11-30T08:53:22.884200+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:43780->10.0.20.10:22, len 60
+2026-11-30T08:53:23.194176+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:59152->10.0.20.10:22, len 60
+2026-11-30T08:53:23.194176+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:59154->10.0.20.10:22, len 60
+2026-11-30T08:53:23.194176+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:59166->10.0.20.10:22, len 60
+2026-11-30T08:53:23.195145+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:59176->10.0.20.10:22, len 60
+2026-11-30T08:53:33.883693+00:00 firewall,info ATT-LAN-DROP forward: in:ether2 out:ether3, connection-state:new src-mac 08:00:27:8A:35:D2, proto ICMP (type 8, code 0), 10.0.30.10->10.0.10.20, len 84
+2026-11-30T08:53:34.893192+00:00 firewall,info ATT-LAN-DROP forward: in:ether2 out:ether3, connection-state:new src-mac 08:00:27:8A:35:D2, proto ICMP (type 8, code 0), 10.0.30.10->10.0.10.20, len 84
+2026-11-30T08:53:36.443445+00:00 firewall,info ATT-LAN-DROP forward: in:ether2 out:ether3, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:35195->10.0.10.20:445, len 44
+2026-11-30T08:53:36.443445+00:00 firewall,info ATT-LAN-DROP forward: in:ether2 out:ether3, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:35195->10.0.10.20:80, len 44
+2026-11-30T08:53:36.443445+00:00 firewall,info ATT-LAN-DROP forward: in:ether2 out:ether3, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:35195->10.0.10.20:3389, len 44
+2026-11-30T08:53:38.453752+00:00 firewall,info ATT-LAN-DROP forward: in:ether2 out:ether3, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:35197->10.0.10.20:3389, len 44
+2026-11-30T08:53:38.454729+00:00 firewall,info ATT-LAN-DROP forward: in:ether2 out:ether3, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:35197->10.0.10.20:80, len 44
+2026-11-30T08:53:38.454729+00:00 firewall,info ATT-LAN-DROP forward: in:ether2 out:ether3, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:35197->10.0.10.20:445, len 44
+2026-11-30T09:00:26.403905+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:55278->10.0.20.10:80, len 60
+2026-11-30T09:00:26.405858+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:55288->10.0.20.10:80, len 60
+2026-11-30T09:00:26.405858+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:55294->10.0.20.10:80, len 60
+2026-11-30T09:00:26.406835+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:55306->10.0.20.10:80, len 60
+2026-11-30T09:00:26.406835+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:55316->10.0.20.10:80, len 60
+2026-11-30T09:00:29.494750+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:55320->10.0.20.10:80, len 60
+2026-11-30T09:00:32.523589+00:00 firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (SYN), 10.0.30.10:55322->10.0.20.10:80, len 60

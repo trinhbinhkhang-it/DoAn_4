@@ -1,0 +1,58 @@
+# =============================================================================
+# .gitignore - D:\Lab (SIEM Log Analysis Project)
+# Các file/thư mục KHÔNG được đẩy lên Git
+# =============================================================================
+
+# --- Môi trường & bí mật (KHÔNG đưa lên Git) ---
+.env
+.env.local
+*.env
+!.env.example
+
+# --- Virtual environment ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Database SQLite (dữ liệu cục bộ, không đưa lên Git) ---
+*.db
+*.sqlite
+*.sqlite3
+
+# --- IDE / Editor ---
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# --- Archive / binary samples dung lượng lớn ---
+archive/
+*.img
+*.zip
+*.evtx
+
+# --- Thư mục thu thập tạm thời (chỉ giữ lại các file chuẩn trong router/, linux_web/, windows/) ---
+data/raw/collected/

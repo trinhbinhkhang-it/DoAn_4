@@ -1,0 +1,8 @@
+# =============================================================================
+# requirements.txt - Danh sách thư viện Python cho dự án SIEM Log Analysis
+# Cài đặt: pip install -r requirements.txt
+# =============================================================================
+
+python-dotenv==1.0.0
+matplotlib==3.9.0
+numpy==1.26.4

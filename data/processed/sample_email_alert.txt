@@ -1,0 +1,99 @@
+SUBJECT: [SIEM ALERT - WARNING (Cảnh báo dò quét)] Phát hiện Scan/Probe từ 10.0.20.10
+
+HỆ THỐNG GIÁM SÁT VÀ PHÂN LOẠI LOG TẬP TRUNG - CẢNH BÁO AN NINH
+====================================================================
+- Mức độ nghiêm trọng : WARNING (Cảnh báo dò quét)
+- Phân loại hoạt động : Scan/Probe (Độ tin cậy: 95%)
+- Thời gian (UTC)     : 2026-11-30T04:48:28Z
+- Nguồn phát hiện     : Ubuntu-Web (web_access)
+- IP Nguồn tấn công   : 10.0.20.10
+- IP Đích / Cổng      : 10.0.20.10:80
+- Lý do & MITRE ATT&CK: Nmap HTTP service probe (MITRE T1595)
+- Số sự kiện gom nhóm : 4 sự kiện liên tiếp trong cửa sổ cooldown (60s)
+
+BẰNG CHỨNG LOG GỐC (RAW EVIDENCE):
+--------------------------------------------------------------------
+<134>Nov 30 04:48:27 Ubuntu-Web apache-access: 10.0.20.10 - - [30/Nov/2026:04:48:27 +0000] "GET /evox/about HTTP/1.1" 404 452 "-" "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"
+====================================================================
+Ghi chú: Cảnh báo tự động từ hệ thống Lab SOC. Không tự động chặn lưu lượng.
+
+
+SUBJECT: [SIEM ALERT - WARNING (Cảnh báo dò quét)] Phát hiện Scan/Probe từ 10.0.30.10
+
+HỆ THỐNG GIÁM SÁT VÀ PHÂN LOẠI LOG TẬP TRUNG - CẢNH BÁO AN NINH
+====================================================================
+- Mức độ nghiêm trọng : WARNING (Cảnh báo dò quét)
+- Phân loại hoạt động : Scan/Probe (Độ tin cậy: 94%)
+- Thời gian (UTC)     : 2026-11-30T05:34:14Z
+- Nguồn phát hiện     : CHR-Router (firewall_syslog)
+- IP Nguồn tấn công   : 10.0.30.10
+- IP Đích / Cổng      : 10.0.20.10:80
+- Lý do & MITRE ATT&CK: Port Scan (2 ports/15s, MITRE T1595)
+- Số sự kiện gom nhóm : 40 sự kiện liên tiếp trong cửa sổ cooldown (60s)
+
+BẰNG CHỨNG LOG GỐC (RAW EVIDENCE):
+--------------------------------------------------------------------
+firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (ACK), 10.0.30.10:58162->10.0.20.10:80, len 40
+====================================================================
+Ghi chú: Cảnh báo tự động từ hệ thống Lab SOC. Không tự động chặn lưu lượng.
+
+
+SUBJECT: [SIEM ALERT - WARNING (Cảnh báo dò quét)] Phát hiện Scan/Probe từ 10.0.30.10
+
+HỆ THỐNG GIÁM SÁT VÀ PHÂN LOẠI LOG TẬP TRUNG - CẢNH BÁO AN NINH
+====================================================================
+- Mức độ nghiêm trọng : WARNING (Cảnh báo dò quét)
+- Phân loại hoạt động : Scan/Probe (Độ tin cậy: 94%)
+- Thời gian (UTC)     : 2026-11-30T08:52:59Z
+- Nguồn phát hiện     : CHR-Router (firewall_syslog)
+- IP Nguồn tấn công   : 10.0.30.10
+- IP Đích / Cổng      : 10.0.20.10:80
+- Lý do & MITRE ATT&CK: Port Scan (2 ports/15s, MITRE T1595)
+- Số sự kiện gom nhóm : 40 sự kiện liên tiếp trong cửa sổ cooldown (60s)
+
+BẰNG CHỨNG LOG GỐC (RAW EVIDENCE):
+--------------------------------------------------------------------
+firewall,info ATT-DMZ-ALLOW forward: in:ether2 out:ether4, connection-state:new src-mac 08:00:27:8A:35:D2, proto TCP (ACK), 10.0.30.10:56701->10.0.20.10:80, len 40
+====================================================================
+Ghi chú: Cảnh báo tự động từ hệ thống Lab SOC. Không tự động chặn lưu lượng.
+
+
+SUBJECT: [SIEM ALERT - CRITICAL (Mức cao)] Phát hiện Real Attack từ 10.0.30.10
+
+HỆ THỐNG GIÁM SÁT VÀ PHÂN LOẠI LOG TẬP TRUNG - CẢNH BÁO AN NINH
+====================================================================
+- Mức độ nghiêm trọng : CRITICAL (Mức cao)
+- Phân loại hoạt động : Real Attack (Độ tin cậy: 96%)
+- Thời gian (UTC)     : 2026-11-30T08:53:25Z
+- Nguồn phát hiện     : Ubuntu-Web (linux_auth_sys)
+- IP Nguồn tấn công   : 10.0.30.10
+- IP Đích / Cổng      : 10.0.20.10:22
+- Lý do & MITRE ATT&CK: SSH Brute Force (2 fails/15s, MITRE T1110) [Escalated: Scan->BruteForce]
+- Số sự kiện gom nhóm : 9 sự kiện liên tiếp trong cửa sổ cooldown (60s)
+
+BẰNG CHỨNG LOG GỐC (RAW EVIDENCE):
+--------------------------------------------------------------------
+<38>Nov 30 08:53:25 Ubuntu-Web sshd[2010]: Failed password for vboxuser from 10.0.30.10 port 59166 ssh2
+====================================================================
+Ghi chú: Cảnh báo tự động từ hệ thống Lab SOC. Không tự động chặn lưu lượng.
+
+
+SUBJECT: [SIEM ALERT - WARNING (Cảnh báo dò quét)] Phát hiện Scan/Probe từ 
+
+HỆ THỐNG GIÁM SÁT VÀ PHÂN LOẠI LOG TẬP TRUNG - CẢNH BÁO AN NINH
+====================================================================
+- Mức độ nghiêm trọng : WARNING (Cảnh báo dò quét)
+- Phân loại hoạt động : Scan/Probe (Độ tin cậy: 95%)
+- Thời gian (UTC)     : 2026-11-30T08:53:33Z
+- Nguồn phát hiện     : CHR-Router (firewall_syslog)
+- IP Nguồn tấn công   : 
+- IP Đích / Cổng      : :
+- Lý do & MITRE ATT&CK: Unauthorized ATT-to-LAN probe blocked (MITRE T1046)
+- Số sự kiện gom nhóm : 2 sự kiện liên tiếp trong cửa sổ cooldown (60s)
+
+BẰNG CHỨNG LOG GỐC (RAW EVIDENCE):
+--------------------------------------------------------------------
+firewall,info ATT-LAN-DROP forward: in:ether2 out:ether3, connection-state:new src-mac 08:00:27:8A:35:D2, proto ICMP (type 8, code 0), 10.0.30.10->10.0.10.20, len 84
+====================================================================
+Ghi chú: Cảnh báo tự động từ hệ thống Lab SOC. Không tự động chặn lưu lượng.
+
