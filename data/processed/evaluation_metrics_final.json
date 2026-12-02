@@ -1,7 +1,7 @@
 {
   "total_events_processed": 1486,
-  "elapsed_seconds": 0.0362,
-  "throughput_eps": 41025.58,
+  "elapsed_seconds": 0.0324,
+  "throughput_eps": 45882.75,
   "macro_f1_percent": 79.95,
   "confusion_matrix": {
     "Normal": {

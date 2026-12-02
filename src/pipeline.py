@@ -6,6 +6,13 @@ import json
 from datetime import datetime, timezone
 from collections import defaultdict, deque
 
+try:
+    import psycopg2
+    from psycopg2.extras import RealDictCursor
+    PSYCOPG2_AVAILABLE = True
+except ImportError:
+    PSYCOPG2_AVAILABLE = False
+
 # ==========================================
 # 1. CẤU HÌNH ĐƯỜNG DẪN TỰ ĐỘNG THEO THƯ MỤC DỰ ÁN
 # ==========================================
@@ -24,6 +31,126 @@ os.makedirs(OUT_DIR, exist_ok=True)
 
 OUT_DATASET_CSV = os.path.join(OUT_DIR, 'labeled_network_dataset.csv')
 OUT_METRICS_JSON = os.path.join(OUT_DIR, 'evaluation_metrics_final.json')
+
+# ==========================================
+# 1.5. CẤU HÌNH KẾT NỐI POSTGRESQL ĐỌC LUẬT
+# ==========================================
+DB_CONFIG = {
+    "host": os.getenv("DB_HOST", "localhost"),
+    "port": int(os.getenv("DB_PORT", "5432")),
+    "dbname": os.getenv("DB_NAME", "siem_db"),
+    "user": os.getenv("DB_USER", "siem_user"),
+    "password": os.getenv("DB_PASSWORD", "siem_password"),
+}
+
+# Lấy org_id mặc định để load user rules (pipeline chạy batch không có org context)
+DEFAULT_ORG_ID = int(os.getenv("DEFAULT_ORG_ID", "1"))
+
+
+def load_standard_rules_from_db():
+    """Nạp các quy tắc chuẩn (standard_rules) từ PostgreSQL."""
+    if not PSYCOPG2_AVAILABLE:
+        print("[WARN] psycopg2 chưa cài đặt, bỏ qua load standard rules từ DB.")
+        return []
+    try:
+        conn = psycopg2.connect(**DB_CONFIG)
+        cur = conn.cursor(cursor_factory=RealDictCursor)
+        cur.execute(
+            "SELECT rule_name, rule_type, pattern, technique, predicted_class, confidence, description "
+            "FROM standard_rules WHERE is_active = TRUE ORDER BY id"
+        )
+        rules = cur.fetchall()
+        cur.close()
+        conn.close()
+        print(f"[OK] Đã nạp {len(rules)} quy tắc chuẩn từ DB.")
+        return [dict(r) for r in rules]
+    except Exception as e:
+        print(f"[WARN] Không thể nạp standard rules từ DB: {e}")
+        return []
+
+
+def load_user_rules_from_db(org_id=None):
+    """Nạp các luật do người dùng đặt (user_detection_rules) từ PostgreSQL."""
+    if not PSYCOPG2_AVAILABLE:
+        print("[WARN] psycopg2 chưa cài đặt, bỏ qua load user rules từ DB.")
+        return []
+    try:
+        conn = psycopg2.connect(**DB_CONFIG)
+        cur = conn.cursor(cursor_factory=RealDictCursor)
+        if org_id:
+            cur.execute(
+                "SELECT rule_name, rule_type, pattern, threshold_value, window_sec, "
+                "technique, predicted_class, confidence, description "
+                "FROM user_detection_rules WHERE org_id = %s AND is_active = TRUE ORDER BY id",
+                (org_id,),
+            )
+        else:
+            cur.execute(
+                "SELECT rule_name, rule_type, pattern, threshold_value, window_sec, "
+                "technique, predicted_class, confidence, description "
+                "FROM user_detection_rules WHERE is_active = TRUE ORDER BY id"
+            )
+        rules = cur.fetchall()
+        cur.close()
+        conn.close()
+        print(f"[OK] Đã nạp {len(rules)} luật người dùng từ DB (org_id={org_id}).")
+        return [dict(r) for r in rules]
+    except Exception as e:
+        print(f"[WARN] Không thể nạp user rules từ DB: {e}")
+        return []
+
+
+def match_rule(rec, rule):
+    """
+    Kiểm tra xem một record có khớp quy tắc hay không.
+    Trả về (predicted_class, reason, confidence) nếu khớp, ngược lại None.
+    """
+    rule_type = rule.get("rule_type", "").lower()
+    pattern = rule.get("pattern", "") or ""
+    pred_class = rule.get("predicted_class", "Normal")
+    confidence = float(rule.get("confidence") or 0.9)
+    technique = rule.get("technique") or ""
+    rule_name = rule.get("rule_name", "rule")
+
+    raw_msg = rec.get("raw_message", "") or ""
+    uri = rec.get("uri", "") or ""
+    status = rec.get("status", "") or ""
+    log_type = rec.get("log_type", "") or ""
+
+    combined_text = f"{raw_msg} {uri} {status} {log_type}"
+
+    try:
+        if rule_type == "pattern":
+            import re as _re
+            if _re.search(pattern, combined_text, _re.I):
+                reason = f"{rule_name} (pattern match: {technique})" if technique else f"{rule_name} (pattern match)"
+                return pred_class, reason, confidence
+
+        elif rule_type == "eventid":
+            # status có dạng "EventID_4625"
+            if pattern and pattern in status:
+                reason = f"{rule_name} (EventID match: {technique})" if technique else f"{rule_name} (EventID match)"
+                return pred_class, reason, confidence
+
+        elif rule_type == "behavior":
+            # Behavior rules: basic immediate match; sliding window tracking
+            # can be added in future. For now match on pattern presence.
+            import re as _re
+            if _re.search(pattern, combined_text, _re.I):
+                threshold = int(rule.get("threshold_value") or 1)
+                window = int(rule.get("window_sec") or 15)
+                reason = f"{rule_name} (behavior match, threshold={threshold}/{window}s: {technique})" if technique else f"{rule_name} (behavior match)"
+                return pred_class, reason, confidence
+
+    except Exception as e:
+        print(f"[WARN] Lỗi áp dụng rule '{rule_name}': {e}")
+
+    return None
+
+
+# ==========================================
+# 2. PARSER & CHUẨN HÓA VỀ UNIFIED SCHEMA
+# ==========================================
 
 
 # ==========================================
@@ -214,13 +341,33 @@ def get_ground_truth_label(record, gt_events):
 # 4. BỘ PHÂN LOẠI 3 LỚP (RULE + SLIDING WINDOW)
 # ==========================================
 class HybridDetectorFinal:
-    def __init__(self, window_sec=15):
+    def __init__(self, window_sec=15, standard_rules=None, user_rules=None):
         self.window_sec = window_sec
         self.port_history = defaultdict(deque)
         self.ssh_fail_history = defaultdict(deque)
         self.scan_seen_ips = set()
+        # Luật từ DB: chuẩn chung + người dùng đặt
+        self.standard_rules = standard_rules or []
+        self.user_rules = user_rules or []
+        # Lịch sử cho behavior rules (sliding window theo rule)
+        self.behavior_history = defaultdict(deque)
+
+    def _check_db_rules(self, rec):
+        """Kiểm tra các quy tắc từ DB trước khi dùng heuristic.
+        Ưu tiên: user_rules > standard_rules."""
+        all_rules = self.user_rules + self.standard_rules
+        for rule in all_rules:
+            result = match_rule(rec, rule)
+            if result:
+                return result
+        return None
 
     def classify(self, rec):
+        # --- BƯỚC 0: KIỂM TRA LUẬT TỪ DB TRƯỚC (user rules + standard rules) ---
+        db_result = self._check_db_rules(rec)
+        if db_result:
+            return db_result
+
         dt = rec['dt']
         ts = dt.timestamp() if dt else 0
         src = rec['src_ip']
@@ -292,7 +439,16 @@ def main():
 
     records.sort(key=lambda x: x['dt'])
     gt_events = load_ground_truth(TIMELINE_CSV)
-    detector = HybridDetectorFinal(window_sec=15)
+
+    # Nạp luật từ DB: chuẩn chung + luật người dùng (mặc định org 1)
+    standard_rules = load_standard_rules_from_db()
+    user_rules = load_user_rules_from_db(org_id=DEFAULT_ORG_ID)
+
+    detector = HybridDetectorFinal(
+        window_sec=15,
+        standard_rules=standard_rules,
+        user_rules=user_rules,
+    )
 
     classes = ['Normal', 'Scan/Probe', 'Real Attack']
     cm = {actual: {pred: 0 for pred in classes} for actual in classes}

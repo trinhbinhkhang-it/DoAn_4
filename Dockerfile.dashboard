@@ -1,0 +1,16 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Cài dependencies cho dashboard
+RUN pip install --no-cache-dir streamlit plotly pandas python-dotenv psycopg2-binary kafka-python minio
+
+# Copy source code
+COPY src/ ./src/
+COPY .env.example .env
+
+# Mở cổng Streamlit
+EXPOSE 8501
+
+# Chạy dashboard
+CMD ["streamlit", "run", "src/dashboard.py", "--server.address=0.0.0.0", "--server.port=8501"]

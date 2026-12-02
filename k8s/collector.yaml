@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: siem-collector
+  namespace: siem
+  labels:
+    app: siem-collector
+spec:
+  selector:
+    matchLabels:
+      app: siem-collector
+  template:
+    metadata:
+      labels:
+        app: siem-collector
+    spec:
+      containers:
+        - name: collector
+          image: siem-collector:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: siem-config
+          ports:
+            - containerPort: 514
+              protocol: UDP
+          securityContext:
+            capabilities:
+              add: ["NET_BIND_SERVICE"]
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "1Gi"
+              cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: siem-collector
+  namespace: siem
+  labels:
+    app: siem-collector
+spec:
+  type: LoadBalancer
+  ports:
+    - port: 514
+      targetPort: 514
+      protocol: UDP
+      name: syslog-udp
+  selector:
+    app: siem-collector

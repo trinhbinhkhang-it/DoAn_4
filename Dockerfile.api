@@ -1,0 +1,22 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Cài dependencies cho API
+RUN pip install --no-cache-dir \
+    fastapi==0.104.1 \
+    uvicorn==0.24.0 \
+    python-jose[cryptography]==3.3.0 \
+    passlib[bcrypt]==1.7.4 \
+    psycopg2-binary==2.9.9 \
+    pydantic==2.5.0
+
+# Copy source code
+COPY src/ ./src/
+COPY .env.example .env
+
+# Mở cổng API
+EXPOSE 8000
+
+# Chạy FastAPI qua uvicorn
+CMD ["uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

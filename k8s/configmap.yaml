@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: siem-config
+  namespace: siem
+data:
+  DB_HOST: "siem-postgres"
+  DB_PORT: "5432"
+  DB_NAME: "siem_db"
+  DB_USER: "siem_user"
+  DB_PASSWORD: "siem_password"
+  KAFKA_BOOTSTRAP_SERVERS: "siem-kafka:9092"
+  KAFKA_TOPIC_RAW: "syslog-raw"
+  KAFKA_GROUP_ID: "siem-processor-group"
+  MINIO_ENDPOINT: "siem-minio"
+  MINIO_PORT: "9000"
+  MINIO_ACCESS_KEY: "minioadmin"
+  MINIO_SECRET_KEY: "minioadmin"
+  MINIO_BUCKET_RAW: "siem-raw-logs"
+  API_SECRET_KEY: "siem-secret-key-change-in-production"
+  API_PORT: "8000"
+  API_RATE_LIMIT: "100"
+  API_RATE_WINDOW: "60"
+  COLLECTOR_HOST: "0.0.0.0"
+  COLLECTOR_PORT: "514"
+  SIEM_SENDER_EMAIL: "your_email@gmail.com"
+  SIEM_APP_PASSWORD: "xxxx xxxx xxxx xxxx"
+  SIEM_RECEIVER_EMAIL: "your_email@gmail.com"
+  ENABLE_REAL_EMAIL: "False"
+  ADMIN_USERNAME: "admin"
+  ADMIN_PASSWORD: "admin123"

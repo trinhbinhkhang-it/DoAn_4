@@ -3,6 +3,30 @@
 # Cài đặt: pip install -r requirements.txt
 # =============================================================================
 
+# Core
 python-dotenv==1.0.0
 matplotlib==3.9.0
 numpy==1.26.4
+pandas==2.2.2
+
+# Dashboard (Streamlit + Plotly)
+streamlit==1.37.0
+plotly==5.22.0
+
+# REST API (FastAPI)
+fastapi==0.104.1
+uvicorn==0.24.0
+
+# Auth & Security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# Database
+psycopg2-binary==2.9.9
+
+# Stream processing & Storage
+kafka-python==2.0.2
+minio==7.1.9
+
+# HTTP client (cho dashboard gọi API)
+httpx==0.25.0

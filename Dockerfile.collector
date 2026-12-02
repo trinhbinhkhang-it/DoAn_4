@@ -1,0 +1,16 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Cài dependencies cho collector
+RUN pip install --no-cache-dir kafka-python psycopg2-binary python-dotenv
+
+# Copy source code
+COPY src/ ./src/
+COPY .env.example .env
+
+# Mở cổng Syslog UDP
+EXPOSE 514/udp
+
+# Chạy collector Kafka
+CMD ["python", "src/collector_kafka.py"]
