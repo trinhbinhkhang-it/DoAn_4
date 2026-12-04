@@ -1,0 +1,328 @@
+# =============================================================================
+# src/api/main_realtime.py - SIEM Dashboard API (realtime pipeline)
+# Chay: uvicorn src.api.main_realtime:app --port 8000
+# =============================================================================
+
+import os
+import json
+import hashlib
+from datetime import datetime, timedelta
+from typing import Optional, List
+
+from fastapi import FastAPI, Depends, HTTPException, status, Query
+from fastapi.security import OAuth2PasswordBearer
+from fastapi.responses import FileResponse
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+from dotenv import load_dotenv
+
+from src.api.auth import create_access_token, decode_access_token
+from src.db_realtime import get_cursor, is_connected
+
+PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+load_dotenv(os.path.join(PROJECT_DIR, ".env"))
+FRONTEND_DIR = os.path.join(PROJECT_DIR, "frontend")
+PROCESSOR_STATS = os.path.join(PROJECT_DIR, "data", "processed", "processor_stats.json")
+COLLECTOR_STATS = os.path.join(PROJECT_DIR, "data", "processed", "collector_stats.json")
+
+app = FastAPI(title="SIEM Realtime API", version="4.0.0")
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True,
+                   allow_methods=["*"], allow_headers=["*"])
+
+oauth2 = OAuth2PasswordBearer(tokenUrl="auth/token")
+
+
+# -----------------------------------------------------------------------------
+# Auth
+# -----------------------------------------------------------------------------
+class LoginRequest(BaseModel):
+    username: str
+    password: str
+
+
+def get_current_user(token: str = Depends(oauth2)):
+    payload = decode_access_token(token)
+    if not payload:
+        raise HTTPException(status_code=401, detail="Khong hop le")
+    return {"username": payload.get("sub"), "role": payload.get("role", "viewer"),
+            "org_id": payload.get("org_id", 1), "user_id": 1}
+
+
+@app.post("/auth/token")
+def login(req: LoginRequest):
+    admin = os.getenv("ADMIN_USERNAME", "admin")
+    passwd = os.getenv("ADMIN_PASSWORD", "admin123")
+    if req.username != admin or req.password != passwd:
+        raise HTTPException(status_code=401, detail="Sai thong tin dang nhap")
+    token = create_access_token(
+        data={"sub": admin, "role": "admin", "org_id": 1},
+        expires_delta=timedelta(minutes=int(os.getenv("API_TOKEN_EXPIRE_MINUTES", "120"))),
+    )
+    return {"access_token": token, "token_type": "bearer"}
+
+
+@app.get("/auth/me")
+def me(user=Depends(get_current_user)):
+    return {"id": 1, "username": user["username"], "email": "admin@siem.local",
+            "role": user["role"], "org_id": 1, "org_name": "SIEM Demo", "is_active": True}
+
+
+@app.get("/organizations/{org_id}")
+def get_org(org_id: int, user=Depends(get_current_user)):
+    return {"id": org_id, "name": "SIEM Demo", "slug": "demo",
+            "plan": "starter", "status": "active"}
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "service": "siem-realtime-api", "version": "4.0.0",
+            "database_connected": is_connected()}
+
+
+def _load_json(path):
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+# -----------------------------------------------------------------------------
+# Pipeline status
+# -----------------------------------------------------------------------------
+@app.get("/pipeline/status")
+def pipeline_status():
+    c = _load_json(COLLECTOR_STATS)
+    p = _load_json(PROCESSOR_STATS)
+    return {
+        "collector_running": c.get("running", False),
+        "collector_host": c.get("collector_host", os.getenv("COLLECTOR_HOST", "0.0.0.0")),
+        "collector_port": c.get("collector_port", int(os.getenv("COLLECTOR_PORT", "1514"))),
+        "kafka_connected": p.get("kafka_connected", False),
+        "kafka_topic": p.get("kafka_topic", os.getenv("KAFKA_TOPIC_RAW", "syslog-raw")),
+        "processor_running": p.get("running", False),
+        "database_connected": is_connected(),
+        "last_event_at": p.get("last_event_at"),
+        "received_count": c.get("received_count", 0),
+        "processed_count": p.get("processed_count", 0),
+        "failed_count": c.get("failed_count", 0) + p.get("failed_count", 0),
+    }
+
+
+# -----------------------------------------------------------------------------
+# Events
+# -----------------------------------------------------------------------------
+@app.get("/events")
+def list_events(
+    limit: int = Query(100, ge=1, le=1000),
+    offset: int = Query(0, ge=0),
+    predicted_class: Optional[str] = None,
+    source_node: Optional[str] = None,
+    source_ip: Optional[str] = None,
+    hours: Optional[int] = Query(None, ge=1, le=720),
+    user=Depends(get_current_user),
+):
+    if not is_connected():
+        return []
+    where, params = [], []
+    if predicted_class:
+        where.append("predicted_class = %s"); params.append(predicted_class)
+    if source_node:
+        where.append("source_node = %s"); params.append(source_node)
+    if source_ip:
+        where.append("source_ip = %s"); params.append(source_ip)
+    if hours:
+        where.append("timestamp_utc >= NOW() - (%s || ' hours')::interval")
+        params.append(str(hours))
+    sql = "SELECT * FROM events"
+    if where:
+        sql += " WHERE " + " AND ".join(where)
+    sql += " ORDER BY timestamp_utc DESC LIMIT %s OFFSET %s"
+    params.extend([limit, offset])
+    try:
+        with get_cursor() as cur:
+            cur.execute(sql, params)
+            rows = cur.fetchall()
+        return [dict(r) for r in rows]
+    except Exception:
+        return []
+
+
+@app.get("/events/stats")
+def events_stats(user=Depends(get_current_user)):
+    if not is_connected():
+        return {"total_events": 0, "normal_count": 0, "scan_probe_count": 0,
+                "real_attack_count": 0, "top_source_nodes": [], "top_source_ips": [],
+                "last_event_at": None}
+    try:
+        with get_cursor() as cur:
+            cur.execute("SELECT COUNT(*) c FROM events")
+            total = cur.fetchone()["c"]
+            cur.execute("SELECT predicted_class, COUNT(*) c FROM events GROUP BY predicted_class")
+            counts = {r["predicted_class"]: r["c"] for r in cur.fetchall()}
+            cur.execute("SELECT source_node, COUNT(*) c FROM events WHERE source_node IS NOT NULL "
+                        "GROUP BY source_node ORDER BY c DESC LIMIT 10")
+            nodes = [{"name": r["source_node"], "count": r["c"]} for r in cur.fetchall()]
+            cur.execute("SELECT source_ip, COUNT(*) c FROM events WHERE source_ip IS NOT NULL "
+                        "GROUP BY source_ip ORDER BY c DESC LIMIT 10")
+            ips = [{"ip": r["source_ip"], "count": r["c"]} for r in cur.fetchall()]
+            cur.execute("SELECT MAX(timestamp_utc) t FROM events")
+            last = cur.fetchone()["t"]
+        return {
+            "total_events": total,
+            "normal_count": counts.get("Normal", 0),
+            "scan_probe_count": counts.get("Scan/Probe", 0),
+            "real_attack_count": counts.get("Real Attack", 0),
+            "top_source_nodes": nodes,
+            "top_source_ips": ips,
+            "last_event_at": str(last) if last else None,
+        }
+    except Exception:
+        return {"total_events": 0, "normal_count": 0, "scan_probe_count": 0,
+                "real_attack_count": 0, "top_source_nodes": [], "top_source_ips": [],
+                "last_event_at": None}
+
+
+@app.get("/events/{event_id}")
+def get_event(event_id: str, user=Depends(get_current_user)):
+    if not is_connected():
+        raise HTTPException(status_code=503, detail="DB khong san sang")
+    with get_cursor() as cur:
+        cur.execute("SELECT * FROM events WHERE event_id = %s OR id::text = %s", (event_id, event_id))
+        row = cur.fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Khong tim thay")
+        return dict(row)
+
+
+# -----------------------------------------------------------------------------
+# Devices
+# -----------------------------------------------------------------------------
+@app.get("/devices")
+def list_devices(user=Depends(get_current_user)):
+    if not is_connected():
+        return []
+    with get_cursor() as cur:
+        cur.execute("SELECT * FROM devices ORDER BY id")
+        return [dict(r) for r in cur.fetchall()]
+
+
+@app.post("/devices", status_code=201)
+def create_device(device: dict, user=Depends(get_current_user)):
+    if not is_connected():
+        raise HTTPException(status_code=503, detail="DB khong san sang")
+    with get_cursor(commit=True) as cur:
+        cur.execute(
+            "INSERT INTO devices (name, device_type, ip_address, syslog_port, syslog_protocol, "
+            "source_node, hostname) VALUES (%s,%s,%s,%s,%s,%s,%s) RETURNING *",
+            (device.get("name"), device.get("device_type"), device.get("ip_address"),
+             int(device.get("syslog_port", 1514)), device.get("syslog_protocol", "UDP"),
+             device.get("source_node"), device.get("hostname")),
+        )
+        return dict(cur.fetchone())
+
+
+@app.put("/devices/{device_id}")
+def update_device(device_id: int, device: dict, user=Depends(get_current_user)):
+    if not is_connected():
+        raise HTTPException(status_code=503, detail="DB khong san sang")
+    with get_cursor(commit=True) as cur:
+        fields, vals = [], []
+        for k in ("name", "device_type", "ip_address", "syslog_port", "syslog_protocol",
+                  "source_node", "hostname", "status"):
+            if k in device:
+                fields.append(f"{k} = %s"); vals.append(device[k])
+        fields.append("updated_at = NOW()")
+        vals.append(device_id)
+        cur.execute(f"UPDATE devices SET {', '.join(fields)} WHERE id = %s RETURNING *", vals)
+        row = cur.fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Khong tim thay")
+        return dict(row)
+
+
+@app.delete("/devices/{device_id}")
+def delete_device(device_id: int, user=Depends(get_current_user)):
+    if not is_connected():
+        raise HTTPException(status_code=503, detail="DB khong san sang")
+    with get_cursor(commit=True) as cur:
+        cur.execute("DELETE FROM devices WHERE id = %s RETURNING id", (device_id,))
+        if not cur.fetchone():
+            raise HTTPException(status_code=404, detail="Khong tim thay")
+    return {"message": "Da xoa"}
+
+
+@app.get("/devices/stats")
+def device_stats(user=Depends(get_current_user)):
+    if not is_connected():
+        return {"total_devices": 0, "online_devices": 0, "offline_devices": 0,
+                "warning_devices": 0, "total_events": 0, "total_alerts": 0}
+    with get_cursor() as cur:
+        cur.execute("SELECT status, COUNT(*) c FROM devices GROUP BY status")
+        by_status = {r["status"]: r["c"] for r in cur.fetchall()}
+        cur.execute("SELECT SUM(total_events) te, SUM(alert_events) ae FROM devices")
+        r = cur.fetchone()
+    return {
+        "total_devices": sum(by_status.values()),
+        "online_devices": by_status.get("online", 0),
+        "offline_devices": by_status.get("offline", 0),
+        "warning_devices": by_status.get("warning", 0),
+        "total_events": r["te"] or 0,
+        "total_alerts": r["ae"] or 0,
+    }
+
+
+# -----------------------------------------------------------------------------
+# Settings collector
+# -----------------------------------------------------------------------------
+@app.get("/settings/collector")
+def get_collector(user=Depends(get_current_user)):
+    return {"collector_host": os.getenv("COLLECTOR_HOST", "0.0.0.0"),
+            "collector_port": int(os.getenv("COLLECTOR_PORT", "1514")),
+            "kafka_topic": os.getenv("KAFKA_TOPIC_RAW", "syslog-raw")}
+
+
+@app.post("/settings/collector")
+def save_collector(config: dict, user=Depends(get_current_user)):
+    host = str(config.get("collector_host", "0.0.0.0")).strip()
+    port = int(config.get("collector_port", 1514))
+    if port < 1 or port > 65535:
+        raise HTTPException(status_code=400, detail="Port khong hop le")
+    env_path = os.path.join(PROJECT_DIR, ".env")
+    lines = []
+    if os.path.exists(env_path):
+        with open(env_path, "r", encoding="utf-8") as f:
+            lines = f.readlines()
+
+    def set_k(lines, key, value):
+        for i, l in enumerate(lines):
+            if l.strip().startswith(f"{key}="):
+                lines[i] = f"{key}={value}\n"; return lines
+        lines.append(f"{key}={value}\n"); return lines
+
+    lines = set_k(lines, "COLLECTOR_HOST", host)
+    lines = set_k(lines, "COLLECTOR_PORT", str(port))
+    with open(env_path, "w", encoding="utf-8") as f:
+        f.writelines(lines)
+    os.environ["COLLECTOR_HOST"] = host
+    os.environ["COLLECTOR_PORT"] = str(port)
+    return {"message": f"Da luu {host}:{port}", "collector_host": host,
+            "collector_port": port, "note": "Can restart collector"}
+
+
+# -----------------------------------------------------------------------------
+# Static frontend (same-origin)
+# -----------------------------------------------------------------------------
+@app.get("/", include_in_schema=False)
+def index():
+    return FileResponse(os.path.join(FRONTEND_DIR, "index.html"), media_type="text/html")
+
+
+@app.get("/style.css", include_in_schema=False)
+def css():
+    return FileResponse(os.path.join(FRONTEND_DIR, "style.css"), media_type="text/css")
+
+
+@app.get("/app.js", include_in_schema=False)
+def js():
+    return FileResponse(os.path.join(FRONTEND_DIR, "app.js"), media_type="application/javascript")

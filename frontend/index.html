@@ -102,6 +102,10 @@
                         <p>Giám sát tập trung: MikroTik CHR Firewall · Ubuntu Web/SSH · Windows 10 Sysmon</p>
                     </div>
 
+                    <!-- Pipeline status -->
+                    <div id="pipeline-warning" class="alert error" style="display:none;margin-bottom:1rem;"></div>
+                    <div id="pipeline-status-box" class="chart-row" style="margin-bottom:1rem;"></div>
+
                     <!-- KPI Row -->
                     <div class="kpi-row">
                         <div class="kpi-card primary">
@@ -276,6 +280,21 @@
                     </div>
 
                     <div class="form-card">
+                        <div class="form-title"><i class="fa-solid fa-satellite-dish"></i> Cấu hình Collector (IP & Cổng nhận log)</div>
+                        <div class="form-group">
+                            <label>IP nhận log (SIEM Host)</label>
+                            <input type="text" id="cfg-siem-host" placeholder="127.0.0.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Cổng nhận log (Syslog Port)</label>
+                            <input type="number" id="cfg-siem-port" placeholder="1514" min="1" max="65535">
+                        </div>
+                        <p class="form-hint">Mặc định: <b>127.0.0.1:1514</b> (cổng 514 thường bị chiếm trên Windows). Thiết bị mạng gửi syslog về IP:Cổng này.</p>
+                        <button class="btn-primary" id="btn-save-collector">Lưu cấu hình Collector</button>
+                        <div id="collector-msg" class="msg" style="margin-top:1rem;"></div>
+                    </div>
+
+                    <div class="form-card" style="margin-top:1.5rem;">
                         <div class="form-title"><i class="fa-solid fa-envelope"></i> Cấu hình Email (Gmail SMTP)</div>
                         <div class="form-group">
                             <label>Email người gửi</label>

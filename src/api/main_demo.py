@@ -14,11 +14,13 @@ from fastapi.security import OAuth2PasswordBearer
 from fastapi.responses import FileResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
+from dotenv import load_dotenv
 
 from src.api import demo_store
 from src.api.auth import create_access_token, decode_access_token
 
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+load_dotenv(os.path.join(PROJECT_DIR, ".env"))  # ⭐ Doc cau hinh da luu
 FRONTEND_DIR = os.path.join(PROJECT_DIR, "frontend")
 
 app = FastAPI(title="SIEM Lab API (Demo Mode)", version="3.0.0-demo")
@@ -138,6 +140,21 @@ def get_stats(org_id: int, user=Depends(get_current_user)):
 
 
 # -----------------------------------------------------------------------------
+# Organizations (demo)
+# -----------------------------------------------------------------------------
+@app.get("/organizations/{org_id}")
+def get_organization(org_id: int, user=Depends(get_current_user)):
+    """Demo: tra ve thong tin to chuc. Tranh loi 404 neu UI goi."""
+    return {
+        "id": org_id,
+        "name": user.get("org_name", "SIEM Demo") or "SIEM Demo",
+        "slug": "demo",
+        "plan": "starter",
+        "status": "active",
+    }
+
+
+# -----------------------------------------------------------------------------
 # Devices (demo - lưu trong store)
 # -----------------------------------------------------------------------------
 @app.get("/devices")
@@ -219,6 +236,77 @@ def save_email(config: dict, user=Depends(get_current_user)):
     store["email_config"] = config
     demo_store.save_store(store)
     return {"message": "Đã lưu cấu hình Email (demo)"}
+
+
+# -----------------------------------------------------------------------------
+# Settings Collector (IP + PORT nhan log) - luu vao .env va cap nhat runtime
+# -----------------------------------------------------------------------------
+def _set_env_line(lines, key, value):
+    found = False
+    for i, line in enumerate(lines):
+        if line.strip().startswith(f"{key}="):
+            lines[i] = f"{key}={value}\n"
+            found = True
+            break
+    if not found:
+        lines.append(f"{key}={value}\n")
+    return lines
+
+
+@app.get("/settings/collector")
+def get_collector_config(user=Depends(get_current_user)):
+    host = os.getenv("COLLECTOR_HOST", os.getenv("SIEM_HOST", "0.0.0.0"))
+    port = int(os.getenv("COLLECTOR_PORT", os.getenv("SIEM_PORT", "1514")))
+    return {
+        "collector_host": host,
+        "collector_port": port,
+        "siem_host": host,      # tuong thich cu
+        "siem_port": port,
+        "kafka_topic": os.getenv("KAFKA_TOPIC_RAW", "syslog-raw"),
+    }
+
+
+@app.post("/settings/collector")
+def save_collector_config(config: dict, user=Depends(get_current_user)):
+    # UI gui collector_host/collector_port; van chap nhan siem_host/siem_port (cu)
+    host = str(config.get("collector_host") or config.get("siem_host") or "0.0.0.0").strip()
+    port = int(config.get("collector_port") or config.get("siem_port") or 1514)
+
+    if not host or port < 1 or port > 65535:
+        raise HTTPException(status_code=400, detail="IP hoac port khong hop le")
+
+    env_path = os.path.join(PROJECT_DIR, ".env")
+    if os.path.exists(env_path):
+        with open(env_path, "r", encoding="utf-8") as f:
+            lines = f.readlines()
+    else:
+        lines = []
+
+    # ⭐ GHI CA 2 BO KEY de collector (COLLECTOR_*) va cac module khac (SIEM_*) deu thay
+    for key, value in (
+        ("COLLECTOR_HOST", host), ("COLLECTOR_PORT", str(port)),
+        ("SIEM_HOST", host), ("SIEM_PORT", str(port)),
+    ):
+        lines = _set_env_line(lines, key, value)
+
+    with open(env_path, "w", encoding="utf-8") as f:
+        f.writelines(lines)
+
+    # Cap nhat runtime
+    for key, value in (
+        ("COLLECTOR_HOST", host), ("COLLECTOR_PORT", str(port)),
+        ("SIEM_HOST", host), ("SIEM_PORT", str(port)),
+    ):
+        os.environ[key] = str(value)
+
+    return {
+        "message": f"Da luu cau hinh: {host}:{port}",
+        "collector_host": host,
+        "collector_port": port,
+        "siem_host": host,
+        "siem_port": port,
+        "note": "Da luu vao .env. Can khoi dong lai collector de ap dung port moi.",
+    }
 
 
 # -----------------------------------------------------------------------------

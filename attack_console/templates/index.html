@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIEM Control Center - Kali & Server</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary:#1e4b75; --danger:#dc2626; --warning:#d97706; --info:#0ea5e9; --success:#059669; --bg:#f8fafc; --border:#e2e8f0; --text:#0f172a; --muted:#64748b; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); padding:1.5rem; }
+        .header { background:#fff; border:1px solid var(--border); border-radius:10px; padding:1.5rem 2rem; margin-bottom:1rem; }
+        .header h1 { font-size:1.5rem; color:var(--primary); display:flex; align-items:center; gap:0.5rem; }
+        .header p { color:var(--muted); font-size:0.9rem; margin-top:0.5rem; }
+        .tabs { display:flex; gap:0.5rem; margin-bottom:1rem; }
+        .tab { padding:0.7rem 1.2rem; border:1px solid var(--border); background:#fff; border-radius:6px; cursor:pointer; font-weight:600; color:var(--muted); }
+        .tab.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+        .tab-content { display:none; }
+        .tab-content.active { display:block; }
+        .info-row { display:flex; gap:1rem; margin-top:0.5rem; flex-wrap:wrap; }
+        .info-chip { background:var(--bg); border:1px solid var(--border); border-radius:6px; padding:0.5rem 1rem; font-size:0.85rem; font-family:monospace; }
+        .info-chip b { color:var(--primary); }
+        .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1rem; }
+        .card { background:#fff; border:1px solid var(--border); border-radius:10px; padding:1.5rem; text-align:center; transition:transform 0.15s,box-shadow 0.15s; }
+        .card:hover { transform:translateY(-3px); box-shadow:0 4px 16px rgba(0,0,0,0.08); }
+        .icon { width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; font-size:1.5rem; color:#fff; }
+        .card h3 { font-size:1rem; margin-bottom:0.5rem; }
+        .meta { font-size:0.75rem; color:var(--muted); margin-bottom:1rem; }
+        .meta span { display:inline-block; padding:0.2rem 0.5rem; border-radius:4px; background:var(--bg); border:1px solid var(--border); margin:0 0.2rem; }
+        .btn { width:100%; padding:0.7rem; border:none; border-radius:6px; background:var(--primary); color:#fff; font-weight:600; cursor:pointer; font-size:0.9rem; }
+        .btn:hover { background:#16405f; }
+        .btn.danger { background:var(--danger); } .btn.danger:hover { background:#b91c1c; }
+        .btn.info { background:var(--info); } .btn.info:hover { background:#0284c7; }
+        .btn.success { background:var(--success); } .btn.success:hover { background:#047857; }
+        .btn:disabled { opacity:0.6; cursor:not-allowed; }
+        .log-box { margin-top:1.5rem; background:#fff; border:1px solid var(--border); border-radius:10px; padding:1.5rem; }
+        .log-box h3 { font-size:1rem; margin-bottom:1rem; color:var(--primary); }
+        #log-output { background:#0f172a; color:#4ade80; padding:1rem; border-radius:6px; font-family:ui-monospace,Consolas,monospace; font-size:0.8rem; min-height:120px; max-height:300px; overflow-y:auto; white-space:pre-wrap; }
+        .alert { padding:0.75rem 1rem; border-radius:6px; margin-bottom:1rem; font-size:0.9rem; display:none; }
+        .alert.success { display:block; background:#f0fdf4; border:1px solid #bbf7d0; color:var(--success); }
+        .alert.error { display:block; background:#fef2f2; border:1px solid #fecaca; color:var(--danger); }
+        .status-box { background:#fff; border:1px solid var(--border); border-radius:10px; padding:1.5rem; margin-bottom:1rem; display:flex; align-items:center; gap:1rem; }
+        .status-dot { width:14px; height:14px; border-radius:50%; background:#cbd5e1; }
+        .status-dot.on { background:var(--success); box-shadow:0 0 0 4px #dcfce7; }
+        .status-text { flex:1; font-weight:600; }
+        .btn-row { display:flex; gap:0.5rem; }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1><i class="fa-solid fa-shield-halved"></i> SIEM Control Center <span style="color:var(--muted);font-size:0.7rem;">Kali + Server</span></h1>
+    <p>Chọn hành động bên dưới. Log sẽ gửi về SIEM theo thời gian thực và được phân biệt: <b style="color:var(--danger)">[ATTACK]</b> / <b style="color:var(--info)">[TEST]</b> / <b style="color:var(--success)">[NORMAL]</b></p>
+    <div class="info-row">
+        <div class="info-chip">🎯 Target: <b>{{ target_ip }}</b></div>
+        <div class="info-chip">👤 Attacker: <b>{{ attacker_ip }}</b></div>
+        <div class="info-chip">📡 SIEM: <b>{{ siem_host }}:{{ siem_port }}</b></div>
+    </div>
+</div>
+
+<div id="alert-msg" class="alert"></div>
+
+<div class="tabs">
+    <button class="tab active" onclick="switchTab('attack')"><i class="fa-solid fa-bolt"></i> Tấn công (Kali)</button>
+    <button class="tab" onclick="switchTab('test')"><i class="fa-solid fa-flask"></i> Kiểm thử (TEST)</button>
+    <button class="tab" onclick="switchTab('server')"><i class="fa-solid fa-server"></i> Máy chủ (20 PC)</button>
+</div>
+
+<!-- TAB 1: ATTACK -->
+<div id="tab-attack" class="tab-content active">
+    <div class="grid">
+        {% for key, atk in attacks.items() %}
+        <div class="card">
+            <div class="icon" style="background:{{ atk.color }}"><i class="fa-solid {{ atk.icon }}"></i></div>
+            <h3>{{ atk.name }}</h3>
+            <div class="meta"><span style="color:{{ atk.color }};">{{ atk.class }}</span><span>{{ atk.mitre }}</span></div>
+            <button class="btn danger" onclick="doAction('/attack/{{ key }}','ATTACK',this)"><i class="fa-solid fa-bolt"></i> Tấn công</button>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- TAB 2: TEST -->
+<div id="tab-test" class="tab-content">
+    <div class="grid">
+        {% for key, t in tests.items() %}
+        <div class="card">
+            <div class="icon" style="background:var(--info)"><i class="fa-solid {{ t.icon }}"></i></div>
+            <h3>{{ t.name }}</h3>
+            <div class="meta"><span style="color:var(--info);">[TEST]</span><span>Không báo động</span></div>
+            <button class="btn info" onclick="doAction('/test/{{ key }}','TEST',this)"><i class="fa-solid fa-flask"></i> Chạy kiểm thử</button>
+        </div>
+        {% endfor %}
+    </div>
+    <p style="margin-top:1rem;color:var(--muted);font-size:0.85rem;">
+        <i class="fa-solid fa-circle-info"></i> Log kiểm thử được gắn <b>[TEST]</b> — SIEM sẽ nhận diện là hoạt động kiểm tra hợp lệ, <b>không phát cảnh báo tấn công</b>.
+    </p>
+</div>
+
+<!-- TAB 3: SERVER -->
+<div id="tab-server" class="tab-content">
+    <div class="status-box">
+        <div id="status-dot" class="status-dot {% if server_running %}on{% endif %}"></div>
+        <div class="status-text" id="status-text">{% if server_running %}Đang chạy - log đang đẩy về SIEM{% else %}Đã dừng{% endif %}</div>
+        <div class="btn-row">
+            <button class="btn success" id="btn-start" onclick="serverAction('start')"><i class="fa-solid fa-play"></i> Bật log realtime</button>
+            <button class="btn" id="btn-stop" onclick="serverAction('stop')"><i class="fa-solid fa-stop"></i> Dừng</button>
+        </div>
+    </div>
+    <p style="color:var(--muted);font-size:0.85rem;">
+        <i class="fa-solid fa-circle-info"></i> Khi bật, 20 máy con (PC-01..PC-20) sẽ sinh log <b>[NORMAL]</b> mỗi giây đẩy về SIEM theo thời gian thực.
+    </p>
+</div>
+
+<div class="log-box">
+    <h3><i class="fa-solid fa-terminal"></i> Kết quả</h3>
+    <div id="log-output">Chọn một hành động ở trên...</div>
+</div>
+
+<script>
+function switchTab(name) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('tab-' + name).classList.add('active');
+}
+
+async function doAction(url, type, btn) {
+    btn.disabled = true;
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang chạy...';
+    const alertEl = document.getElementById('alert-msg');
+    const logEl = document.getElementById('log-output');
+    try {
+        const res = await fetch(url, { method: 'POST' });
+        const data = await res.json();
+        if (data.ok) {
+            alertEl.className = 'alert success';
+            const label = data.attack || data.test;
+            alertEl.innerHTML = `<i class="fa-solid fa-check"></i> <b>${label}</b> — ${data.logs_sent} dòng log <b>[${type}]</b> đã gửi về ${data.siem}`;
+            logEl.textContent = `[OK] ${label}\n[TYPE] [${type}]\n[SIM] ${data.siem}\n[LOGS] ${data.logs_sent} dòng\n\nKiểm tra: Get-Content D:\\Lab\\data\\raw\\collected\\siem_lab.log -Tail 10`;
+        } else { throw new Error(data.error); }
+    } catch (err) {
+        alertEl.className = 'alert error';
+        alertEl.textContent = 'Lỗi: ' + err.message;
+    }
+    btn.disabled = false;
+    btn.innerHTML = orig;
+}
+
+async function serverAction(action) {
+    const res = await fetch('/server/' + action, { method: 'POST' });
+    const data = await res.json();
+    const dot = document.getElementById('status-dot');
+    const txt = document.getElementById('status-text');
+    const alertEl = document.getElementById('alert-msg');
+    if (data.status === 'started' || data.status === 'already running') {
+        dot.classList.add('on');
+        txt.textContent = 'Đang chạy - log đang đẩy về SIEM';
+    } else {
+        dot.classList.remove('on');
+        txt.textContent = 'Đã dừng. Tổng log: ' + data.total_logs;
+    }
+    alertEl.className = 'alert success';
+    alertEl.textContent = 'Server: ' + data.status;
+}
+</script>
+</body>
+</html>

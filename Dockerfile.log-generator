@@ -1,0 +1,21 @@
+# =============================================================================
+# Dockerfile.log-generator
+# Dong goi script sinh log thanh Docker image de chay trong GNS3
+# Khi Start node -> tu dong chay script, gui log ve SIEM host:514
+#
+# Build: docker build -f Dockerfile.log-generator -t siem-log-generator .
+# =============================================================================
+
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Copy script sinh log vao container
+COPY scripts/generate_lab_logs.py /app/generate_lab_logs.py
+
+# IP may Windows chay SIEM (se duoc override khi them vao GNS3)
+ENV SIEM_HOST=host.docker.internal
+ENV SIEM_PORT=514
+
+# Khi container start -> chay script lien tuc, moi 10s gui 1 batch
+CMD ["python", "/app/generate_lab_logs.py", "--loop", "10"]

@@ -1,114 +1,111 @@
 version: "3.8"
 
 services:
-  # ===========================================================================
-  # 1. DATABASE HOT STORAGE (PostgreSQL / TimescaleDB)
-  # ===========================================================================
-  postgres:
-    image: timescale/timescaledb:latest-pg14
-    container_name: siem-postgres
-    environment:
-      POSTGRES_DB: siem_db
-      POSTGRES_USER: siem_user
-      POSTGRES_PASSWORD: siem_password
-    ports:
-      - "5432:5432"
-    volumes:
-      - siem_db_data:/var/lib/postgresql/data
-      - ./schema_phase3.sql:/docker-entrypoint-initdb.d/01-schema.sql
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U siem_user -d siem_db"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-    networks:
-      - siem-net
-
-  # ===========================================================================
-  # 2. COLD STORAGE (MinIO - S3 compatible)
-  # ===========================================================================
-  minio:
-    image: minio/minio:latest
-    container_name: siem-minio
-    environment:
-      MINIO_ROOT_USER: minioadmin
-      MINIO_ROOT_PASSWORD: minioadmin
-    ports:
-      - "9000:9000"   # API
-      - "9001:9001"   # Console
-    volumes:
-      - siem_minio_data:/data
-    command: server /data --console-address ":9001"
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-    networks:
-      - siem-net
-
-  # ===========================================================================
-  # 3. MESSAGE BUFFER (Apache Kafka + Zookeeper)
-  # ===========================================================================
   zookeeper:
     image: confluentinc/cp-zookeeper:7.5.0
     container_name: siem-zookeeper
     environment:
       ZOOKEEPER_CLIENT_PORT: 2181
       ZOOKEEPER_TICK_TIME: 2000
-    ports:
-      - "2181:2181"
-    networks:
-      - siem-net
+    networks: [siem-net]
 
   kafka:
     image: confluentinc/cp-kafka:7.5.0
     container_name: siem-kafka
-    depends_on:
-      - zookeeper
-    ports:
-      - "9092:9092"
+    depends_on: [zookeeper]
     environment:
       KAFKA_BROKER_ID: 1
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:9092
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
-      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
-      KAFKA_CREATE_TOPICS: "syslog-raw:1:1,siem-alerts:1:1"
-    networks:
-      - siem-net
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    ports: ["9092:9092"]
+    healthcheck:
+      test: ["CMD", "kafka-topics", "--bootstrap-server", "localhost:9092", "--list"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+    networks: [siem-net]
 
-  # ===========================================================================
-  # 4. STREAM PROCESSOR (Flink)
-  # ===========================================================================
-  flink-jobmanager:
-    image: flink:1.18-scala2.12-java11
-    container_name: siem-flink-jm
-    ports:
-      - "8081:8081"
-    command: jobmanager
+  postgres:
+    image: postgres:14-alpine
+    container_name: siem-postgres
     environment:
-      - FLINK_PROPERTIES=jobmanager.rpc.address: flink-jobmanager
-    networks:
-      - siem-net
-
-  flink-taskmanager:
-    image: flink:1.18-scala2.12-java11
-    container_name: siem-flink-tm
-    depends_on:
-      - flink-jobmanager
-    command: taskmanager
-    environment:
-      - FLINK_PROPERTIES=jobmanager.rpc.address: flink-jobmanager
+      POSTGRES_DB: siem_db
+      POSTGRES_USER: siem_user
+      POSTGRES_PASSWORD: siem_password
     volumes:
-      - ./src/stream_processor.py:/opt/flink/usrlib/stream_processor.py
-    networks:
-      - siem-net
+      - pg_data:/var/lib/postgresql/data
+      - ./schema_realtime.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U siem_user -d siem_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks: [siem-net]
 
-  # ===========================================================================
-  # 5. REST API (FastAPI) - Giai đoạn 3
-  # ===========================================================================
+  minio:
+    image: minio/minio:latest
+    container_name: siem-minio
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    command: server /data --console-address ":9001"
+    volumes: [minio_data:/data]
+    ports: ["9000:9000", "9001:9001"]
+    networks: [siem-net]
+
+  collector:
+    build:
+      context: .
+      dockerfile: Dockerfile.collector
+    container_name: siem-collector
+    depends_on:
+      kafka:
+        condition: service_healthy
+    environment:
+      COLLECTOR_HOST: 0.0.0.0
+      COLLECTOR_PORT: 1514
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      KAFKA_TOPIC_RAW: syslog-raw
+    ports:
+      - "1514:1514/udp"
+      - "514:514/udp"
+    volumes:
+      - ./data/raw:/app/data/raw
+      - ./data/processed:/app/data/processed
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /app/data/processed/collector_stats.json"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [siem-net]
+
+  stream-processor:
+    build:
+      context: .
+      dockerfile: Dockerfile.processor
+    container_name: siem-processor
+    depends_on:
+      kafka:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      KAFKA_TOPIC_RAW: syslog-raw
+      KAFKA_GROUP_ID: siem-processor-group
+      DATABASE_URL: postgresql://siem_user:siem_password@postgres:5432/siem_db
+      MINIO_ENDPOINT: minio
+      MINIO_PORT: 9000
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY: minioadmin
+    volumes:
+      - ./data/raw:/app/data/raw
+      - ./data/processed:/app/data/processed
+    networks: [siem-net]
+
   api:
     build:
       context: .
@@ -118,73 +115,33 @@ services:
       postgres:
         condition: service_healthy
     environment:
-      DB_HOST: postgres
-      DB_PORT: 5432
-      DB_NAME: siem_db
-      DB_USER: siem_user
-      DB_PASSWORD: siem_password
-      API_SECRET_KEY: siem-secret-key-change-in-production
-      API_PORT: 8000
-      API_RATE_LIMIT: 100
-      API_RATE_WINDOW: 60
-    ports:
-      - "8000:8000"
-    networks:
-      - siem-net
-    restart: unless-stopped
-
-  # ===========================================================================
-  # 6. COLLECTOR (Syslog UDP 514 → Kafka)
-  # ===========================================================================
-  collector:
-    build:
-      context: .
-      dockerfile: Dockerfile.collector
-    container_name: siem-collector
-    depends_on:
-      - kafka
-    environment:
-      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
-      KAFKA_TOPIC_RAW: syslog-raw
-      COLLECTOR_HOST: 0.0.0.0
-      COLLECTOR_PORT: 514
-    ports:
-      - "514:514/udp"
-    volumes:
-      - ./data/raw:/app/data/raw
-    networks:
-      - siem-net
-    restart: unless-stopped
-
-  # ===========================================================================
-  # 7. DASHBOARD (Streamlit) - Gọi API thay vì truy cập trực tiếp DB
-  # ===========================================================================
-  dashboard:
-    build:
-      context: .
-      dockerfile: Dockerfile.dashboard
-    container_name: siem-dashboard
-    depends_on:
-      - api
-    environment:
-      API_URL: http://api:8000
-      API_SECRET_KEY: siem-secret-key-change-in-production
+      DATABASE_URL: postgresql://siem_user:siem_password@postgres:5432/siem_db
       ADMIN_USERNAME: admin
       ADMIN_PASSWORD: admin123
-      SIEM_SENDER_EMAIL: your_email@gmail.com
-      SIEM_APP_PASSWORD: xxxx xxxx xxxx xxxx
-      SIEM_RECEIVER_EMAIL: your_email@gmail.com
-      ENABLE_REAL_EMAIL: "False"
-    ports:
-      - "8501:8501"
-    networks:
-      - siem-net
-    restart: unless-stopped
+      COLLECTOR_HOST: 0.0.0.0
+      COLLECTOR_PORT: 1514
+      KAFKA_TOPIC_RAW: syslog-raw
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [siem-net]
+
+  dashboard:
+    image: nginx:alpine
+    container_name: siem-dashboard
+    depends_on: [api]
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    ports: ["8080:80"]
+    networks: [siem-net]
 
 networks:
   siem-net:
     driver: bridge
 
 volumes:
-  siem_db_data:
-  siem_minio_data:
+  pg_data:
+  minio_data:

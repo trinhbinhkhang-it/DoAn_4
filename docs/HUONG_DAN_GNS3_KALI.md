@@ -8,6 +8,7 @@
 
 ## MỤC LỤC
 
+0. [⚡ Tạo topology TỰ ĐỘNG bằng script](#0-tạo-topology-tự-động-bằng-script)
 1. [Tổng quan kiến trúc](#1-tổng-quan-kiến-trúc)
 2. [Cài đặt GNS3](#2-cài-đặt-gns3)
 3. [Cài đặt Kali Linux vào GNS3](#3-cài-đặt-kali-linux-vào-gns3)
@@ -18,6 +19,50 @@
 8. [Kiểm tra kết quả trên SIEM](#8-kiểm-tra-kết-quả-trên-siem)
 9. [Xử lý sự cố thường gặp](#9-xử-lý-sự-cố-thường-gặp)
 10. [Phụ lục: Script tạo 20 thiết bị bằng Docker](#10-phụ-lục-script-tạo-20-thiết-bị-bằng-docker)
+
+---
+
+## 0. TẠO TOPOLOGY TỰ ĐỘNG BẰNG SCRIPT
+
+Thay vì kéo thả 20 thiết bị thủ công, bạn có thể dùng script để GNS3 **tự động tạo và nối dây** qua REST API.
+
+### 0.1. Yêu cầu
+
+- GNS3 GUI đang mở, Local server chạy tại `localhost:3080`
+- Cài `requests`:
+```powershell
+pip install requests
+```
+
+### 0.2. Chạy script tạo topology
+
+```powershell
+cd D:\Lab
+python scripts\gns3_topology_builder.py
+```
+
+Script sẽ tự động:
+- Tạo project `SIEM_Lab_20Devices`
+- Tạo 1 Cloud (bridge ra mạng thật), 1 Router, 1 Ubuntu Server, 1 Kali Attacker, 20 PC
+- **Tự động nối dây** tất cả lại với nhau
+
+### 0.3. Cấu hình syslog tự động (tùy chọn)
+
+```powershell
+# Sửa SIEM_IP trong script cho đúng IP máy bạn trước khi chạy
+python scripts\gns3_auto_config.py
+```
+
+> **Lưu ý:** Cổng 514 UDP phải được mở trong Windows Firewall:
+> ```powershell
+> New-NetFirewallRule -DisplayName "SIEM Syslog" -Direction Inbound -Protocol UDP -LocalPort 514 -Action Allow
+> ```
+
+### 0.4. Sau khi chạy script
+
+Trong GNS3 GUI, bạn sẽ thấy project `SIEM_Lab_20Devices` xuất hiện — chỉ cần **double-click để mở** và nhấn **Start** (nút ▶) là toàn bộ topology chạy.
+
+> Nếu script báo lỗi "Không tìm thấy template", hãy vào **Edit → Preferences → Node templates** kiểm tra các template VPCS/Cisco/Docker đã có chưa. Nếu chưa có, làm theo mục 2-3 bên dưới rồi chạy lại script.
 
 ---
 

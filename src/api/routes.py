@@ -310,6 +310,60 @@ def get_usage(
 
 
 # -----------------------------------------------------------------------------
+# Settings: Collector config (IP + PORT nhan log)
+# -----------------------------------------------------------------------------
+def _set_env_line(lines, key, value):
+    found = False
+    for i, line in enumerate(lines):
+        if line.strip().startswith(f"{key}="):
+            lines[i] = f"{key}={value}\n"
+            found = True
+            break
+    if not found:
+        lines.append(f"{key}={value}\n")
+    return lines
+
+
+@app.get("/settings/collector")
+def get_collector_config(current_user: dict = Depends(get_current_user)):
+    return {
+        "siem_host": os.getenv("SIEM_HOST", "127.0.0.1"),
+        "siem_port": int(os.getenv("SIEM_PORT", "1514")),
+    }
+
+
+@app.post("/settings/collector")
+def save_collector_config(config: dict, current_user: dict = Depends(get_current_user)):
+    host = str(config.get("siem_host", "127.0.0.1")).strip()
+    port = int(config.get("siem_port", 1514))
+    if not host or port < 1 or port > 65535:
+        raise HTTPException(status_code=400, detail="IP hoac port khong hop le")
+
+    env_path = os.path.join(PROJECT_DIR, ".env")
+    if os.path.exists(env_path):
+        with open(env_path, "r", encoding="utf-8") as f:
+            lines = f.readlines()
+    else:
+        lines = []
+
+    lines = _set_env_line(lines, "SIEM_HOST", host)
+    lines = _set_env_line(lines, "SIEM_PORT", str(port))
+
+    with open(env_path, "w", encoding="utf-8") as f:
+        f.writelines(lines)
+
+    os.environ["SIEM_HOST"] = host
+    os.environ["SIEM_PORT"] = str(port)
+
+    return {
+        "message": f"Da luu cau hinh: {host}:{port}",
+        "siem_host": host,
+        "siem_port": port,
+        "note": "Can khoi dong lai collector de ap dung port moi",
+    }
+
+
+# -----------------------------------------------------------------------------
 # Settings: Email config
 # -----------------------------------------------------------------------------
 @app.post("/settings/email")
