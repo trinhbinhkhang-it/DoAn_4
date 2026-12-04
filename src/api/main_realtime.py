@@ -273,6 +273,124 @@ def device_stats(user=Depends(get_current_user)):
 
 
 # -----------------------------------------------------------------------------
+# Rules (chuan chung + nguoi dung) - luu trong PostgreSQL
+# -----------------------------------------------------------------------------
+DEFAULT_STANDARD_RULES = [
+    {"rule_name": "SQL Injection - UNION SELECT", "rule_type": "pattern",
+     "pattern": "(?i)(union\\s+select|union\\s+all\\s+select)", "technique": "T1190",
+     "predicted_class": "Real Attack", "confidence": 0.99,
+     "description": "Phat hien SQL Injection qua UNION SELECT"},
+    {"rule_name": "SQL Injection - OR 1=1", "rule_type": "pattern",
+     "pattern": "(?i)(or\\s+1\\s*=\\s*1)", "technique": "T1190",
+     "predicted_class": "Real Attack", "confidence": 0.98,
+     "description": "Phat hien SQL Injection OR 1=1"},
+    {"rule_name": "Local File Inclusion", "rule_type": "pattern",
+     "pattern": "(?i)(\\.\\./|/etc/passwd|boot\\.ini)", "technique": "T1190",
+     "predicted_class": "Real Attack", "confidence": 0.97,
+     "description": "Phat hien LFI"},
+    {"rule_name": "Cross-Site Scripting", "rule_type": "pattern",
+     "pattern": "(?i)(<script|javascript:|onerror=|alert\\()", "technique": "T1190",
+     "predicted_class": "Real Attack", "confidence": 0.96,
+     "description": "Phat hien XSS"},
+    {"rule_name": "Windows Failed Login", "rule_type": "eventid",
+     "pattern": "4625", "technique": "T1110",
+     "predicted_class": "Scan/Probe", "confidence": 0.70,
+     "description": "Windows EventID 4625"},
+    {"rule_name": "Nmap Port Scan", "rule_type": "pattern",
+     "pattern": "(?i)(nmap|port.scan)", "technique": "T1595",
+     "predicted_class": "Scan/Probe", "confidence": 0.95,
+     "description": "Nmap / port scan"},
+    {"rule_name": "SSH Failed Password", "rule_type": "pattern",
+     "pattern": "(?i)(failed password|invalid user)", "technique": "T1110",
+     "predicted_class": "Scan/Probe", "confidence": 0.60,
+     "description": "SSH login that bai don lan"},
+]
+
+
+def ensure_standard_rules():
+    """Tu dong nap luat chuan neu bang con trong."""
+    try:
+        with get_cursor(commit=True) as cur:
+            cur.execute("SELECT COUNT(*) c FROM standard_rules")
+            if cur.fetchone()["c"] == 0:
+                for r in DEFAULT_STANDARD_RULES:
+                    cur.execute(
+                        "INSERT INTO standard_rules (rule_name,rule_type,pattern,technique,"
+                        "predicted_class,confidence,description) VALUES (%s,%s,%s,%s,%s,%s,%s) "
+                        "ON CONFLICT DO NOTHING",
+                        (r["rule_name"], r["rule_type"], r["pattern"], r["technique"],
+                         r["predicted_class"], r["confidence"], r["description"]))
+    except Exception:
+        pass
+
+
+@app.get("/standard-rules")
+def list_standard_rules(user=Depends(get_current_user)):
+    if not is_connected():
+        return []
+    ensure_standard_rules()
+    with get_cursor() as cur:
+        cur.execute("SELECT * FROM standard_rules WHERE is_active=TRUE ORDER BY id")
+        return [dict(r) for r in cur.fetchall()]
+
+
+@app.get("/user-rules")
+def list_user_rules(user=Depends(get_current_user)):
+    if not is_connected():
+        return []
+    with get_cursor() as cur:
+        cur.execute("SELECT * FROM user_detection_rules ORDER BY id DESC")
+        return [dict(r) for r in cur.fetchall()]
+
+
+@app.post("/user-rules", status_code=201)
+def create_user_rule(rule: dict, user=Depends(get_current_user)):
+    if not is_connected():
+        raise HTTPException(status_code=503, detail="DB khong san sang")
+    with get_cursor(commit=True) as cur:
+        cur.execute(
+            "INSERT INTO user_detection_rules (org_id,rule_name,rule_type,pattern,"
+            "threshold_value,window_sec,technique,predicted_class,confidence,description,created_by) "
+            "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING *",
+            (1, rule.get("rule_name"), rule.get("rule_type", "pattern"), rule.get("pattern"),
+             rule.get("threshold_value"), rule.get("window_sec", 15), rule.get("technique"),
+             rule.get("predicted_class", "Normal"), rule.get("confidence", 0.85),
+             rule.get("description"), 1))
+        return dict(cur.fetchone())
+
+
+@app.put("/user-rules/{rule_id}")
+def update_user_rule(rule_id: int, rule: dict, user=Depends(get_current_user)):
+    if not is_connected():
+        raise HTTPException(status_code=503, detail="DB khong san sang")
+    with get_cursor(commit=True) as cur:
+        fields, vals = [], []
+        for k in ("rule_name", "rule_type", "pattern", "threshold_value", "window_sec",
+                  "technique", "predicted_class", "confidence", "description", "is_active"):
+            if k in rule:
+                fields.append(f"{k} = %s"); vals.append(rule[k])
+        if not fields:
+            raise HTTPException(status_code=400, detail="Khong co truong de cap nhat")
+        vals.append(rule_id)
+        cur.execute(f"UPDATE user_detection_rules SET {', '.join(fields)} WHERE id = %s RETURNING *", vals)
+        row = cur.fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Khong tim thay")
+        return dict(row)
+
+
+@app.delete("/user-rules/{rule_id}")
+def delete_user_rule(rule_id: int, user=Depends(get_current_user)):
+    if not is_connected():
+        raise HTTPException(status_code=503, detail="DB khong san sang")
+    with get_cursor(commit=True) as cur:
+        cur.execute("DELETE FROM user_detection_rules WHERE id = %s RETURNING id", (rule_id,))
+        if not cur.fetchone():
+            raise HTTPException(status_code=404, detail="Khong tim thay")
+    return {"message": "Da xoa luat"}
+
+
+# -----------------------------------------------------------------------------
 # Settings collector
 # -----------------------------------------------------------------------------
 @app.get("/settings/collector")
@@ -308,6 +426,97 @@ def save_collector(config: dict, user=Depends(get_current_user)):
     os.environ["COLLECTOR_PORT"] = str(port)
     return {"message": f"Da luu {host}:{port}", "collector_host": host,
             "collector_port": port, "note": "Can restart collector"}
+
+
+# -----------------------------------------------------------------------------
+# Threat Intel - nguon tan cong tu dong nhan dang
+# -----------------------------------------------------------------------------
+@app.get("/threat-intel")
+def list_threats(limit: int = Query(100, ge=1, le=1000), user=Depends(get_current_user)):
+    if not is_connected():
+        return []
+    with get_cursor() as cur:
+        cur.execute("SELECT * FROM threat_intel ORDER BY last_seen DESC LIMIT %s", (limit,))
+        return [dict(r) for r in cur.fetchall()]
+
+
+@app.get("/threat-intel/stats")
+def threat_stats(user=Depends(get_current_user)):
+    if not is_connected():
+        return {"total_threats": 0, "active_threats": 0, "total_attacks": 0, "top_threats": []}
+    with get_cursor() as cur:
+        cur.execute("SELECT COUNT(*) c, SUM(attack_count) a, "
+                    "SUM(CASE WHEN status='active' THEN 1 ELSE 0 END) ac FROM threat_intel")
+        r = cur.fetchone()
+        cur.execute("SELECT ip, attack_count, classes, techniques, last_seen, status "
+                    "FROM threat_intel ORDER BY attack_count DESC LIMIT 10")
+        top = [dict(x) for x in cur.fetchall()]
+    return {
+        "total_threats": r["c"] or 0,
+        "active_threats": r["ac"] or 0,
+        "total_attacks": r["a"] or 0,
+        "top_threats": top,
+    }
+
+
+@app.put("/threat-intel/{threat_id}/status")
+def update_threat_status(threat_id: int, payload: dict, user=Depends(get_current_user)):
+    if not is_connected():
+        raise HTTPException(status_code=503, detail="DB khong san sang")
+    status_value = payload.get("status", "blocked")
+    with get_cursor(commit=True) as cur:
+        cur.execute("UPDATE threat_intel SET status=%s, updated_at=NOW() WHERE id=%s RETURNING *",
+                    (status_value, threat_id))
+        row = cur.fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Khong tim thay")
+        return dict(row)
+
+
+# -----------------------------------------------------------------------------
+# Settings Discord (thay the Gmail)
+# -----------------------------------------------------------------------------
+@app.get("/settings/discord")
+def get_discord(user=Depends(get_current_user)):
+    return {
+        "webhook_url": os.getenv("DISCORD_WEBHOOK_URL", ""),
+        "enabled": os.getenv("ENABLE_DISCORD_ALERT", "False") == "True",
+    }
+
+
+@app.post("/settings/discord")
+def save_discord(config: dict, user=Depends(get_current_user)):
+    url = str(config.get("webhook_url", "")).strip()
+    enabled = bool(config.get("enabled", False))
+    if url and not url.startswith("https://discord.com/api/webhooks/"):
+        raise HTTPException(status_code=400, detail="Webhook URL khong hop le")
+
+    env_path = os.path.join(PROJECT_DIR, ".env")
+    lines = []
+    if os.path.exists(env_path):
+        with open(env_path, "r", encoding="utf-8") as f:
+            lines = f.readlines()
+
+    def set_k(lines, key, value):
+        for i, l in enumerate(lines):
+            if l.strip().startswith(f"{key}="):
+                lines[i] = f"{key}={value}\n"; return lines
+        lines.append(f"{key}={value}\n"); return lines
+
+    lines = set_k(lines, "DISCORD_WEBHOOK_URL", url)
+    lines = set_k(lines, "ENABLE_DISCORD_ALERT", "True" if enabled else "False")
+    with open(env_path, "w", encoding="utf-8") as f:
+        f.writelines(lines)
+    os.environ["DISCORD_WEBHOOK_URL"] = url
+    os.environ["ENABLE_DISCORD_ALERT"] = "True" if enabled else "False"
+    return {"message": "Da luu cau hinh Discord", "webhook_url": url, "enabled": enabled}
+
+
+@app.post("/settings/discord/test")
+def test_discord(user=Depends(get_current_user)):
+    from src.discord_notifier import test_webhook
+    ok = test_webhook()
+    return {"ok": ok, "message": "Da gui tin nhắn test" if ok else "Gui that bai - kiem tra webhook URL"}
 
 
 # -----------------------------------------------------------------------------

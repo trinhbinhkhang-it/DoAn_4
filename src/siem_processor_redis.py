@@ -15,6 +15,8 @@ from src.syslog_parser import parse_syslog
 from src.event_normalizer import normalize_event
 from src.db_realtime import get_cursor, is_connected
 from src.minio_storage import get_minio_storage
+from src.discord_notifier import send_alert as discord_send_alert
+from src.threat_intel import upsert_threat
 
 REDIS_HOST = os.getenv("REDIS_HOST", "localhost")
 REDIS_PORT = int(os.getenv("REDIS_PORT", "6379"))
@@ -100,6 +102,21 @@ def main():
                      event["dst_ip"], event["dst_port"], event["action"], event["status"],
                      event["uri"], event["predicted_class"], event["confidence"],
                      event["reason"], event["raw_message"], json.dumps(event["metadata"]), device_id))
+            # ⭐ Tu dong nhan dang & ghi nhan nguon tan cong (thay vi them thu cong)
+            try:
+                if event.get("predicted_class") != "Normal":
+                    threat = upsert_threat(event)
+                    if threat:
+                        print(f"[THREAT] {threat['ip']} | {threat['attack_count']} attacks | {event['predicted_class']}")
+            except Exception as e:
+                print(f"[WARN] Threat intel: {e}")
+
+            # Gui canh bao qua Discord (thay Gmail)
+            try:
+                discord_send_alert(event)
+            except Exception as e:
+                print(f"[WARN] Discord alert: {e}")
+
             processed += 1
             last_event_at = event["timestamp_utc"]
             if processed % 10 == 0:

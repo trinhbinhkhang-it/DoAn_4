@@ -85,10 +85,11 @@ def extract_flow_fields(message):
     out = {"src_ip": "", "src_port": "", "dst_ip": "", "dst_port": "",
            "action": "", "status": "", "uri": ""}
 
-    # ⭐ IP rieng cua thiet bi do simulator gan: [IP:10.0.10.1]
+    # ⭐ IP thiet bi (NAN NHAN) do simulator gan: [IP:10.0.10.1]
+    # Day la DICH cua luong tan cong -> luu vao dst_ip, KHONG phai src_ip
     m = re.search(r"\[IP:(\d+\.\d+\.\d+\.\d+)\]", message)
     if m:
-        out["src_ip"] = m.group(1)
+        out["dst_ip"] = m.group(1)
 
     # src:port -> dst:port
     m = re.search(r"(\d+\.\d+\.\d+\.\d+):(\d+)\s*->\s*(\d+\.\d+\.\d+\.\d+):(\d+)", message)
@@ -124,6 +125,10 @@ def normalize_event(parsed, source_ip, metadata=None):
 
     predicted, confidence, reason = classify(message, raw, flow["src_ip"] or source_ip)
 
+    # ⭐ Tu dong boc tach IP nguon tan cong tu noi dung log
+    from src.threat_intel import extract_attacker_ip
+    attacker_ip = extract_attacker_ip(message, raw, source_ip)
+
     event = {
         "event_id": str(uuid.uuid4()),
         "timestamp_utc": parsed.get("timestamp") or (metadata or {}).get("received_at"),
@@ -133,7 +138,8 @@ def normalize_event(parsed, source_ip, metadata=None):
         "log_type": parsed.get("tag") or parsed.get("format") or "syslog",
         "facility": parsed.get("facility"),
         "severity": parsed.get("severity"),
-        "src_ip": flow["src_ip"],
+        # src_ip = IP nguon tan cong (attacker), dst_ip = IP thiet bi/nan nhan
+        "src_ip": attacker_ip or flow["src_ip"],
         "src_port": flow["src_port"],
         "dst_ip": flow["dst_ip"],
         "dst_port": flow["dst_port"],
@@ -143,7 +149,8 @@ def normalize_event(parsed, source_ip, metadata=None):
         "predicted_class": predicted,
         "confidence": confidence,
         "reason": reason,
+        "attacker_ip": attacker_ip,
         "raw_message": raw,  # KHONG duoc mat raw goc
-        "metadata": metadata or {},
+        "metadata": {**(metadata or {}), "attacker_ip": attacker_ip},
     }
     return event

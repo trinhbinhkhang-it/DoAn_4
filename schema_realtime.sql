@@ -60,6 +60,60 @@ CREATE INDEX IF NOT EXISTS idx_devices_ip ON devices(ip_address);
 CREATE INDEX IF NOT EXISTS idx_devices_node ON devices(source_node);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_devices_name ON devices(name);
 
+CREATE TABLE IF NOT EXISTS standard_rules (
+    id SERIAL PRIMARY KEY,
+    rule_name VARCHAR(200) NOT NULL,
+    rule_type VARCHAR(50) NOT NULL,
+    pattern TEXT NOT NULL,
+    technique VARCHAR(100),
+    predicted_class VARCHAR(20) NOT NULL,
+    confidence FLOAT DEFAULT 0.9,
+    description TEXT,
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS user_detection_rules (
+    id SERIAL PRIMARY KEY,
+    org_id INTEGER DEFAULT 1,
+    rule_name VARCHAR(200) NOT NULL,
+    rule_type VARCHAR(50) NOT NULL,
+    pattern TEXT NOT NULL,
+    threshold_value INTEGER,
+    window_sec INTEGER DEFAULT 15,
+    technique VARCHAR(100),
+    predicted_class VARCHAR(20) NOT NULL,
+    confidence FLOAT DEFAULT 0.85,
+    description TEXT,
+    is_active BOOLEAN DEFAULT TRUE,
+    created_by INTEGER,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Tu dong boc tach nguon tan cong (khong can them thu cong)
+CREATE TABLE IF NOT EXISTS threat_intel (
+    id SERIAL PRIMARY KEY,
+    ip VARCHAR(64) UNIQUE NOT NULL,
+    first_seen TIMESTAMPTZ DEFAULT NOW(),
+    last_seen TIMESTAMPTZ DEFAULT NOW(),
+    attack_count INTEGER DEFAULT 0,
+    classes JSONB DEFAULT '[]'::jsonb,
+    techniques JSONB DEFAULT '[]'::jsonb,
+    source_nodes JSONB DEFAULT '[]'::jsonb,
+    max_severity INTEGER DEFAULT 0,
+    last_reason TEXT,
+    last_raw_message TEXT,
+    status VARCHAR(20) DEFAULT 'active',
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_threat_ip ON threat_intel(ip);
+CREATE INDEX IF NOT EXISTS idx_threat_last ON threat_intel(last_seen DESC);
+CREATE INDEX IF NOT EXISTS idx_threat_status ON threat_intel(status);
+
 CREATE TABLE IF NOT EXISTS device_heartbeats (
     id BIGSERIAL PRIMARY KEY,
     device_id INTEGER REFERENCES devices(id) ON DELETE CASCADE,

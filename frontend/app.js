@@ -144,7 +144,108 @@ async function saveCollectorConfig(){
     try{const d=await apiRequest('/settings/collector',{method:'POST',body:JSON.stringify({collector_host:host,collector_port:port})});m.className='msg success';m.textContent=d.message+'. '+d.note;}
     catch(e){m.className='msg error';m.textContent=e.message;}
 }
-async function loadSettings(){ await loadCollectorConfig(); }
+async function loadSettings(){
+    await loadCollectorConfig();
+    try{
+        const d = await apiRequest('/settings/discord');
+        $('#cfg-discord-url').value = d.webhook_url||'';
+        $('#cfg-enable-discord').checked = !!d.enabled;
+    }catch(e){ console.error('loadDiscord',e); }
+}
+
+async function saveDiscordConfig(){
+    const m=$('#discord-msg');
+    try{
+        const d = await apiRequest('/settings/discord',{
+            method:'POST',
+            body:JSON.stringify({
+                webhook_url:$('#cfg-discord-url').value.trim(),
+                enabled:$('#cfg-enable-discord').checked,
+            })
+        });
+        m.className='msg success'; m.textContent=d.message + '. Can restart processor de ap dung.';
+    }catch(e){ m.className='msg error'; m.textContent=e.message; }
+}
+
+async function testDiscord(){
+    const m=$('#discord-msg');
+    try{
+        const d = await apiRequest('/settings/discord/test',{method:'POST'});
+        m.className = d.ok?'msg success':'msg error';
+        m.textContent=d.message;
+    }catch(e){ m.className='msg error'; m.textContent=e.message; }
+}
+
+$('#btn-save-discord')?.addEventListener('click',saveDiscordConfig);
+$('#btn-test-discord')?.addEventListener('click',testDiscord);
+
+/* Rules */
+async function loadStandardRules(){
+    try {
+        const rules = await apiRequest('/standard-rules');
+        const tb = $('#standard-rules-table-body'); if(!tb) return;
+        tb.innerHTML = '';
+        rules.forEach(r => {
+            const badge = r.predicted_class==='Real Attack'?'badge-real-attack':r.predicted_class==='Scan/Probe'?'badge-scan-probe':'badge-normal';
+            const tr=document.createElement('tr');
+            tr.innerHTML = `<td><strong>${r.rule_name}</strong></td><td>${r.rule_type||'-'}</td><td>${r.pattern||'-'}</td><td>${r.technique||'-'}</td><td><span class="${badge}">${r.predicted_class}</span></td><td>${r.confidence!=null?(r.confidence*100).toFixed(0)+'%':'-'}</td><td>${r.is_active?'Hoạt động':'Tắt'}</td>`;
+            tb.appendChild(tr);
+        });
+        if(rules.length===0) tb.innerHTML='<tr><td colspan="7" style="text-align:center;color:#64748b;">Chưa có quy tắc chuẩn.</td></tr>';
+    } catch(e){ console.error('loadStandardRules',e); }
+}
+
+async function loadUserRules(){
+    try {
+        const rules = await apiRequest('/user-rules');
+        const tb = $('#user-rules-table-body'); if(!tb) return;
+        tb.innerHTML = '';
+        rules.forEach(r => {
+            const badge = r.predicted_class==='Real Attack'?'badge-real-attack':r.predicted_class==='Scan/Probe'?'badge-scan-probe':'badge-normal';
+            const tr=document.createElement('tr');
+            tr.innerHTML = `<td><strong>${r.rule_name}</strong></td><td>${r.rule_type||'-'}</td><td>${r.pattern||'-'}</td><td>${r.threshold_value||'-'} / ${r.window_sec||15}s</td><td><span class="${badge}">${r.predicted_class}</span></td><td>${r.is_active?'Hoạt động':'Tắt'}</td><td><button class="btn-outline" style="padding:0.3rem 0.6rem;font-size:0.8rem;color:var(--danger);" onclick="deleteUserRule(${r.id})">Xóa</button></td>`;
+            tb.appendChild(tr);
+        });
+        if(rules.length===0) tb.innerHTML='<tr><td colspan="7" style="text-align:center;color:#64748b;">Chưa có luật người dùng. Thêm luật ở form trên.</td></tr>';
+    } catch(e){ console.error('loadUserRules',e); }
+}
+
+async function addUserRule(){
+    const data = {
+        rule_name: $('#user-rule-name').value.trim(),
+        rule_type: $('#user-rule-type').value,
+        pattern: $('#user-rule-pattern').value.trim(),
+        threshold_value: parseInt($('#user-rule-threshold').value)||null,
+        window_sec: parseInt($('#user-rule-window').value)||15,
+        technique: $('#user-rule-technique').value.trim()||null,
+        predicted_class: $('#user-rule-class').value,
+        confidence: parseFloat($('#user-rule-confidence').value)||0.85,
+        description: $('#user-rule-desc').value.trim()||null,
+    };
+    const m=$('#user-rule-msg');
+    if(!data.rule_name||!data.pattern){ m.className='msg error'; m.textContent='Nhập tên và pattern.'; return; }
+    try{ await apiRequest('/user-rules',{method:'POST',body:JSON.stringify(data)}); m.className='msg success'; m.textContent='Đã thêm luật'; loadUserRules(); }
+    catch(e){ m.className='msg error'; m.textContent=e.message; }
+}
+async function deleteUserRule(id){
+    if(!confirm('Xóa luật này?')) return;
+    try{ await apiRequest(`/user-rules/${id}`,{method:'DELETE'}); loadUserRules(); }catch(e){ alert(e.message); }
+}
+
+$('#btn-rules-tab-standard')?.addEventListener('click',()=>{
+    $('#rules-tab-standard-content').style.display='block';
+    $('#rules-tab-user-content').style.display='none';
+    $('#btn-rules-tab-standard').className='btn-primary';
+    $('#btn-rules-tab-user').className='btn-outline';
+});
+$('#btn-rules-tab-user')?.addEventListener('click',()=>{
+    $('#rules-tab-standard-content').style.display='none';
+    $('#rules-tab-user-content').style.display='block';
+    $('#btn-rules-tab-standard').className='btn-outline';
+    $('#btn-rules-tab-user').className='btn-primary';
+    loadUserRules();
+});
+$('#btn-add-user-rule')?.addEventListener('click',addUserRule);
 
 /* Devices */
 async function loadDevices(){
@@ -157,15 +258,103 @@ async function loadDevices(){
     tb.innerHTML='';
     ds.forEach(d=>{
         const tr=document.createElement('tr');
-        tr.innerHTML=`<td><strong>${d.name||'-'}</strong></td><td>${d.device_type||'-'}</td><td>${d.ip_address||'-'}</td><td>${d.syslog_port||'-'}</td><td>${d.syslog_protocol||'-'}</td><td>${d.source_node||'-'}</td><td>${d.total_events||0}</td><td>${d.alert_events||0}</td><td>${d.last_seen?(d.last_seen||'').slice(0,16):'-'}</td>`;
+        tr.innerHTML=`<td><strong>${d.name||'-'}</strong></td><td>${d.device_type||'-'}</td><td>${d.ip_address||'-'}</td><td>${d.syslog_port||'-'}</td><td>${d.syslog_protocol||'-'}</td><td>${d.source_node||'-'}</td><td>${d.total_events||0}</td><td>${d.alert_events||0}</td><td>${d.last_seen?(d.last_seen||'').slice(0,16):'-'}</td><td>
+            <button class="btn-outline" style="padding:0.3rem 0.6rem;font-size:0.8rem;" onclick="editDevice(${d.id})"><i class="fa-solid fa-pen"></i> Sửa</button>
+            <button class="btn-outline" style="padding:0.3rem 0.6rem;font-size:0.8rem;color:var(--danger);" onclick="deleteDevice(${d.id})"><i class="fa-solid fa-trash"></i> Xóa</button>
+        </td>`;
         tb.appendChild(tr);
     });
+    if(ds.length===0) tb.innerHTML='<tr><td colspan="10" style="text-align:center;color:#64748b;">Chưa có thiết bị. Thêm ở form trên.</td></tr>';
+}
+
+async function deleteDevice(id){
+    if(!confirm('Bạn chắc chắn muốn xóa thiết bị này?')) return;
+    try{ await apiRequest(`/devices/${id}`,{method:'DELETE'}); loadDevices(); }
+    catch(e){ alert(e.message); }
+}
+
+async function editDevice(id){
+    const ds = await apiRequest('/devices');
+    const d = ds.find(x=>x.id===id);
+    if(!d) return;
+    $('#dev-name').value = d.name||'';
+    $('#dev-type').value = d.device_type||'router';
+    $('#dev-ip').value = d.ip_address||'';
+    $('#dev-port').value = d.syslog_port||1515;
+    $('#dev-protocol').value = d.syslog_protocol||'UDP';
+
+    const btn = $('#btn-add-device');
+    const orig = btn.textContent;
+    btn.textContent = 'Cập nhật Thiết bị';
+    btn.onclick = async ()=>{
+        try{
+            await apiRequest(`/devices/${id}`,{
+                method:'PUT',
+                body:JSON.stringify({
+                    name:$('#dev-name').value.trim(),
+                    device_type:$('#dev-type').value,
+                    ip_address:$('#dev-ip').value.trim(),
+                    syslog_port:parseInt($('#dev-port').value)||1515,
+                    syslog_protocol:$('#dev-protocol').value,
+                    source_node:$('#dev-name').value.trim(),
+                })
+            });
+            btn.textContent=orig; btn.onclick=addDevice; loadDevices();
+            const m=$('#device-msg'); m.className='msg success'; m.textContent='Đã cập nhật thiết bị';
+        }catch(e){ alert(e.message); }
+    };
+    $('#dev-name').scrollIntoView({behavior:'smooth',block:'center'});
 }
 async function addDevice(){
     const d={name:$('#dev-name').value.trim(),device_type:$('#dev-type').value,ip_address:$('#dev-ip').value.trim(),syslog_port:parseInt($('#dev-port').value),syslog_protocol:$('#dev-protocol').value,source_node:$('#dev-source-node')?.value||$('#dev-name').value.trim()};
     const m=$('#device-msg');
     try{await apiRequest('/devices',{method:'POST',body:JSON.stringify(d)});m.className='msg success';m.textContent='Da them thiet bị';loadDevices();}
     catch(e){m.className='msg error';m.textContent=e.message;}
+}
+
+/* Threat Intel - nguon tan cong tu dong */
+async function loadThreats(){
+    try{
+        const [list, st] = await Promise.all([
+            apiRequest('/threat-intel?limit=200'),
+            apiRequest('/threat-intel/stats'),
+        ]);
+        $('#kpi-threat-total').textContent = st.total_threats||0;
+        $('#kpi-threat-active').textContent = st.active_threats||0;
+        $('#kpi-threat-attacks').textContent = st.total_attacks||0;
+
+        const tb = $('#threats-table-body'); if(!tb) return;
+        tb.innerHTML='';
+        list.forEach(t=>{
+            const classes = (()=>{ try{ return JSON.parse(t.classes||'[]'); }catch{ return []; } })();
+            const techs = (()=>{ try{ return JSON.parse(t.techniques||'[]'); }catch{ return []; } })();
+            const nodes = (()=>{ try{ return JSON.parse(t.source_nodes||'[]'); }catch{ return []; } })();
+            const badge = classes.includes('Real Attack')?'badge-real-attack':classes.includes('Scan/Probe')?'badge-scan-probe':'badge-normal';
+            const statusBadge = t.status==='blocked'?'status-chip status-ok':'status-chip status-danger';
+            const tr=document.createElement('tr');
+            tr.innerHTML=`
+                <td><strong>${t.ip||'-'}</strong></td>
+                <td>${(t.first_seen||'').slice(0,16)}</td>
+                <td>${(t.last_seen||'').slice(0,16)}</td>
+                <td><strong>${t.attack_count||0}</strong></td>
+                <td>${classes.map(c=>`<span class="${badge}">${c}</span>`).join(' ')||'-'}</td>
+                <td>${techs.join(', ')||'-'}</td>
+                <td>${nodes.join(', ')||'-'}</td>
+                <td>${t.last_reason||'-'}</td>
+                <td><span class="${statusBadge}">${t.status||'active'}</span></td>
+                <td><button class="btn-outline" style="padding:0.3rem 0.6rem;font-size:0.8rem;" onclick="blockThreat(${t.id})"><i class="fa-solid fa-ban"></i> Đánh dấu chặn</button></td>
+            `;
+            tb.appendChild(tr);
+        });
+        if(list.length===0) tb.innerHTML='<tr><td colspan="10" style="text-align:center;color:#64748b;">Chưa phát hiện nguồn tấn công nào.</td></tr>';
+    }catch(e){ console.error('loadThreats',e); }
+}
+
+async function blockThreat(id){
+    try{
+        await apiRequest(`/threat-intel/${id}/status`,{method:'PUT',body:JSON.stringify({status:'blocked'})});
+        loadThreats();
+    }catch(e){ alert(e.message); }
 }
 
 /* Nav + listeners */
@@ -175,6 +364,8 @@ $$('.nav-item').forEach(el=>el.addEventListener('click',()=>{
     if(el.dataset.page==='events') loadEvents();
     if(el.dataset.page==='settings') loadSettings();
     if(el.dataset.page==='devices') loadDevices();
+    if(el.dataset.page==='rules'){ loadStandardRules(); loadUserRules(); }
+    if(el.dataset.page==='threats') loadThreats();
     if(el.dataset.page==='analytics') loadOverview();
 }));
 $('#login-btn')?.addEventListener('click',login);

@@ -57,6 +57,7 @@ archive/
 # --- Thư mục thu thập tạm thời (chỉ giữ lại các file chuẩn trong router/, linux_web/, windows/) ---
 data/raw/collected/
 
-# --- Runtime stats (tao boi collector/processor khi chay) ---
+# --- Runtime stats & logs (tao boi collector/processor khi chay) ---
 data/processed/*_stats.json
+data/processed/*.log
 demo_store.json
