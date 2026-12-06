@@ -304,20 +304,57 @@ DEFAULT_STANDARD_RULES = [
      "pattern": "(?i)(failed password|invalid user)", "technique": "T1110",
      "predicted_class": "Scan/Probe", "confidence": 0.60,
      "description": "SSH login that bai don lan"},
+    # --- Bo sung them de phu thuc te doanh nghiep ---
+    {"rule_name": "Hydra Brute Force Tool", "rule_type": "pattern",
+     "pattern": "(?i)(hydra|hydra v\\d)", "technique": "T1110",
+     "predicted_class": "Real Attack", "confidence": 0.98,
+     "description": "Phat hien cong cu Hydra"},
+    {"rule_name": "sqlmap Automated Injection", "rule_type": "pattern",
+     "pattern": "(?i)(sqlmap/|sqlmap -u)", "technique": "T1190",
+     "predicted_class": "Real Attack", "confidence": 0.99,
+     "description": "Phat hien cong cu sqlmap"},
+    {"rule_name": "PowerShell EncodedCommand", "rule_type": "pattern",
+     "pattern": "(?i)powershell.*(-enc|encodedcommand)", "technique": "T1059.001",
+     "predicted_class": "Real Attack", "confidence": 0.97,
+     "description": "Phat hien PowerShell ma hoa (laun ch thanh lenh)"},
+    {"rule_name": "Directory Traversal URL-encoded", "rule_type": "pattern",
+     "pattern": "(?i)(%2e%2e%2f|\\.\\.%2f|%252e%252e)", "technique": "T1190",
+     "predicted_class": "Real Attack", "confidence": 0.96,
+     "description": "LFI duoc ma hoa URL"},
+    {"rule_name": "XSS Encoded Payload", "rule_type": "pattern",
+     "pattern": "(?i)(%3cscript|%3c%73cript|javascript:|onerror=)", "technique": "T1190",
+     "predicted_class": "Real Attack", "confidence": 0.95,
+     "description": "XSS payload da ma hoa"},
+    {"rule_name": "Windows RDP Brute Force (4625 port 3389)", "rule_type": "eventid",
+     "pattern": "4625.*3389", "technique": "T1110",
+     "predicted_class": "Real Attack", "confidence": 0.90,
+     "description": "EventID 4625 tren RDP"},
+    {"rule_name": "Nmap SYN Scan", "rule_type": "pattern",
+     "pattern": "(?i)(syn scan|syn flood|nmap -ss)", "technique": "T1595",
+     "predicted_class": "Scan/Probe", "confidence": 0.94,
+     "description": "SYN scan / half-open scan"},
+    {"rule_name": "IDS Probe Alert", "rule_type": "pattern",
+     "pattern": "(?i)(IDS_PROBE|probe detected)", "technique": "T1046",
+     "predicted_class": "Scan/Probe", "confidence": 0.93,
+     "description": "IDS phat hien probe"},
+    {"rule_name": "SQL Error Based Injection", "rule_type": "pattern",
+     "pattern": "(?i)(union.*select|or\\s+['\"]?1['\"]?\\s*=\\s*['\"]?1)", "technique": "T1190",
+     "predicted_class": "Real Attack", "confidence": 0.97,
+     "description": "SQL injection error-based"},
 ]
 
 
 def ensure_standard_rules():
-    """Tu dong nap luat chuan neu bang con trong."""
+    """Tu dong nap luat chuan (them luat moi neu chua co, ke ca bang da co luat cu)."""
     try:
         with get_cursor(commit=True) as cur:
-            cur.execute("SELECT COUNT(*) c FROM standard_rules")
-            if cur.fetchone()["c"] == 0:
-                for r in DEFAULT_STANDARD_RULES:
-                    cur.execute(
+            for r in DEFAULT_STANDARD_RULES:
+                cur.execute("SELECT id FROM standard_rules WHERE rule_name = %s", (r["rule_name"],))
+                if cur.fetchone():
+                    continue  # luat da co -> khong them lai
+                cur.execute(
                         "INSERT INTO standard_rules (rule_name,rule_type,pattern,technique,"
-                        "predicted_class,confidence,description) VALUES (%s,%s,%s,%s,%s,%s,%s) "
-                        "ON CONFLICT DO NOTHING",
+                        "predicted_class,confidence,description) VALUES (%s,%s,%s,%s,%s,%s,%s)",
                         (r["rule_name"], r["rule_type"], r["pattern"], r["technique"],
                          r["predicted_class"], r["confidence"], r["description"]))
     except Exception:

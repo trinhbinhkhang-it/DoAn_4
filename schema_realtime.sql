@@ -62,7 +62,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_devices_name ON devices(name);
 
 CREATE TABLE IF NOT EXISTS standard_rules (
     id SERIAL PRIMARY KEY,
-    rule_name VARCHAR(200) NOT NULL,
+    rule_name VARCHAR(200) NOT NULL UNIQUE,
     rule_type VARCHAR(50) NOT NULL,
     pattern TEXT NOT NULL,
     technique VARCHAR(100),

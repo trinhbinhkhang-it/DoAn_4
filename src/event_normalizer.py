@@ -39,8 +39,48 @@ ATTACK_PATTERNS = [
     (re.compile(r"(?i)T1110|T1190"), "MITRE T1110/T1190 attack technique", 0.95),
 ]
 
-# Sliding window cho SSH brute force
+# Sliding window cho SSH brute force - 2 cua so: nhanh 15s va cham 300s
 SSH_FAIL_HISTORY = {}
+FAST_WINDOW_SEC = 15       # cua so nhanh
+SLOW_WINDOW_SEC = 300      # cua so cham (5 phut) - bat low-and-slow
+FAST_THRESHOLD = 2         # >=2 lan/15s
+SLOW_THRESHOLD = 5         # >=5 lan/300s
+
+
+def _classify_failed_password(text, src_ip):
+    """Xu ly rieng dong failed password: 2 cua so truot + phan biet invalid user."""
+    import time
+
+    now = time.time()
+    q = SSH_FAIL_HISTORY.setdefault(src_ip, [])
+    q.append(now)
+
+    # Gioi han lich su 5 phut de khong phinh bo nho
+    q = [t for t in q if now - t <= SLOW_WINDOW_SEC]
+    SSH_FAIL_HISTORY[src_ip] = q
+
+    fast = [t for t in q if now - t <= FAST_WINDOW_SEC]
+    slow = q  # da duoc loc 300s o tren
+
+    # Phat hien invalid user (user khong ton tai -> kha nang tan cong cao)
+    invalid_user = bool(__import__("re").search(r"(?i)invalid user", text))
+
+    if len(fast) >= FAST_THRESHOLD:
+        conf = 0.97 if invalid_user else 0.96
+        return ("Real Attack", conf,
+                f"SSH Brute Force nhanh ({len(fast)} fails/{FAST_WINDOW_SEC}s, T1110)"
+                + (" [invalid user]" if invalid_user else ""))
+
+    if len(slow) >= SLOW_THRESHOLD:
+        conf = 0.95 if invalid_user else 0.94
+        return ("Real Attack", conf,
+                f"SSH Brute Force cham/low-and-slow ({len(slow)} fails/{SLOW_WINDOW_SEC}s, T1110)"
+                + (" [invalid user]" if invalid_user else ""))
+
+    # Mot lan that bai: neu invalid user -> van la scan/nghi ngờ, conf cao hon
+    if invalid_user:
+        return "Scan/Probe", 0.70, "SSH failed password cho invalid user (nghi ngờ)"
+    return "Scan/Probe", 0.60, "Single SSH failed password (below threshold)"
 
 
 def classify(message, raw_message="", src_ip=""):
@@ -56,17 +96,8 @@ def classify(message, raw_message="", src_ip=""):
 
     for p, reason, conf in ATTACK_PATTERNS:
         if p.search(text):
-            # Failed password can duoc can bang sliding window
             if "failed password" in reason.lower():
-                import time
-                now = time.time()
-                q = SSH_FAIL_HISTORY.setdefault(src_ip, [])
-                q.append(now)
-                q2 = [t for t in q if now - t <= 15]
-                SSH_FAIL_HISTORY[src_ip] = q2
-                if len(q2) >= 2:
-                    return "Real Attack", 0.96, f"SSH Brute Force ({len(q2)} fails/15s, T1110)"
-                return "Scan/Probe", 0.60, "Single SSH failed password (below threshold)"
+                return _classify_failed_password(text, src_ip)
             return "Real Attack", conf, reason
 
     for p, reason, conf in SCAN_PATTERNS:

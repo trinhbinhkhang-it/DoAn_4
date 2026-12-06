@@ -1,7 +1,7 @@
 # 📘 TÀI LIỆU KỸ THUẬT HỆ THỐNG SIEM THU THẬP & PHÂN TÍCH LOG
 
-**Phiên bản:** 4.0  
-**Ngày cập nhật:** 04/12/2026  
+**Phiên bản:** 4.1  
+**Ngày cập nhật:** 06/12/2026  
 **Đối tượng:** Kỹ sư triển khai, người review đồ án, đội ngũ vận hành  
 
 ---
@@ -203,9 +203,32 @@ Kali (203.0.113.50) ──tấn công──▶ Ubuntu-Web (10.0.20.10)
 
 ### 5.3. Luật từ DB
 
-- `standard_rules`: 7 quy tắc chuẩn tự nạp khi bảng trống
+- `standard_rules`: **16 quy tắc chuẩn** tự nạp khi khởi động (check `rule_name`, không nhân đôi)
 - `user_detection_rules`: luật do người dùng thêm qua dashboard
 - `/standard-rules`, `/user-rules` CRUD endpoints
+- ⚠️ Hiện luật DB mới chỉ để tra cứu/quản lý; `classify()` chưa đọc luật từ DB (xem `BAO_CAO_PHAN_LOP_VA_LUAT.md`)
+
+### 5.4. Ngưỡng tĩnh & ngưỡng động (cập nhật 4.1)
+
+| Loại | Cơ chế | Ví dụ | Confidence |
+|------|--------|-------|-----------|
+| **Tĩnh** | Regex cố định, khớp 1 dòng là biết ngay | `union select`, `<script>`, `hydra`, `sqlmap`, `powershell -enc` | 0.95 – 0.99 |
+| **Động** | Cửa sổ trượt theo IP, cần đếm số lần | `failed password` ≥2/15s hoặc ≥5/300s | 0.60 – 0.97 |
+
+**Cửa sổ kép trong `classify()` (`src/event_normalizer.py`):**
+
+```python
+FAST_WINDOW_SEC = 15      # brute force nhanh: >=2 fail/15s
+SLOW_WINDOW_SEC = 300     # brute force chậm (low-and-slow): >=5 fail/300s
+invalid_user = re.search(r"(?i)invalid user", text)
+
+if len(fast) >= 2: → Real Attack 0.96–0.97 (T1110)
+if len(slow) >= 5: → Real Attack 0.94–0.95 (T1110, low-and-slow)
+1 lần fail + invalid user → Scan/Probe 0.70 (nghi ngờ)
+1 lần fail + user hợp lệ → Scan/Probe 0.60
+```
+
+👉 Đã kiểm chứng: 4 fail liên tiếp → 1 Scan + 3 Real Attack; 5 fail random 16–20s → lần 5 bị cửa sổ 300s bắt. Chi tiết xem `BAO_CAO_NGUONG_TINH_DONG.md`.
 
 ---
 
@@ -428,7 +451,13 @@ D:\Lab\
 | `docs/HUONG_DAN_CAU_HINH_NHAN_LOG.md` | Cấu hình syslog thủ công |
 | `docs/GIAI_DOAN_1_BAO_CAO.md` / `2` / `3` | Báo cáo 3 giai đoạn |
 | `docs/SO_DO_HE_THONG_MOI.md` | Sơ đồ hệ thống |
+| `docs/BAO_CAO_CHUAN_HOA_LOG.md` | Chuẩn hóa Unified Schema, 3 lớp IP, log lệch chuẩn |
+| `docs/BAO_CAO_PHAN_LOAI_3_LOP.md` | Cơ chế phân loại Normal/Scan/Attack |
+| `docs/BAO_CAO_PHAN_LOP_VA_LUAT.md` | Phân biệt phân lớp (code) vs luật (DB) |
+| `docs/BAO_CAO_NGUONG_TINH_DONG.md` | Ngưỡng tĩnh/động, cửa sổ kép 15s + 300s |
+| `docs/BAO_CAO_LUU_TRU_CHIU_TAI.md` | Lưu trữ Hot/Cold, 20.112 events = 17 MB, chiến lược mở rộng |
+| `docs/BAO_CAO_KHA_NANG_TRIEN_KHAI.md` | Khả năng triển khai cho doanh nghiệp nhỏ |
 
 ---
 
-**HẾT TÀI LIỆU KỸ THUẬT (Phiên bản 4.0).**
+**HẾT TÀI LIỆU KỸ THUẬT (Phiên bản 4.1).**
